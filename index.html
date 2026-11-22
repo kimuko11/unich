@@ -27,7 +27,7 @@
     <script src="cm/script.js" defer></script>
 </head>
 
-<body data-app-base-time="11000" data-entry-base-time="9000"> <!-- ⚠️出現基準時間 & 登場基準時間 -->
+<body data-app-base-time="1000"> <!-- ⚠️出現基準時間 -->
 
 
 <!-- ↔️ローディング・マスク -->
@@ -42,16 +42,10 @@
     <!-- 🔹ロゴ -->
 
     <div id="ロゴ" class="ロゴ">
-
-        <div class="発光 横滑" style="--待機: 1s;">
-            <div class="縮小"  style="--待機: 10s;">
-                <img src="im/logo.webp" alt="🦉宇宙よろず相談室🐰">
-                <img src="im/logo_subtitle.webp"  class="差分 消滅"       style="--待機: 20s;">
-                <img src="im/logo_onair_001.webp" class="差分 出現"       style="--待機: 21s;">
-                <img src="im/logo_fukidasi.webp"  class="差分 出現→消滅" style="--待機: 3s; --時間: 8s;">
-            </div>
+        <div class="拡大 発光">
+            <img src="im/logo.webp" alt="🦉宇宙よろず相談室🐰">
+            <img src="im/logo_subtitle.webp" class="差分 出現" style="--待機: 1s;">
         </div>
-
     </div>
 
     <!-- 🔹開発と設定 -->
@@ -62,7 +56,7 @@
 </header>
 
 
-<!-- ↔️サイト概要 -->
+<!-- ↔️コンテンツリンク -->
 
 <!-- 🔹宇宙視差背景 ⚠️--ずれ幅と--視差速度はページ長さによって調整する -->
 
@@ -74,45 +68,113 @@
     <div class="宇宙レイヤー 近景"></div>
     <div class="星群"></div>
 
-    <div style="height: 70px;"></div>
+    <div style="height: 130px;"></div>
 
-    <!-- 🔹トップ画像 -->
+    <!-- 🔹トップ画像の背景 -->
 
-    <div class="画像 改幅">
-        <img src="pc/hosocyu_yuka.webp">
-        <img src="pc/hosocyu_unich.webp"  class="差分 ネオン">
-        <img src="pc/hosocyu_hosoto.webp" class="差分 出現"      style="--待機: 4s;">
-        <img src="pc/hosocyu.webp"        class="差分 落下 発光" style="--待機: 2s;" alt="🥸ドクと🐰ユニちゃん">
+    <div class="画像 出現" style="--透明度: 0.15; opacity: 0.15; height: 1000px;">
+        <img src="pc/hosocyu_unich.webp">
+        <img src="pc/hosocyu_hosoto.webp" class="差分">
+        <img src="pc/hosocyu.webp"        class="差分" alt="🥸ドクと🐰ユニちゃん">
     </div>
 
-    <!-- 🔹概要文 -->
 
-    <p class="先頭装飾 出現" style="--待機: 5s;">
-        この番組は、幸せを与えない。<br>
-        なぜなら<span class="小字">､</span>あなたが幸せの<em>中心</em>だから。
-    </p>
+    <!-- ↔️本配信 -->
 
-    <p class="出現" style="--待機: 6s;">
-        この番組は、誰の人生も良くしない。<br>
-        なぜなら、誰もが<em>完璧</em>な配役で、何も良くする必要はないから。
-    </p>
+    <div style="width: 100%; position: absolute; top: 150px;">
 
-    <p class="出現 改幅" style="--待機: 7s;">
-        これは、問題の克服を目指すのではなく、「最初から問題はなかった」と、<em>前提</em>を替える番組である<span class="発光">💡</span>
-    </p>
+        <p class="星群 ▼"></p> <!-- ▼ は JS でスクロール出現を監視 (data-th で出現割合を指定) -->
+        <p class="白枠" style="padding-bottom: 1rem;">
+            <span class="黒枠 極大 拡大 ▼">📻</span>
+            <span class="差分 黒枠 大字 太字 橙 横滑 ▼" style="top: 0.4em;"
+                data-se = "../se/ryusei_s.mp3"
+                data-sv = "0.2">
+                本配信
+            </span>
+        </p>
+
+        <p class="出現 ▼" style="padding-bottom: 5rem;">
+            <a href="00/oa_001.html">
+                <span class="差分 発光" style="right: 1rem; width: 50%; height: 3.5rem; background: url('pc/dc_001.webp') 50% 40% no-repeat;"></span>
+                <span class="差分" style="height: 3.5rem;">
+                    <span class="小字">ON AIR #001</span><br>
+                    いけない♥️アイドル
+                </span>
+            </a>
+        </p>
+
+        <p class="出現 ▼" style="padding-bottom: 5rem;">
+            <a href="#">
+                <span class="差分 発光" style="right: 1rem; width: 50%; height: 3.5rem; background: gray;"></span>
+                <span class="差分" style="height: 3.5rem;">
+                    <span class="小字">ON AIR #002</span><br>
+                    タイトル未定
+                </span>
+            </a>
+        </p>
 
 
-    <!-- 🔹コンテンツリンク -->
+        <!-- ↔️楽屋裏 -->
 
-    <p class="星群 ▼"></p> <!-- ▼ は JS でスクロール出現を監視 (data-th で出現割合を指定) -->
+        <p class="星群 ▼" style="--待機: 1s;"></p>
+        <p class="白枠"    style="--待機: 1s; padding-bottom: 1rem;">
+            <span class="黒枠 極大 拡大 ▼">🎛️</span>
+            <span class="差分 黒枠 大字 太字 橙 横滑 ▼" style="top: 0.4em;"
+                data-sw ="1"
+                data-se = "../se/ryusei_s.mp3"
+                data-sv = "0.2">
+                番外編
+            </span>
+        </p>
 
-    <p>
-        <a href="00/oa_001.html">ON AIR #001</a><br>
-        <a href="00/pr_026_11.html">profile</a>
-    </p>
+        <p class="出現 ▼" style="--待機: 1s; padding-bottom: 5rem;">
+            <a href="#">
+                <span class="差分 発光" style="right: 1rem; width: 50%; height: 3.5rem; background: gray;"></span>
+                <span class="差分" style="height: 3.5rem;">
+                    <span class="小字">#001 楽屋裏</span><br>
+                    サンキュー♥️エッゴ
+                </span>
+            </a>
+        </p>
+
+        <p class="出現 ▼" style="--待機: 1s; padding-bottom: 5rem;">
+            <a href="#">
+                <span class="差分 発光" style="right: 1rem; width: 50%; height: 3.5rem; background: gray;"></span>
+                <span class="差分" style="height: 3.5rem;">
+                    <span class="小字">#002 楽屋裏</span><br>
+                    タイトル未定
+                </span>
+            </a>
+        </p>
+
+
+        <!-- ↔️情報 -->
+
+        <p class="星群 ▼" style="--待機: 2s;"></p>
+        <p class="白枠"    style="--待機: 2s; padding-bottom: 1rem;">
+            <span class="黒枠 極大 拡大 ▼">💡</span>
+            <span class="差分 黒枠 大字 太字 橙 横滑 ▼" style="top: 0.4em;"
+                data-sw ="2"
+                data-se = "../se/ryusei_s.mp3"
+                data-sv = "0.2">
+                情報
+            </span>
+        </p>
+
+        <p class="出現 ▼" style="--待機: 2s;">
+            <a href="00/pr_026_11.html">
+                <span class="差分 発光" style="right: 1rem; width: 50%; height: 3.5rem; background: url('pc/pr_026_11_dc.webp') no-repeat -10% 110%, url('pc/pr_026_11.webp') 50% 32% no-repeat;"></span>
+                <span class="差分" style="height: 3.5rem;">
+                    <span class="小字">2026. 11</span><br>
+                    UNI-CH、誕生秘話
+                </span>
+            </a>
+        </p>
+
+    </div>
     
 
-</main> <!-- 宇宙全体 ここまで -->
+</main>
 
 
 <!-- ↔️SVGフィルタ -->
