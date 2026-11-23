@@ -4,8 +4,10 @@
 
 .宇宙全体 {
     position: relative;
-    width:    100%;
+    flex:     1;
     overflow: clip;
+
+    width: 100%;
 }
 
 .宇宙レイヤー {
@@ -169,7 +171,7 @@
 }
 
 .夜景 {
-    height:           43px;
+    height:     43px;
     background: url('https://kimuko11.github.io/unich/im/yakei.webp') repeat-x;
 
     animation: 出現 calc(1s / var(--アニメ速度, 1)) calc(var(--待機, 0s) / var(--アニメ速度, 1)) linear forwards,

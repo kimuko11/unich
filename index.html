@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>🌌宇宙よろず相談室 📻#001</title>
+    <title>🌌宇宙よろず相談室📻</title>
 
     <link rel="stylesheet" href="cm/style.css">
     <link rel="stylesheet" href="cm/back.css">
@@ -16,18 +16,13 @@
 
     <script>
         window.追加読み込みリスト = [
-            'im/logo_subtitle.webp',
-            'im/logo_fukidasi.webp',
-            'pc/hosocyu_yuka.webp',
-            'pc/hosocyu_unich.webp',
-            'pc/hosocyu.webp',
-            'pc/hosocyu_hosoto.webp'
+            'im/logo_subtitle.webp'
         ];
     </script>
     <script src="cm/script.js" defer></script>
 </head>
 
-<body data-app-base-time="1000"> <!-- ⚠️出現基準時間 -->
+<body data-app-base-time="1000" style="--ずれ幅: 150vh; --視差速度: -10px;"> <!-- ⚠️出現基準時間 -->
 
 
 <!-- ↔️ローディング・マスク -->
@@ -70,18 +65,12 @@
 
     <div style="height: 130px;"></div>
 
-    <!-- 🔹トップ画像の背景 -->
-
-    <div class="画像 出現" style="--透明度: 0.15; opacity: 0.15; height: 1000px;">
-        <img src="pc/hosocyu_unich.webp">
-        <img src="pc/hosocyu_hosoto.webp" class="差分">
-        <img src="pc/hosocyu.webp"        class="差分" alt="🥸ドクと🐰ユニちゃん">
-    </div>
-
 
     <!-- ↔️本配信 -->
 
-    <div style="width: 100%; position: absolute; top: 150px;">
+    <div class="コンテンツリンク">
+
+        <div class="コンテナ 本配信">
 
         <p class="星群 ▼"></p> <!-- ▼ は JS でスクロール出現を監視 (data-th で出現割合を指定) -->
         <p class="白枠" style="padding-bottom: 1rem;">
@@ -113,8 +102,11 @@
             </a>
         </p>
 
+        </div>
 
-        <!-- ↔️楽屋裏 -->
+        <!-- ↔️番外編 -->
+
+        <div class="コンテナ 番外編">
 
         <p class="星群 ▼" style="--待機: 1s;"></p>
         <p class="白枠"    style="--待機: 1s; padding-bottom: 1rem;">
@@ -147,8 +139,11 @@
             </a>
         </p>
 
+        </div>
 
         <!-- ↔️情報 -->
+
+        <div class="コンテナ 情報">
 
         <p class="星群 ▼" style="--待機: 2s;"></p>
         <p class="白枠"    style="--待機: 2s; padding-bottom: 1rem;">
@@ -161,9 +156,13 @@
             </span>
         </p>
 
-        <p class="出現 ▼" style="--待機: 2s;">
+        <p class="出現 ▼" style="--待機: 2s; padding-bottom: 5rem;">
             <a href="00/pr_026_11.html">
-                <span class="差分 発光" style="right: 1rem; width: 50%; height: 3.5rem; background: url('pc/pr_026_11_dc.webp') no-repeat -10% 110%, url('pc/pr_026_11.webp') 50% 32% no-repeat;"></span>
+                <span class="差分 発光" style="right: 1rem; width: 50%; height: 3.5rem;
+                    background:
+                    url('pc/pr_026_11_dc.webp') no-repeat -30% 110%,
+                    url('pc/pr_026_11_un.webp') no-repeat  10% -30%,
+                    url('pc/pr_026_11.webp')    no-repeat  50%  32% ;"></span>
                 <span class="差分" style="height: 3.5rem;">
                     <span class="小字">2026. 11</span><br>
                     UNI-CH、誕生秘話
@@ -171,10 +170,14 @@
             </a>
         </p>
 
-    </div>
-    
+        </div>
 
+    </div>
+
+    
 </main>
+
+<div class="夜景"></div>
 
 
 <!-- ↔️SVGフィルタ -->

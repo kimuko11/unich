@@ -13,9 +13,19 @@
     justify-content: flex-start;
     align-items:     flex-start;
 
+    margin:    0 auto;
+    max-width: 1840px;
+
     font-size: 12px;
 
     pointer-events: auto;
+}
+
+@media (max-width: 1199.98px) {
+    .ヘッダ { max-width: 600px; }
+}
+@media (min-width: 1200px) and (max-width: 1799.98px) {
+    .ヘッダ { max-width: 1200px; }
 }
 
 /* 🔹ロゴ */
