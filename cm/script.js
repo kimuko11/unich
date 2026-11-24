@@ -330,7 +330,7 @@ function 設定の初期化() {
         });
     }
 
-    // ▫️設定とロゴのふきだし開閉
+    // ▫️設定とロゴのふきだし開閉、ついでにロゴの縮小
 
     const ラジオ = document.getElementById('ラジオ');
     if (ラジオ) {
@@ -354,6 +354,14 @@ function 設定の初期化() {
 
         document.addEventListener('click', (e) => {
             if (!ロゴ.contains(e.target)) { ロゴ.classList.remove('オープン'); } // ロゴの外をタップしたら閉じる
+        });
+
+        document.addEventListener('scroll', () => { // スクロールしたら縮小
+            if (window.scrollY > 0) {
+                ロゴ.classList.add('スクロール');
+            } else {
+                ロゴ.classList.remove('スクロール');
+            }
         });
     }
 

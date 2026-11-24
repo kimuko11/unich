@@ -14,19 +14,15 @@
     align-items:     flex-start;
 
     margin:    0 auto;
-    max-width: 1840px;
+    max-width: 600px;
 
     font-size: 12px;
 
     pointer-events: auto;
 }
-
-@media (max-width: 1199.98px) {
-    .ヘッダ { max-width: 600px; }
-}
-@media (min-width: 1200px) and (max-width: 1799.98px) {
-    .ヘッダ { max-width: 1200px; }
-}
+@media (min-width: 1200px)
+   and (max-width: 1799.98px) { .ヘッダ { max-width: 1200px; } }
+@media (min-width: 1800px)    { .ヘッダ { max-width: 1800px; } }
 
 /* 🔹ロゴ */
 
@@ -35,10 +31,16 @@
     flex-shrink: 0;
 
     transform-origin: 0% 0%;
-    transition: scale  calc(var(--時間, 0.2s) / var(--アニメ速度, 1)),
-                filter 1.0s; /* 消光用 */
+    transition:       scale  calc(var(--時間, 0.2s) / var(--アニメ速度, 1)),
+                      filter 1.0s; /* 消光用 */
 }
-.ロゴ.オープン { scale: 1.05; }
+.ロゴ.オープン   { scale: 1.05; }
+
+.ロゴ画像 {
+    transform-origin: 0% 0%;
+    transition:       scale  calc(var(--時間, 1s) / var(--アニメ速度, 1));
+}
+.ロゴ.スクロール .ロゴ画像 { scale: 0.5; }
 
 /* 🔹開発用 表示範囲 */
 

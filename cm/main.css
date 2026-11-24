@@ -87,7 +87,7 @@
     z-index:  1;
 
     max-width:     calc( 30% + (var(--画像サイズ, 4) * 2%) + var(--サイズ, 0%)); /* 対話全体枠における横幅の割合 30～48% (デフォ 38%) */
-    margin-bottom: calc(-25px - var(--被り幅, 0px)); /* ふきだしへの被り幅 */
+    margin-bottom: calc(-25px - var(--被り幅, 0px));                             /* ふきだしへの被り幅 */
 
     /* 🔹登場前の位置 */
 
@@ -128,12 +128,21 @@
 
     /* 🔹発話の仕方 */
 
-    transition: scale 1s calc(1s / var(--アニメ速度, 1)) cubic-bezier(0.68, 0, 0.27, 1.55);
+    transition: scale 1s calc(1s / var(--アニメ速度, 1)) cubic-bezier(0.68, 0, 0.27, var(--勢い, 1.3));
 }
 
-.💬.発話 {
-        scale: 1;
-    }
+.💬.発話 { scale: 1; }
+
+.💬.感情 {
+    --勢い: 1.5;
+    --速度: 0.3s;
+    --拡縮: 4px;
+}
+.💬.激情 {
+    --勢い: 1.7;
+    --速度: 0.1s;
+    --拡縮: 5px;
+}
 
 /* 🔹ふきだし背景の疑似レイヤー (文字と切り離すことでアニメしても文字は固定のまま、かつメインレイヤーの再構築を回避) */
 
@@ -157,24 +166,14 @@
     transition: backdrop-filter 1s, box-shadow 1s; /* 消光用 */
 
     transform-origin: top center;
-
-    --拡縮幅: 2px;
-    animation: ふわふわ calc(0.6s / var(--アニメ速度, 1)) 1.1s infinite ease-in-out alternate; /* デフォ平静 */
-}
-.💬.感情::before {
-    --拡縮幅: 3px;
-    animation: ふわふわ calc(0.5s / var(--アニメ速度, 1)) 1.1s infinite ease-in-out alternate;
-}
-.💬.激情::before {
-    --拡縮幅: 4px;
-    animation: ふわふわ calc(0.4s / var(--アニメ速度, 1)) 1.1s infinite ease-in-out alternate;
+    animation: ふわふわ calc(var(--速度, 0.5s) / var(--アニメ速度, 1)) 1.1s infinite ease-in-out alternate;
 }
 
 @keyframes ふわふわ {
     0% { scale: 1; }
   100% { scale:
-            calc((var(--横幅, 300px) + var(--拡縮幅, 2px)) / var(--横幅, 300px))
-            calc((var(--縦幅, 100px) + var(--拡縮幅, 2px)) / var(--縦幅, 100px)); }
+            calc((var(--横幅, 300px) + var(--拡縮, 3px)) / var(--横幅, 300px))
+            calc((var(--縦幅, 100px) + var(--拡縮, 3px)) / var(--縦幅, 100px)); }
 }
 
 /* 🔹ふきだしの尻尾 */
@@ -192,10 +191,8 @@
     border-color: transparent transparent var(--強光, seashell) transparent;
 
     transform-origin: center bottom;
-    animation: 尻尾 calc(0.6s / var(--アニメ速度, 1)) infinite ease-in-out alternate;  /* デフォ平静 */
+    animation: 尻尾 calc(var(--速度, 0.5s) / var(--アニメ速度, 1)) infinite ease-in-out alternate;
 }
-.💬.感情::after { animation: 尻尾 calc(0.5s / var(--アニメ速度, 1)) infinite ease-in-out alternate; }
-.💬.激情::after { animation: 尻尾 calc(0.4s / var(--アニメ速度, 1)) infinite ease-in-out alternate; }
 
 @keyframes 尻尾 {
     0% {
