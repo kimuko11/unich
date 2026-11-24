@@ -22,7 +22,7 @@
     <script src="cm/script.js" defer></script>
 </head>
 
-<body data-app-base-time="1000" style="--ずれ幅: 150vh; --視差速度: -10px;"> <!-- ⚠️出現基準時間 -->
+<body data-app-base-time="1000"> <!-- ⚠️出現基準時間 -->
 
 
 <!-- ↔️ローディング・マスク -->
@@ -37,9 +37,11 @@
     <!-- 🔹ロゴ -->
 
     <div id="ロゴ" class="ロゴ">
-        <div class="拡大 発光">
-            <img src="im/logo.webp" alt="🦉宇宙よろず相談室🐰">
-            <img src="im/logo_subtitle.webp" class="差分 出現" style="--待機: 1s;">
+        <div class="ロゴ画像">
+            <div class="拡大 発光">
+                <img src="im/logo.webp" alt="🦉宇宙よろず相談室🐰">
+                <img src="im/logo_subtitle.webp" class="差分 出現" style="--待機: 1s;">
+            </div>
         </div>
     </div>
 
@@ -63,7 +65,7 @@
     <div class="宇宙レイヤー 近景"></div>
     <div class="星群"></div>
 
-    <div style="height: 130px;"></div>
+    <div class="改幅15"></div>
 
     <div class="コンテンツリンク">
 
@@ -74,14 +76,14 @@
         <p class="星群 ▼"></p> <!-- ▼ は JS でスクロール出現を監視 (data-th で出現割合を指定) -->
         <p class="白枠" style="padding-bottom: 1rem;">
             <span class="黒枠 極大 拡大 ▼">📻</span>
-            <span class="差分 黒枠 大字 太字 橙 横滑 ▼" style="top: 0.4em;"
+            <span class="差分 黒枠 大字 太字 橙 横滑 ▼" style="margin: 0.4em;"
                 data-se = "../se/ryusei_s.mp3"
                 data-sv = "0.2">
                 本配信
             </span>
         </p>
 
-        <p class="出現 ▼" style="padding-bottom: 5rem;">
+        <p class="出現" style="--待機: 1s; padding-bottom: 5rem;">
             <a href="00/oa_001.html">
                 <span class="差分 発光" style="right: 1rem; width: 50%; height: 3.5rem; background: url('pc/dc_001.webp') 50% 40% no-repeat;"></span>
                 <span class="差分" style="height: 3.5rem;">
@@ -91,7 +93,7 @@
             </a>
         </p>
 
-        <p class="出現 ▼" style="padding-bottom: 5rem;">
+        <p class="出現" style="--待機: 1s; padding-bottom: 5rem;">
             <a href="#">
                 <span class="差分 発光" style="right: 1rem; width: 50%; height: 3.5rem; background: gray;"></span>
                 <span class="差分" style="height: 3.5rem;">
@@ -107,18 +109,13 @@
 
         <div class="コンテナ 番外編">
 
-        <p class="星群 ▼" style="--待機: 1s;"></p>
-        <p class="白枠"    style="--待機: 1s; padding-bottom: 1rem;">
+        <p class="星群 ▼"></p>
+        <p class="白枠" style="padding-bottom: 1rem;">
             <span class="黒枠 極大 拡大 ▼">🎛️</span>
-            <span class="差分 黒枠 大字 太字 橙 横滑 ▼" style="top: 0.4em;"
-                data-sw ="1"
-                data-se = "../se/ryusei_s.mp3"
-                data-sv = "0.2">
-                番外編
-            </span>
+            <span class="差分 黒枠 大字 太字 橙 横滑 ▼" style="margin: 0.4em;">番外編</span>
         </p>
 
-        <p class="出現 ▼" style="--待機: 1s; padding-bottom: 5rem;">
+        <p class="出現" style="--待機: 1s; padding-bottom: 5rem;">
             <a href="#">
                 <span class="差分 発光" style="right: 1rem; width: 50%; height: 3.5rem; background: gray;"></span>
                 <span class="差分" style="height: 3.5rem;">
@@ -128,7 +125,7 @@
             </a>
         </p>
 
-        <p class="出現 ▼" style="--待機: 1s; padding-bottom: 5rem;">
+        <p class="出現" style="--待機: 1s; padding-bottom: 5rem;">
             <a href="#">
                 <span class="差分 発光" style="right: 1rem; width: 50%; height: 3.5rem; background: gray;"></span>
                 <span class="差分" style="height: 3.5rem;">
@@ -144,18 +141,13 @@
 
         <div class="コンテナ 情報">
 
-        <p class="星群 ▼" style="--待機: 2s;"></p>
-        <p class="白枠"    style="--待機: 2s; padding-bottom: 1rem;">
-            <span class="黒枠 極大 拡大 ▼">💡</span>
-            <span class="差分 黒枠 大字 太字 橙 横滑 ▼" style="top: 0.4em;"
-                data-sw ="2"
-                data-se = "../se/ryusei_s.mp3"
-                data-sv = "0.2">
-                情報
-            </span>
+        <p class="星群 ▼" ></p>
+        <p class="白枠" style="padding-bottom: 1rem;">
+            <span class="黒枠 極大 拡大 ▼">🌞</span>
+            <span class="差分 黒枠 大字 太字 橙 横滑 ▼" style="margin: 0.4em;">作者紹介</span>
         </p>
 
-        <p class="出現 ▼" style="--待機: 2s; padding-bottom: 5rem;">
+        <p class="出現" style="--待機: 1s; padding-bottom: 5rem;">
             <a href="00/pr_026_11.html">
                 <span class="差分 発光" style="right: 1rem; width: 50%; height: 3.5rem;
                     background:

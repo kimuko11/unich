@@ -34,13 +34,27 @@
     transition:       scale  calc(var(--時間, 0.2s) / var(--アニメ速度, 1)),
                       filter 1.0s; /* 消光用 */
 }
-.ロゴ.オープン   { scale: 1.05; }
+.ロゴ.オープン { scale: 1.05; }
 
 .ロゴ画像 {
     transform-origin: 0% 0%;
     transition:       scale  calc(var(--時間, 1s) / var(--アニメ速度, 1));
 }
 .ロゴ.スクロール .ロゴ画像 { scale: 0.5; }
+
+.ロゴ .ロゴ画像 .サブタイ {
+    transition: opacity calc(var(--時間, 1s) / var(--アニメ速度, 1));
+}
+.ロゴ.スクロール .ロゴ画像 .サブタイ {
+    animation: none;
+    opacity:   0;
+}
+
+.ロゴ .ロゴ画像 .タイトル {
+    opacity:    0;
+    transition: opacity calc(var(--時間, 1s) / var(--アニメ速度, 1));
+}
+.ロゴ.スクロール .ロゴ画像 .タイトル { opacity: 1; }
 
 /* 🔹開発用 表示範囲 */
 
