@@ -2,7 +2,7 @@
 
 /* #️⃣タイトル */
 
-.🎬 {
+.カチンコ {
     padding: 1rem;
 
     max-width:  380px;
@@ -25,7 +25,7 @@
     justify-content: flex-start;
 
     margin:  0 auto;
-    padding: 10px 2px;
+    padding: 10px 3px;
 
     max-width: 600px; /* 大型デバイスでの最大横幅 */
     width:     100%;  /* スマホでの画面合わせ */

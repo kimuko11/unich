@@ -34,27 +34,32 @@
     transition:       scale  calc(var(--時間, 0.2s) / var(--アニメ速度, 1)),
                       filter 1.0s; /* 消光用 */
 }
-.ロゴ.オープン { scale: 1.05; }
+.ロゴ.展目 { scale: 1.05; }
 
-.ロゴ画像 {
+.ロゴ .半縮,
+.ロゴ.巻送 .巻送半縮 {
+    transform-origin: 0% 0%;
+    scale:            0.5;
+}
+
+.巻送半縮 {
     transform-origin: 0% 0%;
     transition:       scale  calc(var(--時間, 1s) / var(--アニメ速度, 1));
 }
-.ロゴ.スクロール .ロゴ画像 { scale: 0.5; }
 
-.ロゴ .ロゴ画像 .サブタイ {
+.ロゴ .巻送半縮 .副題 {
     transition: opacity calc(var(--時間, 1s) / var(--アニメ速度, 1));
 }
-.ロゴ.スクロール .ロゴ画像 .サブタイ {
+.ロゴ.巻送 .巻送半縮 .副題 {
     animation: none;
     opacity:   0;
 }
 
-.ロゴ .ロゴ画像 .タイトル {
+.ロゴ .巻送半縮 .題名 {
     opacity:    0;
     transition: opacity calc(var(--時間, 1s) / var(--アニメ速度, 1));
 }
-.ロゴ.スクロール .ロゴ画像 .タイトル { opacity: 1; }
+.ロゴ.巻送 .巻送半縮 .題名 { opacity: 1; }
 
 /* 🔹開発用 表示範囲 */
 
@@ -123,7 +128,7 @@ body.表示 .表示範囲スイッチ { opacity: 1; }
     transition: scale  calc(var(--時間, 0.2s) / var(--アニメ速度, 1)),
                 filter 1.0s; /* 消光用 */
 }
-.設定.オープン .ラジオ { scale: 1.1; }
+.設定.開覧 .ラジオ { scale: 1.1; }
 
 
 /* #️⃣ふきだし外観 */
@@ -154,7 +159,7 @@ body.表示 .表示範囲スイッチ { opacity: 1; }
     top:   45%;
     left:  0;
 
-    width: 142px;
+    width: 200px;
 
     transform-origin: 50% 0%;
 }
@@ -166,8 +171,8 @@ body.表示 .表示範囲スイッチ { opacity: 1; }
 
     transform-origin: 80% 0%;
 }
-.ロゴ.オープン .ヘッダ💬,
-.設定.オープン .ヘッダ💬 {
+.ロゴ.展目 .ヘッダ💬,
+.設定.開覧 .ヘッダ💬 {
     scale:      1;
     opacity:    1;
     visibility: visible;
@@ -183,7 +188,7 @@ body.表示 .表示範囲スイッチ { opacity: 1; }
     border-color: transparent transparent var(--強光, seashell) transparent;
 }
 .ロゴ .ヘッダ💬::before {
-    left:         70px;
+    left:         99px;
     border-width: 0 2px 6px 2px;
 }
 .設定 .ヘッダ💬::before {
@@ -267,13 +272,13 @@ accent-color: darkgray; /* ツマミ色 */
 
 /* 🔹スイッチ群 */
 
-.設定グループ {
+.横並 {
     display:         flex;
     flex-wrap:       wrap;          /* 下段折り返し */
     justify-content: space-between; /* 均等化 */
 }
 
-.設定グループ .設定項目 {
+.横並 .設定項目 {
     align-items: center;
     white-space: nowrap;
 }

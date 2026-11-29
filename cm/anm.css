@@ -14,7 +14,7 @@
 }
 
 .連動消滅 { /* 画面スクロールで表示から非表示 */
-    --透明度: 0.4;
+    --透度: 0.5;
     animation: 消滅 auto linear forwards;
     animation-timeline: view();
 }
@@ -22,6 +22,12 @@
 .出現→消滅 { /* 非表示から表示、再び非表示 */
     opacity: 0;
     animation: 出現→消滅 calc(var(--時間, 10s) / var(--アニメ速度, 1)) calc(var(--待機, 0s) / var(--アニメ速度, 1)) linear forwards;
+}
+
+.点滅 {
+    opacity: 0;
+    animation: 出現 calc(var(--時間, 1s) / var(--アニメ速度, 1)) calc(var(--待機, 0s) / var(--アニメ速度, 1)) ease-in-out forwards,
+               消滅 calc(var(--時間, 1s) / var(--アニメ速度, 1)) calc(var(--時間, 1s) / var(--アニメ速度, 1) + var(--待機, 0s)) ease-in-out infinite alternate;
 }
 
 /* 🔹Scale */
@@ -57,6 +63,25 @@
     animation: 上下 calc(var(--時間, 1s) / var(--アニメ速度, 1)) calc(var(--待機, 0s) / var(--アニメ速度, 1)) ease-in-out infinite alternate;
 }
 
+/* 🔹Mix */
+
+.出現拡大 {
+    opacity: 0;
+    scale:   0;
+    transform-origin: var(--起点, center);
+    animation: 拡大 calc(var(--時間, 1s) / var(--アニメ速度, 1)) calc(var(--待機, 0s) / var(--アニメ速度, 1)) ease-in-out forwards,
+               出現 calc(var(--時間, 1s) / var(--アニメ速度, 1)) calc(var(--待機, 0s) / var(--アニメ速度, 1)) ease-in-out forwards;
+}
+
+.出現拡大→点滅 {
+    opacity: 0;
+    scale:   0;
+    transform-origin: var(--起点, center);
+    animation: 拡大 calc(var(--時間, 1s) / var(--アニメ速度, 1)) calc(var(--待機, 0s) / var(--アニメ速度, 1)) ease-in-out forwards,
+               出現 calc(var(--時間, 1s) / var(--アニメ速度, 1)) calc(var(--待機, 0s) / var(--アニメ速度, 1)) ease-in-out forwards,
+               消滅 calc(var(--時間, 1s) / var(--アニメ速度, 1)) calc(var(--時間, 1s) / var(--アニメ速度, 1) + var(--待機, 0s)) ease-in-out infinite alternate;
+}
+
 
 /* #️⃣汎用キーフレーム */
 
@@ -64,36 +89,31 @@
 
 @keyframes 出現 { /* 非表示から表示 */
       0% { opacity: auto; }
-    100% { opacity: var(--透明度, 1); }
+    100% { opacity: var(--出現, 1); }
 }
 
 @keyframes 消滅 { /* 表示から非表示 */
       0% { opacity: auto; }
-    100% { opacity: var(--透明度, 0); }
+    100% { opacity: var(--消滅, 0); }
 }
 
 @keyframes 出現→消滅 { /* 非表示から表示、再び非表示 */
-      0%      { opacity: 0; }
-     10%, 90% { opacity: 1; }
-    100%      { opacity: 0;
+      0%      { opacity: var(--消滅, 0); }
+     10%, 90% { opacity: var(--出現, 1); }
+    100%      { opacity: var(--消滅, 0);
                 display: none; }
-}
-
-@keyframes 点滅 { /* 表示から透明度選択 */
-      0% { opacity: 1; }
-    100% { opacity: var(--点滅, 0.7); }
 }
 
 /* 🔹Scale */
 
 @keyframes 拡大 { /* ゼロ縮小から原型拡大 */
-      0% { scale: 0; }
-    100% { scale: 1; }
+      0% { scale: auto; }
+    100% { scale: var(--拡大, 1); }
 }
 
 @keyframes 縮小 { /* 原型から縮小 */
       0% { scale: 1; }
-    100% { scale: var(--倍率, 0.5); }
+    100% { scale: var(--縮小, 0.5); }
 }
 
 /* 🔹Rotate */
@@ -149,6 +169,12 @@ body.即時 .出現→消滅 {
     opacity:   0;
     animation: none;
     display:   none;
+}
+
+/* 🔹OFF時に停止 */
+
+body.即時 .点滅 {
+    animation: none;
 }
 
 /* 🔹OFF時に表示 */

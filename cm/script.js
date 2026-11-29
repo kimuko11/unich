@@ -7,6 +7,7 @@ const 既定読み込みリスト = [
     'https://kimuko11.github.io/unich/im/seigun.webp',
     'https://kimuko11.github.io/unich/im/ryusei.webp',
     'https://kimuko11.github.io/unich/im/logo.webp',
+    'https://kimuko11.github.io/unich/im/logo_subtitle.webp',
     'https://kimuko11.github.io/unich/im/radio_off.webp',
     'https://kimuko11.github.io/unich/im/radio_on.webp'
 ];
@@ -330,17 +331,17 @@ function 設定の初期化() {
         });
     }
 
-    // ▫️設定とロゴのふきだし開閉、ついでにロゴの縮小
+    // ▫️設定とロゴのふきだし開閉、ついでにロゴの半縮
 
     const ラジオ = document.getElementById('ラジオ');
     if (ラジオ) {
         ラジオ.addEventListener('click', (e) => {
             e.stopPropagation();
-            設定.classList.toggle('オープン');
+            設定.classList.toggle('開覧');
         });
 
         document.addEventListener('click', (e) => {
-            if (!設定.contains(e.target)) { 設定.classList.remove('オープン'); } // 設定の外をタップしたら閉じる
+            if (!設定.contains(e.target)) { 設定.classList.remove('開覧'); } // 設定の外をタップしたら閉じる
         });
     }
 
@@ -349,18 +350,18 @@ function 設定の初期化() {
         ロゴ.addEventListener('click', (e) => {
             if (e.target.closest('.ヘッダ💬')) return;
             e.stopPropagation();
-            ロゴ.classList.toggle('オープン');
+            ロゴ.classList.toggle('展目');
         });
 
         document.addEventListener('click', (e) => {
-            if (!ロゴ.contains(e.target)) { ロゴ.classList.remove('オープン'); } // ロゴの外をタップしたら閉じる
+            if (!ロゴ.contains(e.target)) { ロゴ.classList.remove('展目'); } // ロゴの外をタップしたら閉じる
         });
 
-        document.addEventListener('scroll', () => { // スクロールしたら縮小
+        document.addEventListener('scroll', () => { // スクロール検知
             if (window.scrollY > 0) {
-                ロゴ.classList.add('スクロール');
+                ロゴ.classList.add('巻送');
             } else {
-                ロゴ.classList.remove('スクロール');
+                ロゴ.classList.remove('巻送');
             }
         });
     }
@@ -559,7 +560,7 @@ function 表示制御(値上, 値下) {
     });
 
     // 入力が1つでもあればメインコンテンツより上は隠す
-    const トップコンテンツ = document.querySelectorAll('.宇宙全体 > :not(.対話全体枠):not(.描画省略):not(.宇宙レイヤー), #ロゴ');
+    const トップコンテンツ = document.querySelectorAll('.宇宙全体 > :not(.対話全体枠):not(.描画省略):not(.宇宙レイヤ), #ロゴ');
 
     トップコンテンツ.forEach(el => {
         if (絞り込み有効) {
@@ -870,18 +871,18 @@ function 登場効果音(ふきだし) {
     if (ふきだし.classList.contains('激情')) {
         return {
             パス: 'https://kimuko11.github.io/unich/se/slide_h.mp3',
-            音量倍率: 0.3
+            音量倍率: 0.25
         };
     }
     if (ふきだし.classList.contains('感情')) {
         return {
             パス: 'https://kimuko11.github.io/unich/se/slide_m.mp3',
-            音量倍率: 0.25
+            音量倍率: 0.2
         };
     }
     return {
         パス: 'https://kimuko11.github.io/unich/se/slide_l.mp3',
-        音量倍率: 0.2
+        音量倍率: 0.15
     };
 }
 
@@ -905,7 +906,7 @@ function 次キャラ処理() {
     キャラ画像.classList.add('登場');
     ふきだし  .classList.add('発話');
 
-    if (初回タップ済み && スイッチ登場アニメ && ふきだし) {
+    if (初回タップ済み && スイッチ登場アニメ && ふきだし) { // 未タップか登場アニメOFFなら登場効果音はスキップ
         const { パス, 音量倍率 } = 登場効果音(ふきだし);
         if (typeof 効果音再生 === 'function') {
             効果音再生(パス, 音量倍率);
@@ -918,7 +919,7 @@ function 次キャラ処理() {
         ふきだし.style.setProperty('--横幅', `${ふきだし.offsetWidth}px`); // ふきだしを均等にフワフワさせるため取得
         ふきだし.style.setProperty('--縦幅', `${ふきだし.offsetHeight}px`);
 
-        if (初回タップ済み) { // 未タップなら効果音はスキップ
+        if (初回タップ済み && スイッチ表情アニメ) { // 未タップか表情アニメOFFなら効果音はスキップ
             const 効果音パス = ふきだし.dataset.se;
             if (効果音パス) {
                 const 音量倍率 = parseFloat(ふきだし.dataset.sv || '1'); // data-sv 未設定時は 1
@@ -1330,10 +1331,11 @@ function 効果音キャッシュ化() {
         }
     });
 
+    効果音一覧.add('https://kimuko11.github.io/unich/se/ryusei_s.mp3'); // 見出しのSE
+    効果音一覧.add('https://kimuko11.github.io/unich/se/slide_h.mp3');  // スライド登場のSE
+    効果音一覧.add('https://kimuko11.github.io/unich/se/rakka.mp3');
+    効果音一覧.add('https://kimuko11.github.io/unich/se/kansei_hakusyu_l.mp3');
     効果音一覧.add('https://kimuko11.github.io/unich/se/button_m.mp3'); // 音声ONのSE
-    効果音一覧.add('https://kimuko11.github.io/unich/se/slide_l.mp3');  // スライド登場のSE
-    効果音一覧.add('https://kimuko11.github.io/unich/se/slide_m.mp3');
-    効果音一覧.add('https://kimuko11.github.io/unich/se/slide_h.mp3');
 
     効果音一覧.forEach(パス => {
         if (typeof 効果音読み込み === 'function') {

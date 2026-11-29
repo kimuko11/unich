@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>🌌宇宙よろず相談室 📻#001 - 回答</title>
+
+    <link rel="stylesheet" href="../cm/style.css">
+    <link rel="stylesheet" href="../cm/back.css">
+    <link rel="stylesheet" href="../cm/head.css">
+    <link rel="stylesheet" href="../cm/top.css">
+    <link rel="stylesheet" href="../cm/main.css">
+    <link rel="stylesheet" href="../cm/anm_ch.css">
+    <link rel="stylesheet" href="../cm/anm.css">
+
+    <script src="../cm/script.js" defer></script>
+</head>
+
+<body>
+
+
+<!-- ↔️ローディング・マスク -->
+
+<div id="暗幕"></div>
+
+
+<!-- ↔️ヘッダ -->
+
+<header class="ヘッダ">
+
+    <!-- 🔹ロゴ -->
+
+    <div id="ロゴ" class="ロゴ">
+
+        <div class="半縮 発光 横滑" style="--待機: 1s;">
+            <img src="../im/logo.webp" alt="🦉宇宙よろず相談室🐰">
+            <img src="../im/logo_onair_001.webp" class="差分" style="cursor: pointer;">
+        </div>
+
+        <div class="ヘッダ💬 横並">
+            <a href="oa_001.html">🔙#001</a>
+            <a href="../index.html">🔝TOP</a>
+            <a href="#">🔜楽屋裏</a>
+        </div>
+
+    </div>
+
+    <!-- 🔹開発と設定 -->
+
+    <div id="開発コンテナ"></div>
+    <div id="設定コンテナ"></div>
+
+</header>
+
+
+<!-- ↔️メイン -->
+
+<!-- 🔹宇宙視差背景 ⚠️--ずれ幅と--視差速度はページ長さによって調整する -->
+
+<main class="宇宙全体" style="--ずれ幅: 150vh; --視差速度: -100px;">
+
+    <div class="宇宙レイヤ 遠景"></div>
+    <div class="宇宙レイヤ 中景"></div>
+    <div class="宇宙レイヤ 流星"></div>
+    <div class="宇宙レイヤ 近景"></div>
+    <div class="星群"></div>
+
+    <!-- 🔹1画面の空白 (ガイドと流星) ⚠️ * 〇vh は セリフ数 / 10 -->
+
+    <div style="margin: calc(50vh - var(--画像サイズ, 4) * 1vh) 0;">
+        <p class="上下 中央">
+            <span class="連動消滅">
+                <span class="出現" style="--待機: 1s;">🔻<span class="極小">ゆっくり画面スクロールして下さい</span>🔻</span>
+            </span>
+        </p>
+    </div>
+
+    <div class="画像" style="padding: calc(50vh - var(--画像サイズ, 4) * 1vh) 0;">
+        <img src="../im/ryusei.webp" class="🌠 ▼" style="--待機: 1s;"
+            data-sw = "1"
+            data-se = "../se/hikari_m.mp3"
+            data-sv = "0.1">
+    </div>
+
+    <!-- 🔹変数メモ
+
+    ◾ CSS 変数
+    🥸,🐰,👤: --間隔 px (上との間隔の増減)
+    キャラ画像: --サイズ % (画像サイズの増減), --被り幅 px (ふきだしへの被り幅の増減)
+    💬:        --左/右尻尾 px (尻尾距離の増減) --左/右余白 % (ふきだし占有率の増減)
+
+     ◾ アニメ変数
+     --起点 %, --時間 s, --待機 s, ( --倍率 0, --距離 px, --角度 deg)
+
+    ◾ 💬カスタムデータ
+    data-sp: 文字速度の倍率   (20倍で通常の1行相当の時間)
+    data-vv: ボイス音量の倍率 (効果音量はデフォ0.32なので、0～3倍を推奨)
+    data-sw: 効果音の待機時間 (秒)
+    data-se: 効果音 URL
+    data-sv: 効果音量の倍率   (効果音量はデフォ0.32なので、0～3倍を推奨)
+    data-wt: セリフ終了後のタメ文字数
+    -->
+
+    <!-- 🔹セリフ 1 ～ 10 -->
+
+    <div class="描画省略" style="--省略幅: 450vh;">
+    <div class="対話全体枠">
+
+        <!-- 1. よい気分になる見方をイメージしてみた -->
+        <div class="🐰">
+            <div class="キャラ画像 身体_縦伸" style="--被り幅: 10px;">
+                <img src="../ch/ua_makasero.webp">
+                <img src="../ch/ua_makasero_hikari.webp"   alt="✨" class="差分 発射→拍動" style="--起点: 90% 43.5%; --倍率: 1.3;">
+                <img src="../ch/ua_makasero_kuchi.webp"    alt="👄" class="差分 パク"       style="--起点: 50% 59%;">
+                <img src="../ch/ua_makasero_makasero.webp" alt="💨" class="差分 発射"       style="--起点: 50% 70%; --時間: 2s; --待機: 1s;">
+                <img src="../ch/ua_makasero_ude.webp"      alt="💪" class="差分 発射"       style="--起点: 50% 90%; --倍率: 1.05;">
+            </div>
+            <div class  = "💬 感情" style="--左尻尾: 25px;"
+                data-se = "../se/button_kaito.mp3"
+                data-sv = "0.3">
+                じゃあ、<br>
+                ユニちゃんがよい気分を保てゆと思う見方を発表すゆでしゅ。
+            </div>
+        </div>
+
+        <!-- 2. ワクワク♪ -->
+        <div class="🥸">
+            <div class="キャラ画像 身体_縦伸" style="--被り幅: 10px;">
+                <img src="../ch/dt_ok-migi.webp">
+            </div>
+            <div class  = "💬" style="--右余白: 7%; --右尻尾: -30px; padding-left: 40px; padding-right: 40px;"
+                data-se = "../se/kansei_hakusyu_m.mp3"
+                data-sv = "0.5"
+                data-wt = "20">
+                ヨロw
+            </div>
+        </div>
+
+        <!-- 3. ここまでの対話を材料にして自然と出た、極めて高い視点 -->
+        <div class="🐰" style="--間隔: -20px;">
+            <div class="キャラ画像 身体_横揺">
+                <img src="../ch/ut_genkina-aisatu.webp">
+                <div class="差分 発射">
+                    <img src="../ch/ut_genkina-aisatu_hosi.webp" alt="⭐" class="回転" style="--起点: 89% 34%;">
+                </div>
+                <img src="../ch/ut_genkina-aisatu_kuchi.webp"    alt="👄" class="差分 パク">
+                <div class="差分 発射" style="--起点: 40% 100%; --倍率: 1.05;">
+                    <img src="../ch/ut_genkina-aisatu_ude.webp"  alt="💪" class="横揺" style="--起点: 25% 95%; --角度: 10deg;">
+                </div>
+            </div>
+            <div class  = "💬 感情"
+                data-se = "../se/tojo.mp3"
+                data-sv = "0.5">
+                その親友ちゃんも、「<em>じぶんと同じく神</em>」なのでしゅ！<br>
+                だから偶像崇拝も、神の体験なのでしゅ！<br>
+                まちがいや正解があゆんじゃなくて、ぜんぶ「神の遊び」！<br>
+                ゆってみれば、データ収集をとおちた神自身の拡大に貢献ちてゆのでしゅ、みんなで！<br>
+                だから善も悪もなく、<em>なんでもOK</em>のただひとつの善ちかない…<br>
+                このひとつきりの善が「愛」で、神の本性なのでしゅ！😁ドヤ!!
+            </div>
+        </div>
+
+        <!-- 4. ユニちゃんの理解力に感動 -->
+        <div class="🥸">
+            <div class="キャラ画像 身体_横揺" style="--被り幅: 20px;">
+                <img src="../ch/da_kanrui.webp">
+                <img src="../ch/da_kanrui_hikari.webp" alt="✨" class="差分 発射→拍動" style="--起点: 11% 40%; --時間1: 2s; --時間2: 2s; --倍率: 1.2;">
+                <img src="../ch/da_kanrui_kuchi.webp"  alt="👄" class="差分 ピク">
+            </div>
+            <div class  = "💬 感情"
+                data-se = "../se/kansei_hakusyu_l.mp3"
+                data-sv = "0.5"
+                data-wt = "10">
+                ドヤ顔いただきますたww<br>
+                ユニちゃそ社長、わかりみ深すぎて全小生が泣いたwww<br>
+                そーしてよい気分を保ち続けたなら、おたがいに神として選んだ遊びのテーマは違っても、自分が好む世界線に進むことは確実ですぢゃ♥️
+            </div>
+        </div>
+
+        <!-- 5. すでについているモメンタムの変更は簡単ではない自覚あり -->
+        <div class="🐰">
+            <div class="キャラ画像 身体_縦伸" style="--被り幅: 10px;">
+                <img src="../ch/uf_bimyo.webp">
+                <img src="../ch/uf_bimyo_ude.webp" alt="💪" class="差分 発射" style="--起点: 25% 90%; --倍率: 1;">
+            </div>
+            <div class  = "💬" style="--左尻尾: 10px;"
+                data-se = "../se/bozen.mp3">
+                ……でも、いざじぶんが感情的になったときに、こんなふーに神とちて考えられゆ自信はぜんぜんないでしゅねえ…。
+            </div>
+        </div>
+
+        <!-- 6. エゴのどんな体験も神の拡大プロセスの一部 -->
+        <div class="🥸">
+            <div class="キャラ画像 身体_縦伸">
+                <img src="../ch/dt_yorokobi.webp">
+                <img src="../ch/dt_yorokobi_hikari.webp" alt="⚡" class="差分 発射→拍動">
+                <img src="../ch/dt_yorokobi_kuchi.webp"  alt="👄" class="差分 パク"         style="--起点: 50% 71%;">
+                <img src="../ch/dt_ok-migi_ude.webp"     alt="👌" class="差分 発射→拍微動" style="--起点: 80% 100%; --倍率: 1.05;">
+            </div>
+            <div class  = "💬 感情"
+                data-se = "../se/hirameki.mp3"
+                data-wt = "10">
+                それを把握してるだけで控えめに言って神すぎワロタww<br>
+                イヤな気分になった自分も神、イヤな気分も神の体験。<br>
+                そこからどんな好ましい見方を選ぼーかと考えることも神の新しい体験であり拡大。<br>
+                神の視点から見れば失敗も間違いもない…神自身を拡大しただけで圧倒的大感謝の嵐♥️<br>
+                これで宇宙のどこかに問題ありますかなwww
+            </div>
+        </div>
+
+        <!-- 7. 隠していた自分の密かな嗜好を許容し始める -->
+        <div class="🐰">
+            <div class="キャラ画像 身体_横揺">
+                <img src="../ch/uf_mojimoji.webp">
+                <img src="../ch/uf_mojimoji_heart.webp"    alt="♥️" class="差分 発射→拍動"   style="--起点: 50% 90%; --時間1: 2s; --時間2: 2s; --待機1: 2s;">
+                <img src="../ch/uf_mojimoji_me.webp"       alt="👀" class="差分 目瞬"         style="--起点: 50% 76%;">
+                <img src="../ch/uf_mojimoji_mojimoji.webp" alt="💨" class="差分 発射"         style="--起点: 50% 95%; --時間: 2s; --待機: 1s;">
+                <img src="../ch/uf_mojimoji_ude.webp"      alt="🙏" class="差分 発射→拍微動" style="--起点: 50% 95%; --倍率: 1.03;">
+
+            </div>
+            <div class  = "💬" style="--左尻尾: 10px;"
+                data-sw ="2"
+                data-se = "../se/heart.mp3">
+                ……あのねえ、じつははじめて告白すゆんだけど、ユニちゃん、大好きな推ちキャラがいゆのでしゅ。
+            </div>
+        </div>
+
+        <!-- 8. ユニちゃんの気を引くキャラを知ることができる期待感 -->
+        <div class="🥸">
+            <div class="キャラ画像 身体_拍動" style="--時間2: 0.25s; --被り幅: 20px;">
+                <img src="../ch/dt_nani.webp">
+                <img src="../ch/dt_nani_odoroki.webp" alt="⚡" class="差分 発射">
+                <img src="../ch/dt_nani_me.webp"      alt="👀" class="差分 拍動→目瞬" style="--起点: 50% 58%;">
+                <img src="../ch/dt_nani_me2.webp"     alt="👀" class="差分 出現→消滅" style="--時間: 1s; --待機: 1s;">
+                <img src="../ch/dt_nani_kuchi.webp"   alt="👄" class="差分 パク"       style="--起点: 50% 71%; --時間: 0.17s;">
+            </div>
+            <div class  = "💬 激情"
+                data-se = "../se/kodo_comical.mp3"
+                data-sv = "2"
+                data-wt = "10">
+                キタコレwww<br>
+                何ですかのう、イマドキの女児は何にエモみ爆発なのか、極めて興味シンシンですじゃ！ﾌﾝｽﾌﾝｽ!!
+            </div>
+        </div>
+
+        <!-- 9. 幼女らしからぬ意外な好みと、列海王構文 -->
+        <div class="🐰">
+            <div class="キャラ画像 身体_横揺" style="--被り幅: 10px;">
+                <img src="../ch/ua_munekyun.webp">
+                <img src="../ch/ua_munekyun_me.webp"    alt="👀" class="差分 目瞬" style="--起点: 50% 55%;">
+                <img src="../ch/ua_munekyun_kuchi.webp" alt="👄" class="差分 ピク">
+            </div>
+            <div class  = "💬" style="--左尻尾: 25px;"
+                data-se = "../se/utukusi.mp3"
+                data-wt = "10">
+                ユニちゃん……聖帝サ〇ザーさまをひとめ見た瞬間から胸キュン母性がとまらないのでしゅ♥️♥️<br>
+                サウ〇ーさまのフィギュアなら、もらってやってもいっこうにかまわぬでしゅぞ。
+            </div>
+        </div>
+
+        <!-- 10. 予想のはるか斜め上をいくユニちゃんの趣味に衝撃 -->
+        <div class="🥸">
+            <div class="キャラ画像" style="--サイズ: -4%; --被り幅: 10px;">
+                <img src="../ch/dt_abon.webp">
+                <img src="../ch/dt_abon_kuchi.webp" alt="👄" class="差分 縦開" style="--起点: 50% 70%;">
+            </div>
+            <div class  = "💬" style="--右余白: 6%; --右尻尾: -20px; padding-left: 40px; padding-right: 40px;"
+                data-sp = "5"
+                data-se = "../se/orin.mp3">
+                あぼーん
+            </div>
+        </div>
+
+    </div>
+    </div> <!-- セリフ 1 ～ 10 ここまで -->
+
+    <div class="□50"></div>
+
+    <!-- 🔹流星 -->
+
+    <div class="画像 □50">
+        <img src="../im/ryusei.webp" class="🌠 ▼"
+            data-se = "../se/ochi.mp3">
+    </div>
+
+    <!-- 🔹あとがき -->
+
+    <p class="白枠">
+        <span class="見出頭 拡大 ▼">✒️</span>
+        <span class="見出文 横滑 ▼"
+            data-se = "../se/ryusei_s.mp3"
+            data-sv = "0.2">
+            ON AIR #001 あとがき</span>
+    </p>
+
+    <p class="日付 出現 ▼">2026年11月 記</p>
+
+
+    <div class="文章"> <!-- p の margin-bottom を2倍に上書き -->
+
+    <div><p class="🟥 横滑 ▼" style="--待機: 0.2s;"
+            data-sw = "0.2"
+            data-se = "../se/slide_h.mp3"
+            data-sv = "0.2">
+            というわけで、「宇宙よろず相談室」、最後まで見て (聴いて) いただき、ありがとうございました‼️‼️‼️
+    </p></div>
+
+    <div><p class="横滑 ▼" style="--待機: 0.4s; --方向: -1;"
+            data-sw = "0.4"
+            data-se = "../se/slide_m.mp3"
+            data-sv = "0.2">
+            一応作者の、<ruby>木村晃士<rt>きむらこうじ</rt></ruby>です！
+    </p></div>
+
+    <div><p class="横滑 改幅5 ▼" style="--待機: 0.6s;"
+            data-sw = "0.6"
+            data-se = "../se/slide_l.mp3"
+            data-sv = "0.2">
+            Dr.YOU とユニちゃんによるスピリチュアル・ラジオ番組、あなたにも楽しんでもらえたなら嬉しいのですけど、どーでしょね☺️
+    </p></div>
+
+    <div class="画像">
+        <img src="../im/hosi.webp" class="✨ ▼ □15">
+    </div>
+
+
+    <div><p class="🟥 横滑 ▼"
+            data-se = "../se/slide_l.mp3"
+            data-sv = "0.2">
+            まず、ON AIR #001 が生まれたきっかけをば。<br>
+            <span class="小字 銀 出現 ▼" style="--時間: 2s;">（本作全体のきっかけについては、<a href="pr_026_11.html" class="金 下線">UNI-CH、誕生秘話</a> をご覧ください）</span>
+    </p></div>
+
+    <div><p class="横滑 ▼" style="--待機: 0.2s; --方向: -1;"
+            data-sw = "0.2"
+            data-se = "../se/slide_l.mp3"
+            data-sv = "0.2">
+            私の創作手順では、まず始めに「<ruby>人物像<rt>キャラクター</rt></ruby>」を作ります。<br>
+            作者の意思とは無関係に自由に動きしゃべる「固有周波数」を。
+    </p></div>
+
+    <div><p class="横滑 ▼" style="--待機: 0.4s;"
+            data-sw = "0.4"
+            data-se = "../se/slide_l.mp3"
+            data-sv = "0.2">
+            私の好みとして、教える側のキャラクターが偉そうなのは得意ではないので、思いっきし「おバカ」にします。
+    </p></div>
+
+    <div class="対話全体枠">
+        <div class="👤" style="position: relative;">
+            <div class="キャラ画像 身体_縦伸" style="--サイズ: -8%; --被り幅: -5px;">
+                <img src="../ch/kk_026_11.webp" alt="👤">
+                <img src="../ch/ut_sabun_denkyu.webp" alt="💡" class="差分 発射" style="--起点: 50% 50%; margin: -20% 0 0 15%;">
+            </div>
+
+            <img src="../pc/tomo_kou.jpg" alt="ともしび仙人とこうじうさぎ"
+                class="画像_s 出現 ▼" style="--待機: 3s; --時間: 3s; --出現: 0.6; position: absolute; top: -25px; right: 0;"
+                data-sw = "3"
+                data-se = "../se/moso.mp3">
+
+            <div class  = "💬 感情 小字" style="--左尻尾: 0px;"
+                data-vv = "0.5"
+                data-se = "../se/hirameki.mp3">
+                むか〜し<br>書いていて楽しかった「とも◯び仙人」というエッチでおバカなキャラクターがいたな…<br>
+                よし、セルフ・オマージュしよう！<br>
+                うん、今回は形而上学者のオタク廃人とか、めっちゃ楽しそーだぞ♪
+            </div>
+        </div>
+    </div>
+
+    <div class="□5"></div>
+
+    <div><p class="横滑 ▼"
+            data-se = "../se/slide_m.mp3"
+            data-sv = "0.2">
+            というわけで、Dr.YOU が生まれました。<br>
+            <span class="小字 銀 出現 ▼" style="--時間: 2s;">（外側の権威が教えてくれるのではなく、彼は「あなた自身」だという意味を込めて「Dr.YOU」という名になりました）</span>
+    </p></div>
+
+    <div><p class="横滑 ▼" style="--待機: 0.2s; --方向: -1;"
+            data-sw = "0.2"
+            data-se = "../se/slide_l.mp3"
+            data-sv = "0.2">
+            ユニちゃん社長がうさぎの着ぐるみを着ているのも、と◯しび仙人の相方がうさぎだったからという、ただそれだけの理由🤭
+    </p></div>
+
+    <p style="padding: 0;">
+        <img src="../pc/dc_001_02.webp" alt="Dr.YOU 初描き" align="right"
+            class="画像_s 出現 ▼" style="--待機: 1s; --出現: 0.5; margin: -2rem 0 -2rem -2rem;">
+    </p>
+
+    <div><p class="横滑 ▼" style="--待機: 0.4s;"
+            data-sw = "0.4"
+            data-se = "../se/slide_l.mp3"
+            data-sv = "0.2">
+            ひょいと Dr.YOU のデザインを試し描きしたら、なんか勝手に「萌えフィギュア」を持っていたので、自動的に今回の「偶像崇拝」というテーマが生まれました。
+    </p></div>
+
+    <div><p class="横滑 ▼ 改幅5" style="--待機: 0.6s; --方向: -1;"
+            data-sw = "0.6"
+            data-se = "../se/slide_m.mp3"
+            data-sv = "0.2">
+            まあ、第1回目のテーマとしては、偶像崇拝なんてマニアックすぎるなあ…と思ったのですが、<ruby>理屈<rt>エゴ</rt></ruby>の声は無視して勢いで GO！<br>
+            ふたりが勝手に動いて、大満足の面白い内容になりました🎵
+    </p></div>
+
+    <div class="画像">
+        <img src="../im/hosi.webp" class="✨ ▼ □15">
+    </div>
+
+
+    <div><p class="🟥 横滑 ▼"
+            data-se = "../se/slide_m.mp3"
+            data-sv = "0.2">
+            今後も基本的に１話完結方式で、それを<em>全話無料</em>で配信します。
+    </p></div>
+
+    <div><p class="横滑 ▼" style="--待機: 0.2s; --方向: -1;"
+            data-sw = "0.2"
+            data-se = "../se/slide_l.mp3"
+            data-sv = "0.2">
+            「じゃあ、コンテンツを継続していくための収益はどーするの？」と思われるかもしれませんが、毎回番外編として「<em>配信後の楽屋裏</em> (有料)」を用意します。
+    </p></div>
+
+    <div><p class="横滑 ▼" style="--待機: 0.4s;"
+            data-sw = "0.4"
+            data-se = "../se/slide_l.mp3"
+            data-sv = "0.2">
+            楽屋裏は「本配信を気に入ってくださったかた向けのファンサービス」として、ユル〜いお遊び的な位置づけです。
+    </p></div>
+
+    <div><p class="横滑 ▼ 改幅5" style="--待機: 0.6s; --方向: -1;"
+            data-sw = "0.6"
+            data-se = "../se/slide_m.mp3"
+            data-sv = "0.2">
+            ON AIR #001 のアヤシイ楽屋裏はサンプルとして無料にしていますので、よろしければ続けてお楽しみください😉<span class="発光">⭐</span>
+    </p></div>
+
+    <p class="出現 ▼ 改幅5" style="--待機: 0.8s;"
+            data-sw = "0.8"
+            data-se = "../se/hikari_l.mp3"
+            data-sv = "0.2">
+            ON AIR #001 楽屋裏（制作中、未リンク）
+    </p>
+
+    </div> <!-- 文章 ここまで -->
+
+    <div class="□100"></div>
+
+</main>
+
+<div class="夜景"></div>
+
+
+<!-- ↔️SVGフィルタ -->
+
+<div id="SVGフィルタ"></div>
+
+</body>
+</html>

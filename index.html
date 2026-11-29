@@ -9,23 +9,19 @@
     <link rel="stylesheet" href="cm/style.css">
     <link rel="stylesheet" href="cm/back.css">
     <link rel="stylesheet" href="cm/head.css">
+    <link rel="stylesheet" href="cm/index.css">
     <link rel="stylesheet" href="cm/top.css">
     <link rel="stylesheet" href="cm/main.css">
     <link rel="stylesheet" href="cm/anm_ch.css">
     <link rel="stylesheet" href="cm/anm.css">
 
-    <script>
-        window.追加読み込みリスト = [
-            'im/logo_subtitle.webp'
-        ];
-    </script>
     <script src="cm/script.js" defer></script>
 </head>
 
 <body data-app-base-time="1000"> <!-- ⚠️出現基準時間 -->
 
 
-<!-- ↔️ローディング・マスク -->
+<!-- ↔️ローディングマスク -->
 
 <div id="暗幕"></div>
 
@@ -37,12 +33,14 @@
     <!-- 🔹ロゴ -->
 
     <div id="ロゴ" class="ロゴ">
-        <div class="ロゴ画像">
-            <div class="拡大 発光">
-                <img src="im/logo.webp" alt="🦉宇宙よろず相談室🐰">
-                <img src="im/logo_subtitle.webp" class="差分 出現" style="--待機: 1s;">
-            </div>
+
+        <div class="巻送半縮">
+        <div class="発光 拡大">
+            <img src="im/logo.webp" alt="🦉宇宙よろず相談室🐰">
+            <img src="im/logo_subtitle.webp" class="差分 出現" style="--待機: 1s;">
         </div>
+        </div>
+
     </div>
 
     <!-- 🔹開発と設定 -->
@@ -53,119 +51,122 @@
 </header>
 
 
-<!-- ↔️コンテンツリンク -->
+<!-- ↔️メイン -->
 
 <!-- 🔹宇宙視差背景 ⚠️--ずれ幅と--視差速度はページ長さによって調整する -->
 
 <main class="宇宙全体" style="--ずれ幅: 150vh; --視差速度: -10px;">
 
-    <div class="宇宙レイヤー 遠景"></div>
-    <div class="宇宙レイヤー 中景"></div>
-    <div class="宇宙レイヤー 流星"></div>
-    <div class="宇宙レイヤー 近景"></div>
+    <div class="宇宙レイヤ 遠景"></div>
+    <div class="宇宙レイヤ 中景"></div>
+    <div class="宇宙レイヤ 流星"></div>
+    <div class="宇宙レイヤ 近景"></div>
     <div class="星群"></div>
 
-    <div class="改幅15"></div>
+    <div class="□20"></div>
 
-    <div class="コンテンツリンク">
 
-        <!-- 🔹本配信 -->
+    <!-- ↔️コンテンツ目録 -->
 
-        <div class="コンテナ 本配信">
+    <div class="目録">
 
-        <p class="星群 ▼"></p> <!-- ▼ は JS でスクロール出現を監視 (data-th で出現割合を指定) -->
-        <p class="白枠" style="padding-bottom: 1rem;">
-            <span class="黒枠 極大 拡大 ▼">📻</span>
-            <span class="差分 黒枠 大字 太字 橙 横滑 ▼" style="margin: 0.4em;"
+    <!-- 🔹本配信 -->
+
+    <div class="題目 本配信">
+
+        <!-- 🔹index.css
+        ｢.題目 .出現｣: --待機: 1s (▼出現基準時間も1s、トップページは演出よりも実務重視)
+        ｢.題目 .発光｣: サムネデザイン
+        -->
+
+        <p class="星群 ▼"></p>
+        <p class="白枠 □">
+            <span class="見出頭 拡大 ▼">📻</span>
+            <span class="見出文 横滑 ▼"
                 data-se = "../se/ryusei_s.mp3"
                 data-sv = "0.2">
                 本配信
             </span>
         </p>
 
-        <p class="出現" style="--待機: 1s; padding-bottom: 5rem;">
-            <a href="00/oa_001.html">
-                <span class="差分 発光" style="right: 1rem; width: 50%; height: 3.5rem; background: url('pc/dc_001.webp') 50% 40% no-repeat;"></span>
-                <span class="差分" style="height: 3.5rem;">
+        <p class="出現">
+            <a href="0/oa_001.html">
+                <span class="差分 発光" style="background: url('pc/dc_001.webp') 45% 40%;"></span>
+                <span class="差分">
                     <span class="小字">ON AIR #001</span><br>
                     いけない♥️アイドル
                 </span>
             </a>
         </p>
 
-        <p class="出現" style="--待機: 1s; padding-bottom: 5rem;">
+        <p class="出現">
             <a href="#">
-                <span class="差分 発光" style="right: 1rem; width: 50%; height: 3.5rem; background: gray;"></span>
-                <span class="差分" style="height: 3.5rem;">
+                <span class="差分 発光"></span>
+                <span class="差分">
                     <span class="小字">ON AIR #002</span><br>
                     タイトル未定
                 </span>
             </a>
         </p>
 
-        </div>
+    </div>
 
-        <!-- 🔹番外編 -->
+    <!-- 🔹番外編 -->
 
-        <div class="コンテナ 番外編">
+    <div class="題目 番外編">
 
         <p class="星群 ▼"></p>
-        <p class="白枠" style="padding-bottom: 1rem;">
-            <span class="黒枠 極大 拡大 ▼">🎛️</span>
-            <span class="差分 黒枠 大字 太字 橙 横滑 ▼" style="margin: 0.4em;">番外編</span>
+        <p class="白枠 □">
+            <span class="見出頭 拡大 ▼">🎛️</span>
+            <span class="見出文 横滑 ▼">番外編</span>
         </p>
 
-        <p class="出現" style="--待機: 1s; padding-bottom: 5rem;">
+        <p class="出現">
             <a href="#">
-                <span class="差分 発光" style="right: 1rem; width: 50%; height: 3.5rem; background: gray;"></span>
-                <span class="差分" style="height: 3.5rem;">
+                <span class="差分 発光"></span>
+                <span class="差分">
                     <span class="小字">#001 楽屋裏</span><br>
                     サンキュー♥️エッゴ
                 </span>
             </a>
         </p>
 
-        <p class="出現" style="--待機: 1s; padding-bottom: 5rem;">
+        <p class="出現">
             <a href="#">
-                <span class="差分 発光" style="right: 1rem; width: 50%; height: 3.5rem; background: gray;"></span>
-                <span class="差分" style="height: 3.5rem;">
+                <span class="差分 発光"></span>
+                <span class="差分">
                     <span class="小字">#002 楽屋裏</span><br>
                     タイトル未定
                 </span>
             </a>
         </p>
 
-        </div>
+    </div>
 
-        <!-- 🔹情報 -->
+    <!-- 🔹著作者 -->
 
-        <div class="コンテナ 情報">
+    <div class="題目 著作者">
 
         <p class="星群 ▼" ></p>
-        <p class="白枠" style="padding-bottom: 1rem;">
-            <span class="黒枠 極大 拡大 ▼">🌞</span>
-            <span class="差分 黒枠 大字 太字 橙 横滑 ▼" style="margin: 0.4em;">作者紹介</span>
+        <p class="白枠 □">
+            <span class="見出頭 拡大 ▼">🌞</span>
+            <span class="見出文 横滑 ▼">著作者</span>
         </p>
 
-        <p class="出現" style="--待機: 1s; padding-bottom: 5rem;">
-            <a href="00/pr_026_11.html">
-                <span class="差分 発光" style="right: 1rem; width: 50%; height: 3.5rem;
-                    background:
-                    url('pc/pr_026_11_dc.webp') no-repeat -30% 110%,
-                    url('pc/pr_026_11_un.webp') no-repeat  10% -30%,
-                    url('pc/pr_026_11.webp')    no-repeat  50%  32% ;"></span>
-                <span class="差分" style="height: 3.5rem;">
+        <p class="出現">
+            <a href="0/pr_026_11.html">
+                <span class="差分 発光" style="background: url('pc/pr_026_11.webp') 60% 32%;"></span>
+                <span class="差分">
                     <span class="小字">2026. 11</span><br>
                     UNI-CH、誕生秘話
                 </span>
             </a>
         </p>
 
-        </div>
-
     </div>
 
-    
+    </div> <!-- 目録 ここまで -->
+
 </main>
 
 <div class="夜景"></div>

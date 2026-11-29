@@ -10,7 +10,7 @@
     width: 100%;
 }
 
-.宇宙レイヤー {
+.宇宙レイヤ {
     position: fixed; /* scroll(root)と同期させるため固定 */
     top:      0;
     left:     0;
@@ -149,14 +149,6 @@
     }
 }
 
-.✨ {
-    scale: 0;opacity:   0;
-    transform-origin: top right;
-    animation: 拡大 calc(var(--時間, 1s) / var(--アニメ速度, 1)) calc(var(--待機, 0s) / var(--アニメ速度, 1)) ease-in forwards,
-               出現 calc(var(--時間, 2s) / var(--アニメ速度, 1)) calc(var(--待機, 0s) / var(--アニメ速度, 1)) ease-in forwards,
-               近景・瞬き 2s calc(var(--待機, 0s) + 2s / var(--アニメ速度, 1)) ease-in-out infinite alternate;
-}
-
 
 /* #️⃣ライン */
 
@@ -171,9 +163,10 @@
 }
 
 .夜景 {
-    height:     43px;
+    --消滅: 0.7;
+    height: 43px;
     background: url('https://kimuko11.github.io/unich/im/yakei.webp') repeat-x;
 
     animation: 出現 calc(1s / var(--アニメ速度, 1)) calc(var(--待機, 0s) / var(--アニメ速度, 1)) linear forwards,
-               点滅 calc(5s / var(--アニメ速度, 1)) calc(var(--待機, 0s) + 1s / var(--アニメ速度, 1)) ease-in-out infinite alternate;
+               消滅 calc(5s / var(--アニメ速度, 1)) calc(var(--待機, 0s) + 1s / var(--アニメ速度, 1)) ease-in-out infinite alternate;
 }
