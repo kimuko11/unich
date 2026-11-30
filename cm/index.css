@@ -9,7 +9,7 @@
     width: 100%;
 }
 
-/* 🔹 1200px以上 1800px未満 (2列構成) */
+/* 🔹画面 1200px以上 1800px未満 (2列構成) */
 
 @media (min-width: 1200px) and (max-width: 1799.98px) {
     .目録 {
@@ -35,7 +35,7 @@
     }
 }
 
-/* 🔹 1800px以上 (3列構成） */
+/* 🔹画面 1800px以上 (3列構成） */
 
 @media (min-width: 1800px) {
     .目録 {
@@ -75,11 +75,15 @@
 .題目 .発光 {
     right: 1rem;
 
-    width:  50%;
+    width:  calc(46% + var(--画像サイズ, 4) * 1%); /* 画面横幅の 46～55% */
     height: 3rem;
 
     background: gray no-repeat;
 
-    filter: drop-shadow(0 0 10px var(--中光, #888))
+    filter: drop-shadow(0 0 10px var(--中光, gray))
             brightness(0.5);
+}
+.題目 .出現:hover .発光 {
+    filter: drop-shadow(0 0 10px seashell)
+            brightness(1);
 }

@@ -3,36 +3,37 @@
 /* #️⃣リセット */
 
 *, *::before, *::after {
-    box-sizing: border-box;
+    box-sizing: border-box; /* 標準余白をゼロに */
     margin:  0;
     padding: 0;
-    -webkit-tap-highlight-color: transparent; /* タップ影を消す */
+    -webkit-tap-highlight-color: transparent; /* タップ影の消去 */
 }
 
 /* 🔹個別リセット */
 
 html {
     font-size: 100%;
-    scroll-behavior: smooth; /* 滑らかスクロール */
+    scroll-behavior: smooth; /* スクロールを滑らかに */
 }
 
 body {
     display:        flex;
     flex-direction: column;
-    min-height:     100vh; min-height: 100dvh; /* 最低限画面の高さいっぱいに */
 
-    background:black;
+    min-height: 100vh; min-height: 100dvh; /* 最低限画面の高さいっぱいに */
+
+    background:  black;
     font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif; /* 視認性の高い基本フォント */
     font-size:   1rem;
     line-height: 1.5;
-    color:     seashell; /* fff5ee, rgb(255 245 238) */
+    color:       seashell; /* fff5ee, rgb(255 245 238) */
 
     overflow-x: hidden; /* 画面のはみ出し防止 */
     -webkit-font-smoothing: antialiased; /* 文字を滑らかに */
 }
 
 img {
-    display:   block; /* 画像下の隙間を消す */
+    display:   block; /* 画像下の隙間を消去 */
     max-width: 100%;  /* 画面のはみ出し防止 */
     height:    auto;  /* 縦横比の維持 */
 }
@@ -51,10 +52,10 @@ input, button, textarea, select {
 }
 
 a {
-    text-decoration: none;
+    text-decoration: none; /* リンクの無装飾化 */
     color: inherit;
 }
-a:hover { color: var(--強光, seashell); }
+a:hover { color: var(--強光, white); }
 
 
 /* #️⃣グローバル変数 */
@@ -65,9 +66,9 @@ a:hover { color: var(--強光, seashell); }
 }
 
 
-/* #️⃣文字枠, ふきだし */
+/* #️⃣ふきだし, 文字枠 p */
 
-p, .💬, .ヘッダ {    
+.💬, .ヘッダ, p { /* 文字に黒枠付加 (SVGより荒いが軽い) */
     text-shadow:
         0  1px #000,      /* 下 */
        -1px  0 #111,      /* 左 */
@@ -75,21 +76,19 @@ p, .💬, .ヘッダ {
         0 -1px #222,      /* 上 */
         0  2px 2px #000;  /* 影 */
 }
+.💬, .ヘッダ💬 { padding: 20px; } /* ふきだし枠内の余白 */
 
 p {
     position: relative;
 
-    margin:  0 auto 5vh;
-    padding: 0 1rem;
+    margin:  0 auto 5vh; /* 中央揃え、bottom のみ画面縦幅の 5% (1～3rem相当) */
+    padding: 0 1rem;     /* 左右余白 */
 
-    max-width: 600px; /* 最大横幅 600px */
+    max-width: 600px;
 
-    line-height: 1.75;
+    line-height: 1.75;   /* 文字のみコンテンツは行間を 0.25 広めに */
 }
-.目録 { margin-bottom: 5rem; }
-.文章 p { margin-bottom: 10vh; }
-
-.💬, .ヘッダ💬 { padding: 20px; }
+.文章 p { margin-bottom: 10vh; } /* .文章 内 p の bottom 縦幅 10% */
 
 
 /* #️⃣画像枠 */
@@ -103,21 +102,35 @@ p {
 
     margin: 0 auto;
 
-    width: calc(82% + var(--画像サイズ, 4) * 2%);
+    width:     calc(82% + var(--画像サイズ, 4) * 2%);   /* 画面横幅の 82～100% */
     max-width: 400px;
 }
 
-.小画 { width: calc(41% + var(--画像サイズ, 4) * 1%); }
+.小画 { width: calc(41% + var(--画像サイズ, 4) * 1%); } /* 画面横幅の 41～50% */
 .大画 { max-width: 600px; }
 
 
 /* #️⃣配置 */
 
+.縦列 {
+    display:        flex;
+    flex-direction: column;
+}
+
+.横並 {
+    display:         flex;
+    justify-content: space-between; /* 均等化 */
+    align-items:     center;
+    flex-wrap:       wrap;          /* 下段折り返し */
+    white-space:     nowrap;
+}
+
 .中央 { text-align: center; }
 .左寄 { text-align: left; }
 .右寄 { text-align: right; }
 
-.塊 { display: block; }
+.塊   { display: block; }
+.行   { display: inline; }
 
 .差分 { position: absolute; top: 0%; }
 
@@ -164,13 +177,13 @@ b, em {
 .桃 { color: deeppink; }
 .水 { color: aqua; }
 .銀 { color: silver; }
-.灰 { color: #888; }
+.灰 { color: gray; }
 
 :root {
-    --弱光:   rgba(255, 245, 238, 0.25); /* #888 */
-    --中光:   rgba(255, 245, 238, 0.50); /* #888 */
+    --弱光:   rgba(255, 245, 238, 0.25); /* 代替: gray */
+    --中光:   rgba(255, 245, 238, 0.50); /* 代替: gray */
     --強光:   seashell;
-    --標準色: rgba(169, 169, 169, 0.5); /* #777 (ふきだし背景) */
+    --標準色: rgba(169, 169, 169, 0.5); /* #777 (ふきだし背景 未使用なら削除予定) */
 }
 
 /* 🔹文字装飾 */
@@ -183,16 +196,16 @@ b, em {
 
     background-color: #bf0000;
     font-size:        3rem;
-    font-weight:      bold;
+    font-weight:      900;
     line-height:      1;
-    color:            var(--強光, seashell);
+    color:            seashell;
 
-    box-shadow:  0 0 10px red;
-    text-shadow: 0 0 5px var(--強光, seashell);
+    box-shadow:  0 0 10px #bf0000;
+    text-shadow: 0 0  5px seashell;
 }
 
 .見出頭 {
-    margin:      0;
+    margin:    0;
     font-size: 2.5rem; line-height: 1;
     /* + 黒枠 */
 }
@@ -262,18 +275,19 @@ b, em {
 
 .白枠 {
     filter: url(#siro-waku)
-            drop-shadow(0 0 10px var(--中光, #888)); 
+            drop-shadow(0 0 10px var(--中光, gray)); 
 }
 
-.発光, em, .キャラ画像 { filter: drop-shadow(0 0 10px var(--中光, #888)); }
-.発光, em { transition: filter 1s ease; } /* 滑らかな発光・消光 (transition がすでにある要素は2重にしないようそちらで行う) */
+.発光, em,
+.キャラ画像 { filter: drop-shadow(0 0 10px var(--中光, gray)); }
+.発光, em   { transition: filter 1s; } /* 滑らかな発光・消光のため (※transition が指定されてる要素は2重にしないようそちらで行う) */
 
 
 /* #️⃣設定: 光の効果 OFF */
 
+body.消光 em,
 body.消光 .発光,
 body.消光 .白枠,
-body.消光 em,
 body.消光 .キャラ画像,
 body.消光 .💬::before {
     filter:          none;

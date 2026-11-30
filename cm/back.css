@@ -2,10 +2,10 @@
 
 /* #️⃣宇宙視差背景 */
 
-.宇宙全体 {
+main {
     position: relative;
-    flex:     1;
-    overflow: clip;
+    flex:     1;    /* body をいっぱいにするため */
+    overflow: clip; /* はみだし防止 */
 
     width: 100%;
 }
@@ -21,54 +21,65 @@
     pointer-events: none;
 }
 
+/* 🔹animation-timeline 非対応デバイスでは星の瞬きのみ (iOS 26 未満) */
+
 .遠景 {
     background: url('https://kimuko11.github.io/unich/im/ucyu_enkei.webp') center top no-repeat;
+    }
+@media (min-width: 2000px) { .遠景 { background-size: 100%; } } /* 画面が遠景の横幅以上の時は拡大 */
 
-    animation:          遠景・動き auto linear forwards;
-    animation-timeline: scroll(root);
-}
-@media (min-width: 2000px) { /* 画面が遠景の横幅以上の時は拡大 */
-    .遠景 { background-size: 100%; }
-}
 .中景 {
     background: url('https://kimuko11.github.io/unich/im/ucyu_cyukei.webp');
-
-    animation:          中景・瞬き 1.7s ease-in-out infinite alternate,
-                        中景・動き auto linear forwards;
-    animation-timeline: auto,
-                        scroll(root);
+    animation:  中景の瞬き 3.1s ease-in-out infinite alternate;
 }
 .近景 {
     background: url('https://kimuko11.github.io/unich/im/ucyu_kinkei.webp');
-
-    animation:          近景・瞬き 1.3s ease-in-out infinite alternate,
-                        近景・動き auto linear forwards;
-    animation-timeline: auto,
-                        scroll(root);
+    animation:  近景の瞬き 2.7s ease-in-out infinite alternate;
 }
 
-@keyframes 遠景・動き {
+/* 🔹animation-timeline 対応デバイスではスクロール併用 */
+
+@supports (animation-timeline: scroll()) {
+    .遠景 {
+        animation: 遠景の動き auto linear forwards;
+        animation-timeline: scroll(root);
+    }
+    .中景 {
+        animation: 中景の動き auto linear forwards,
+                   中景の瞬き 3.1s ease-in-out infinite alternate;
+        animation-timeline: scroll(root),
+                            auto;
+    }
+    .近景 {
+        animation: 近景の動き auto linear forwards,
+                   近景の瞬き 2.7s ease-in-out infinite alternate;
+        animation-timeline: scroll(root),
+                            auto;
+    }
+}
+
+@keyframes 中景の瞬き {
+      0% { opacity: 0.4; }
+     50% { opacity: 0.9; }
+    100% { opacity: 0.5; }
+}
+@keyframes 近景の瞬き {
+      0% { opacity: 1.0; }
+     50% { opacity: 0.5; }
+    100% { opacity: 0.8; }
+}
+
+@keyframes 遠景の動き {
     from { translate: 0 0; }
     to   { translate: 0 var(--視差速度, -1000px); } /* 低速 */
 }
-@keyframes 中景・動き {
+@keyframes 中景の動き {
     from { translate: 0 0; }
     to   { translate: 0 calc(var(--視差速度, -1000px) * 3); } /* 中速 */
 }
-@keyframes 近景・動き {
+@keyframes 近景の動き {
     from { translate: 0 0; }
     to   { translate: 0 calc(var(--視差速度, -1000px) * 9); } /* 高速 */
-}
-
-@keyframes 中景・瞬き {
-      0% { opacity: 0.3; }
-     50% { opacity: 0.8; }
-    100% { opacity: 0.4; }
-}
-@keyframes 近景・瞬き {
-      0% { opacity: 1.0; }
-     50% { opacity: 0.5; }
-    100% { opacity: 0.9; }
 }
 
 
@@ -159,7 +170,7 @@
     opacity:          0;
 
     animation: 出現 calc(1s / var(--アニメ速度, 1)) calc(var(--待機, 0s) / var(--アニメ速度, 1)) linear forwards,
-               近景・瞬き 2s calc(var(--待機, 0s) + 1s / var(--アニメ速度, 1)) ease-in-out infinite alternate;
+               近景の瞬き 2s calc(var(--待機, 0s) + 1s / var(--アニメ速度, 1)) ease-in-out infinite alternate;
 }
 
 .夜景 {
