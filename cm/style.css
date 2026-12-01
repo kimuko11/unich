@@ -55,7 +55,7 @@ a {
     text-decoration: none; /* リンクの無装飾化 */
     color: inherit;
 }
-a:hover { color: var(--強光, white); }
+a:hover { color: white; }
 
 
 /* #️⃣グローバル変数 */
@@ -182,7 +182,7 @@ b, em {
 :root {
     --弱光:   rgba(255, 245, 238, 0.25); /* 代替: gray */
     --中光:   rgba(255, 245, 238, 0.50); /* 代替: gray */
-    --強光:   seashell;
+    --強光:   rgba(255, 245, 238, 0.75); /* 代替: silver */
     --標準色: rgba(169, 169, 169, 0.5); /* #777 (ふきだし背景 未使用なら削除予定) */
 }
 

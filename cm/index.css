@@ -19,17 +19,19 @@
         align-items:           start;
 
         max-width: 1280px;
+
+        gap: 0 1vw;
     }
 
-    .題目.本配信 {
+    .題目#本配信 {
         grid-row:    1;
         grid-column: 1;
     }
-    .題目.番外編 {
+    .題目#番外編 {
         grid-row:    1;
         grid-column: 2;
     }
-    .題目.著作者 {
+    .題目#著作者 {
         grid-row:    2;
         grid-column: 1;
     }
@@ -45,21 +47,25 @@
         align-items:           start;
 
         max-width: 1920px;
+
+        gap: 0 1vw;
     }
 
-    .題目.本配信 {
+    .題目#本配信 {
         grid-row:    1;
         grid-column: 1;
     }
-    .題目.番外編 {
+    .題目#番外編 {
         grid-row:    1;
         grid-column: 2;
     }
-    .題目.著作者 {
+    .題目#著作者 {
         grid-row:    1;
         grid-column: 3;
     }
 }
+
+#本配信, #番外編, #著作者 { scroll-margin-top: 80px; }
 
 /* 🔹リンク装飾 */
 
@@ -72,18 +78,34 @@
     --待機: 1s;
 }
 
-.題目 .発光 {
+.題目 .サムネ {
     right: 1rem;
 
-    width:  calc(46% + var(--画像サイズ, 4) * 1%); /* 画面横幅の 46～55% */
+    width:  calc(60% + var(--画像サイズ, 4) * 1.5%); /* 画面横幅の 60～73.5% */
     height: 3rem;
 
     background: gray no-repeat;
 
-    filter: drop-shadow(0 0 10px var(--中光, gray))
-            brightness(0.5);
+    -webkit-mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        black   100%
+    );
+    mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        black   100%
+    );
 }
-.題目 .出現:hover .発光 {
-    filter: drop-shadow(0 0 10px seashell)
-            brightness(1);
+.題目 .出現:hover .サムネ {
+    -webkit-mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        black    50%
+    );
+    mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        black    50%
+    );
 }

@@ -25,47 +25,49 @@ main {
 
 .遠景 {
     background: url('https://kimuko11.github.io/unich/im/ucyu_enkei.webp') center top no-repeat;
-    }
+    animation:  遠中の瞬き 3.1s ease-in-out infinite alternate;
+}
 @media (min-width: 2000px) { .遠景 { background-size: 100%; } } /* 画面が遠景の横幅以上の時は拡大 */
 
 .中景 {
     background: url('https://kimuko11.github.io/unich/im/ucyu_cyukei.webp');
-    animation:  中景の瞬き 3.1s ease-in-out infinite alternate;
+    animation:  遠中の瞬き 2.7s ease-in-out infinite alternate;
 }
 .近景 {
     background: url('https://kimuko11.github.io/unich/im/ucyu_kinkei.webp');
-    animation:  近景の瞬き 2.7s ease-in-out infinite alternate;
+    animation:  近景の瞬き 2.3s ease-in-out infinite alternate;
 }
 
-/* 🔹animation-timeline 対応デバイスではスクロール併用 */
+/* 🔹animation-timeline 対応デバイスでは多重スクロール追加 */
 
 @supports (animation-timeline: scroll()) {
     .遠景 {
-        animation: 遠景の動き auto linear forwards;
-        animation-timeline: scroll(root);
+        animation: 遠景の動き auto linear forwards,
+                   遠中の瞬き 3.1s ease-in-out infinite alternate;
+        animation-timeline: scroll(root),auto;
     }
     .中景 {
         animation: 中景の動き auto linear forwards,
-                   中景の瞬き 3.1s ease-in-out infinite alternate;
+                   遠中の瞬き 2.7s ease-in-out infinite alternate;
         animation-timeline: scroll(root),
                             auto;
     }
     .近景 {
         animation: 近景の動き auto linear forwards,
-                   近景の瞬き 2.7s ease-in-out infinite alternate;
+                   近景の瞬き 2.3s ease-in-out infinite alternate;
         animation-timeline: scroll(root),
                             auto;
     }
 }
 
-@keyframes 中景の瞬き {
-      0% { opacity: 0.4; }
-     50% { opacity: 0.9; }
-    100% { opacity: 0.5; }
+@keyframes 遠中の瞬き {
+      0% { opacity: 1.0; }
+     50% { opacity: 0.6; }
+    100% { opacity: 0.8; }
 }
 @keyframes 近景の瞬き {
       0% { opacity: 1.0; }
-     50% { opacity: 0.5; }
+     50% { opacity: 0.4; }
     100% { opacity: 0.8; }
 }
 
@@ -83,7 +85,7 @@ main {
 }
 
 
-/* #️⃣流星 (右上から出現、反転で左上から) */
+/* #️⃣背景の流星 (右上から出現、反転で左上から) */
 
 .流星 {
     position:   absolute;
@@ -91,8 +93,8 @@ main {
     width:      100px; /* 長さ */
     height:     1px;   /* 太さ */
 
-    background: linear-gradient(-45deg, rgba(0, 0, 0, 0), var(--強光, seashell));
-    filter:     drop-shadow(0 0 6px var(--強光, seashell));
+    background: linear-gradient(-45deg, rgba(0, 0, 0, 0), seashell);
+    filter:     drop-shadow(0 0 6px seashell);
     opacity:    0;
 
     animation:  流星 1s linear forwards; /* JSで起動 */
@@ -100,7 +102,7 @@ main {
 
 .流星.反転 {
     animation-name: 流星反転;
-    background: linear-gradient(45deg, rgba(0, 0, 0, 0), var(--中光, #888));
+    background: linear-gradient(45deg, rgba(0, 0, 0, 0), var(--中光, gray));
 }
 
 @keyframes 流星 {
@@ -146,17 +148,29 @@ main {
     }
 }
 
+
+/* #️⃣飛翔体 */
+
 .🌠 {
     opacity:   0;
-    animation: 流星大 calc(1.3s / var(--アニメ速度, 1)) calc(var(--待機, 1s) / var(--アニメ速度, 1)) linear forwards;
+    animation: 飛翔 calc(1.3s / var(--アニメ速度, 1)) calc(var(--待機, 1s) / var(--アニメ速度, 1)) linear forwards;
 }
-@keyframes 流星大 {
-      0% { opacity:    0;
-           translate:  200px -200px;
+.🌠.右→左 {
+    --始点:  200px 0;
+    --終点: -200px 0;
+}
+.🌠.左→右 {
+    --始点: -200px 0;
+    --終点:  200px 0;
+}
+
+@keyframes 飛翔 {
+      0% { opacity:   0;
+           translate: var(--始点, 200px -200px);
     }
-     70% { opacity:    1; }
-    100% { opacity:    0;
-           translate:  -200px 200px;
+     70% { opacity:   1; }
+    100% { opacity:   0;
+           translate: var(--終点, -200px 200px);
     }
 }
 
