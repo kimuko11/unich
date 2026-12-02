@@ -76,6 +76,7 @@ a:hover { color: white; }
         0 -1px #222,      /* 上 */
         0  2px 2px #000;  /* 影 */
 }
+
 .💬, .ヘッダ💬 { padding: 20px; } /* ふきだし枠内の余白 */
 
 p {
@@ -155,6 +156,14 @@ b, em {
     line-height: 1;
 }
 
+p b, p em {
+    text-shadow: none;
+    color:       transparent;
+    background:  linear-gradient(180deg, seashell 33%, gold);
+    -webkit-background-clip: text;
+    background-clip:         text;
+}
+
 .極小 { font-size: 0.8rem; }
 .小字 { font-size: 0.9rem; }
 .中字 { font-size: 1.0rem; }
@@ -194,13 +203,13 @@ b, em {
     margin-right: 0.15em;
     padding:      0.06em 0.06em 0;
 
-    background-color: #bf0000;
-    font-size:        3rem;
-    font-weight:      900;
-    line-height:      1;
-    color:            seashell;
+    background:  linear-gradient(160deg, red, #bf0000);
+    font-size:   3rem;
+    font-weight: 900;
+    line-height: 1;
+    color:       seashell;
 
-    box-shadow:  0 0 10px #bf0000;
+    box-shadow:  0 0 10px red;
     text-shadow: 0 0  5px seashell;
 }
 
@@ -211,11 +220,26 @@ b, em {
 }
 
 .見出文 {
-    position:    absolute; top: 0%;
-    margin:      0.4em;
+    position: absolute; top: 0%;
+    margin:   0.4em;
+
     font-size:   1.5rem; line-height: 1;
     font-weight: 900;
-    color:       darkorange;
+
+    color:      transparent;
+    background: linear-gradient(180deg, gold, darkorange);
+    -webkit-background-clip: text;
+    background-clip:         text;
+
+    /* + 黒枠 */
+}
+
+.小見出 {
+    color:      transparent;
+    background: linear-gradient(180deg, aqua, gold);
+    -webkit-background-clip: text;
+    background-clip:         text;
+
     /* + 黒枠 */
 }
 
@@ -265,7 +289,7 @@ b, em {
 
 /* #️⃣フィルター */
 
-.黒枠, .見出頭, .見出文 {
+.黒枠, .見出頭, .見出文, .小見出 {
     filter:      url(#kuro-waku);
     display:     inline-block;
     text-shadow: none;
