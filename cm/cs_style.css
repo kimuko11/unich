@@ -1,6 +1,31 @@
 @charset "UTF-8";
 
-/* #️⃣リセット */
+/* ⏹️設定: 光の効果 OFF */
+
+body.消光 em,
+body.消光 .発光,
+body.消光 .白枠,
+body.消光 .👤,
+body.消光 .🟥::first-letter,
+body.消光 .💬::before,
+body.消光 .ヘッダ💬 {
+    filter:          none;
+    backdrop-filter: none;
+    box-shadow:      none;
+}
+body.消光 .🟥::first-letter {
+    text-shadow:     none;
+}
+body.消光 .白枠 { filter: url(#siro-waku); } /* 白枠は消さない */
+
+body.消光 .宇宙レイヤ,
+body.消光 .星群,
+body.消光 .ネオン {
+    animation-play-state: paused; /* 瞬きだけでなくスクロールも停止 */
+}
+
+
+/* #️⃣全体リセット */
 
 *, *::before, *::after {
     box-sizing: border-box; /* 標準余白をゼロに */
@@ -9,7 +34,7 @@
     -webkit-tap-highlight-color: transparent; /* タップ影の消去 */
 }
 
-/* 🔹個別リセット */
+/* #️⃣個別リセット */
 
 html {
     font-size: 100%;
@@ -61,8 +86,8 @@ a:hover { color: white; }
 /* #️⃣グローバル変数 */
 
 :root {
-    --画像サイズ: 4;
-    --アニメ速度: 1;
+    --画寸: 4; /* 画像サイズ */
+    --動速: 1; /* アニメ速度 */
 }
 
 
@@ -103,11 +128,11 @@ p {
 
     margin: 0 auto;
 
-    width:     calc(82% + var(--画像サイズ, 4) * 2%);   /* 画面横幅の 82～100% */
+    width:     calc(82% + var(--画寸, 4) * 2%);   /* 画面横幅の 82～100% */
     max-width: 400px;
 }
 
-.小画 { width: calc(41% + var(--画像サイズ, 4) * 1%); } /* 画面横幅の 41～50% */
+.小画 { width: calc(30% + var(--画寸, 4) * 2%); } /* 画面横幅の 41～50% */
 .大画 { max-width: 600px; }
 
 
@@ -126,14 +151,14 @@ p {
     white-space:     nowrap;
 }
 
+.塊 { display: block; }
+.行 { display: inline; }
+
+.∆ { position: absolute; top: 0%; } /* 差分 */
+
 .中央 { text-align: center; }
 .左寄 { text-align: left; }
 .右寄 { text-align: right; }
-
-.塊   { display: block; }
-.行   { display: inline; }
-
-.差分 { position: absolute; top: 0%; }
 
 .日付 {
     text-align: right;
@@ -175,8 +200,6 @@ p b, p em {
 
 .下線 { text-decoration: underline dotted; }
 
-.明朝 { font-family: "Noto Serif JP", serif; }
-
 /* 🔹カラー */
 
 .白 { color: seashell; }
@@ -189,10 +212,10 @@ p b, p em {
 .灰 { color: gray; }
 
 :root {
-    --弱光:   rgba(255, 245, 238, 0.25); /* 代替: gray */
+    --弱光:   rgba(255, 245, 238, 0.25); /* 代替: #444 */
     --中光:   rgba(255, 245, 238, 0.50); /* 代替: gray */
     --強光:   rgba(255, 245, 238, 0.75); /* 代替: silver */
-    --標準色: rgba(169, 169, 169, 0.5); /* #777 (ふきだし背景 未使用なら削除予定) */
+    --💬他:  rgba( 70, 130, 180, 0.50); /* 代替: steelblue (ふきだし背景) */
 }
 
 /* 🔹文字装飾 */
@@ -201,7 +224,7 @@ p b, p em {
     float: left;
 
     margin-right: 0.15em;
-    padding:      0.06em 0.06em 0;
+    padding:      0.06em;
 
     background:  linear-gradient(160deg, red, #bf0000);
     font-size:   3rem;
@@ -210,7 +233,9 @@ p b, p em {
     color:       seashell;
 
     box-shadow:  0 0 10px red;
-    text-shadow: 0 0  5px seashell;
+    text-shadow: 0 0 10px seashell;
+
+    transition: box-shadow 1s, text-shadow 1s; /* 消光用 */
 }
 
 .見出頭 {
@@ -231,12 +256,14 @@ p b, p em {
     -webkit-background-clip: text;
     background-clip:         text;
 
+    word-break: auto-phrase;
+
     /* + 黒枠 */
 }
 
 .小見出 {
     color:      transparent;
-    background: linear-gradient(180deg, aqua, gold);
+    background: linear-gradient(180deg, aqua 33%, yellow);
     -webkit-background-clip: text;
     background-clip:         text;
 
@@ -277,13 +304,13 @@ p b, p em {
 .□100 { margin-bottom: 100vh; margin-bottom: 100dvh; }
 
 
-/* #️⃣描画省略 */
+/* #️⃣初期描画の省略 */
 
-.描画省略 {
+.初期略 {
     width: 100%;
 
     content-visibility:     auto;
-    contain-intrinsic-size: auto var(--省略幅, 500vh);
+    contain-intrinsic-size: auto var(--略幅, 500vh);
 }
 
 
@@ -303,20 +330,6 @@ p b, p em {
 }
 
 .発光, em,
-.キャラ画像 { filter: drop-shadow(0 0 10px var(--中光, gray)); }
-.発光, em   { transition: filter 1s; } /* 滑らかな発光・消光のため (※transition が指定されてる要素は2重にしないようそちらで行う) */
+.👤 { filter: drop-shadow(0 0 10px var(--中光, gray)); }
 
-
-/* #️⃣設定: 光の効果 OFF */
-
-body.消光 em,
-body.消光 .発光,
-body.消光 .白枠,
-body.消光 .キャラ画像,
-body.消光 .💬::before {
-    filter:          none;
-    backdrop-filter: none;
-    box-shadow:      none;
-}
-
-body.消光 .白枠 { filter: url(#siro-waku); } /* 白枠は消さない */
+.白枠, .発光, em { transition: filter 1s; } /* 滑らかな消光のため (※transition が指定されてる要素は2重にしないようそちらで行う) */

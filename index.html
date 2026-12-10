@@ -6,14 +6,13 @@
 
     <title>🌌宇宙よろず相談室📻</title>
 
-    <link rel="stylesheet" href="cm/style.css">
-    <link rel="stylesheet" href="cm/back.css">
-    <link rel="stylesheet" href="cm/head.css">
-    <link rel="stylesheet" href="cm/index.css">
-    <link rel="stylesheet" href="cm/top.css">
-    <link rel="stylesheet" href="cm/main.css">
-    <link rel="stylesheet" href="cm/anm_ch.css">
-    <link rel="stylesheet" href="cm/anm.css">
+    <link rel="stylesheet" href="cm/cs_index.css">
+    <link rel="stylesheet" href="cm/cs_back.css">
+    <link rel="stylesheet" href="cm/cs_head.css">
+    <link rel="stylesheet" href="cm/cs_main.css">
+    <link rel="stylesheet" href="cm/cs_chara.css">
+    <link rel="stylesheet" href="cm/cs_anime.css">
+    <link rel="stylesheet" href="cm/cs_style.css">
 
     <script src="cm/script.js" defer></script>
 </head>
@@ -21,39 +20,38 @@
 <body data-app-base-time="1000"> <!-- ▼出現基準時間 -->
 
 
-<!-- ↔️ローディングマスク -->
+<!-- 🔶ローディングマスク -->
 
 <div id="暗幕"></div>
 
 
-<!-- ↔️ヘッダ -->
+<!-- 🔶ヘッダ -->
 
 <header class="ヘッダ" style="pointer-events: none;"> <!-- タップ不可 -->
 
-    <!-- 🔹ロゴ -->
+    <!-- 🔸ロゴ -->
 
     <div id="ロゴ" class="ロゴ">
 
         <div class="巻送半縮">
         <div class="発光 拡大">
             <img src="im/logo.webp" alt="🦉宇宙よろず相談室🐰">
-            <img src="im/logo_subtitle.webp" class="差分 出現" style="--待機: 1s;">
+            <img src="im/logo_st.webp" class="∆ 出現" style="--待機: 1s;">
         </div>
         </div>
 
     </div>
 
-    <!-- 🔹開発と設定 -->
+    <!-- 🔸設定 -->
 
-    <div id="開発コンテナ"></div>
     <div id="設定コンテナ"></div>
 
 </header>
 
 
-<!-- ↔️メイン -->
+<!-- 🔶メイン -->
 
-<!-- 🔹宇宙視差背景 ⚠️--ずれ幅と--視差速度はページ長さによって調整する -->
+<!-- 🔸宇宙視差背景 ⚠️--ずれ幅と--視差速度はページ長さによって調整する -->
 
 <main style="--ずれ幅: 150vh; --視差速度: -10px;">
 
@@ -61,20 +59,20 @@
     <div class="宇宙レイヤ 中景"></div>
     <div class="宇宙レイヤ 流星"></div>
     <div class="宇宙レイヤ 近景"></div>
-    <div class="星群"></div>
+    <div class="宇宙レイヤ 星群"></div>
 
     <div class="□20"></div>
 
 
-    <!-- ↔️コンテンツ目録 -->
+    <!-- 🔶コンテンツ目録 -->
 
     <div class="目録">
 
-    <!-- 🔹本配信 -->
+    <!-- 🔸本配信 -->
 
     <div class="題目" id="本配信">
 
-        <!-- 🔹index.css
+        <!-- 🔸index.css
         .題目 .出現: --待機: 1s (▼出現基準時間も1s、トップページは演出よりも実務重視) -->
 
         <p class="星群 ▼"></p>
@@ -88,9 +86,9 @@
         </p>
 
         <p class="出現">
-            <a href="0/oa_001.html">
-                <span class="差分 サムネ" style="background: url('pc/dc_001.webp') 40% 40%;"></span>
-                <span class="差分">
+            <a href="0/001_01.html">
+                <span class="∆ サムネ" style="background: url('pc/dc_001.webp') 40% 40%;"></span>
+                <span class="∆">
                     <span class="小字">ON AIR #001</span><br>
                     いけない♥️アイドル
                 </span>
@@ -99,8 +97,8 @@
 
         <p class="出現">
             <a href="#">
-                <span class="差分 サムネ"></span>
-                <span class="差分">
+                <span class="∆ サムネ"></span>
+                <span class="∆">
                     <span class="小字">ON AIR #002</span><br>
                     タイトル未定
                 </span>
@@ -109,7 +107,7 @@
 
     </div>
 
-    <!-- 🔹番外編 -->
+    <!-- 🔸番外編 -->
 
     <div class="題目" id="番外編">
 
@@ -121,8 +119,8 @@
 
         <p class="出現">
             <a href="#">
-                <span class="差分 サムネ"></span>
-                <span class="差分">
+                <span class="∆ サムネ"></span>
+                <span class="∆">
                     <span class="小字">#001 楽屋裏</span><br>
                     サンキュー♥️エッゴ
                 </span>
@@ -131,8 +129,8 @@
 
         <p class="出現">
             <a href="#">
-                <span class="差分 サムネ"></span>
-                <span class="差分">
+                <span class="∆ サムネ"></span>
+                <span class="∆">
                     <span class="小字">#002 楽屋裏</span><br>
                     タイトル未定
                 </span>
@@ -141,7 +139,7 @@
 
     </div>
 
-    <!-- 🔹著作者 -->
+    <!-- 🔸著作者 -->
 
     <div class="題目" id="著作者">
 
@@ -152,9 +150,9 @@
         </p>
 
         <p class="出現">
-            <a href="0/pr_026_11.html">
-                <span class="差分 サムネ" style="background: url('pc/pr_026_11.webp') 60% 32%;"></span>
-                <span class="差分">
+            <a href="0/cr_026_11.html">
+                <span class="∆ サムネ" style="background: url('pc/pr_026_11.webp') 60% 32%;"></span>
+                <span class="∆">
                     <span class="小字">2026. 11</span><br>
                     UNI-CH、誕生秘話
                 </span>
@@ -170,7 +168,7 @@
 <div class="夜景"></div>
 
 
-<!-- ↔️SVGフィルタ -->
+<!-- 🔶SVGフィルタ -->
 
 <div id="SVGフィルタ"></div>
 

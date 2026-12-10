@@ -1,13 +1,13 @@
 // 🎛️ローディング・マスク
 
 const 既定読み込みリスト = [
-    'https://kimuko11.github.io/unich/im/ucyu_enkei.webp',
-    'https://kimuko11.github.io/unich/im/ucyu_cyukei.webp',
-    'https://kimuko11.github.io/unich/im/ucyu_kinkei.webp',
+    'https://kimuko11.github.io/unich/im/bg_enkei.webp',
+    'https://kimuko11.github.io/unich/im/bg_cyukei.webp',
+    'https://kimuko11.github.io/unich/im/bg_kinkei.webp',
     'https://kimuko11.github.io/unich/im/seigun.webp',
     'https://kimuko11.github.io/unich/im/ryusei.webp',
     'https://kimuko11.github.io/unich/im/logo.webp',
-    'https://kimuko11.github.io/unich/im/logo_subtitle.webp',
+    'https://kimuko11.github.io/unich/im/logo_st.webp',
     'https://kimuko11.github.io/unich/im/radio_off.webp',
     'https://kimuko11.github.io/unich/im/radio_on.webp'
 ];
@@ -36,9 +36,9 @@ setTimeout(() => { ページオープン(); }, 3000); // 3秒経過で強制
 async function 外部HTML読み込み() {
     try {
         const [設定, 開発, SVG] = await Promise.all([
-            fetch('https://kimuko11.github.io/unich/cm/set.html'),
-            fetch('https://kimuko11.github.io/unich/cm/dev.html'),
-            fetch('https://kimuko11.github.io/unich/cm/svg.html')
+            fetch('https://kimuko11.github.io/unich/cm/i_set.html'),
+            fetch('https://kimuko11.github.io/unich/cm/i_dev.html'),
+            fetch('https://kimuko11.github.io/unich/cm/i_svg.html')
         ]);
 
         if (!設定.ok || !開発.ok || !SVG.ok) { throw new Error('設定の一部が読み込み失敗'); }
@@ -89,8 +89,8 @@ let スイッチ表示範囲     = false;
 
 // ▫️計算用の派生変数
 
-let ボイス音量     = スライダーボイス音量 * 0.08;  // 0 〜 0.72 (デフォ 0.32)
-let 効果音量       = スライダー効果音量   * 0.08;  // 0 〜 0.72 (デフォ 0.32)
+let ボイス音量     = スライダーボイス音量 * 0.1;   // 0 〜 0.9  (デフォ 0.4)
+let 効果音量       = スライダー効果音量   * 0.05;  // 0 〜 0.45 (デフォ 0.2)
 let 設定文字サイズ = 100;
 let 設定速度ms     = 90 - スライダー文字速度 * 10; // 0 〜 90ms (デフォ 50ms)
 
@@ -98,14 +98,14 @@ let 設定速度ms     = 90 - スライダー文字速度 * 10; // 0 〜 90ms (�
 // 🎛️設定の更新
 
 function 設定更新() {
-    ボイス音量     = スライダーボイス音量 * 0.08;
-    効果音量       = スライダー効果音量   * 0.08;
+    ボイス音量     = スライダーボイス音量 * 0.1;
+    効果音量       = スライダー効果音量   * 0.05;
     設定文字サイズ = 100 + (スライダー文字サイズ - 4) * 5;
     document.documentElement.style.fontSize = `${設定文字サイズ}%`;
-    document.documentElement.style.setProperty('--画像サイズ', スライダー画像サイズ);
+    document.documentElement.style.setProperty('--画寸', スライダー画像サイズ);
     設定速度ms     = 90 - スライダー文字速度 * 10;
     const アニメ速度 = Math.max(0.1, 1 + (スライダーアニメ速度 - 4) * 0.2); // 0.2 〜 2 (デフォ 1)
-    document.documentElement.style.setProperty('--アニメ速度', アニメ速度);
+    document.documentElement.style.setProperty('--動速', アニメ速度);
 
     // ▫️bodyにクラス付与と削除
 
@@ -337,11 +337,11 @@ function 設定の初期化() {
     if (ラジオ) {
         ラジオ.addEventListener('click', (e) => {
             e.stopPropagation();
-            設定.classList.toggle('開覧');
+            設定.classList.toggle('展開');
         });
 
         document.addEventListener('click', (e) => {
-            if (!設定.contains(e.target)) { 設定.classList.remove('開覧'); } // 設定の外をタップしたら閉じる
+            if (!設定.contains(e.target)) { 設定.classList.remove('展開'); } // 設定の外をタップしたら閉じる
         });
     }
 
@@ -350,11 +350,11 @@ function 設定の初期化() {
         ロゴ.addEventListener('click', (e) => {
             if (e.target.closest('.ヘッダ💬')) return;
             e.stopPropagation();
-            ロゴ.classList.toggle('展目');
+            ロゴ.classList.toggle('展開');
         });
 
         document.addEventListener('click', (e) => {
-            if (!ロゴ.contains(e.target)) { ロゴ.classList.remove('展目'); } // ロゴの外をタップしたら閉じる
+            if (!ロゴ.contains(e.target)) { ロゴ.classList.remove('展開'); } // ロゴの外をタップしたら閉じる
         });
 
         document.addEventListener('scroll', () => { // スクロール検知
@@ -524,7 +524,7 @@ function 表示制御(値上, 値下) {
     const 上あり = !isNaN(上数値);
     const 下あり = !isNaN(下数値);
 
-    const セリフ一覧 = document.querySelectorAll('.対話全体枠 > div');
+    const セリフ一覧 = document.querySelectorAll('.対話枠 > div');
     const 総数 = セリフ一覧.length;
 
     let 開始位置 = 1;
@@ -560,7 +560,7 @@ function 表示制御(値上, 値下) {
     });
 
     // 入力が1つでもあればメインコンテンツより上は隠す
-    const トップコンテンツ = document.querySelectorAll('.宇宙全体 > :not(.対話全体枠):not(.描画省略):not(.宇宙レイヤ), #ロゴ');
+    const トップコンテンツ = document.querySelectorAll('main > :not(.対話枠):not(.初期略):not(.宇宙レイヤ), #ロゴ');
 
     トップコンテンツ.forEach(el => {
         if (絞り込み有効) {
@@ -573,7 +573,7 @@ function 表示制御(値上, 値下) {
 
 // ▫️ページ読み込み時の復元
 
-let 表示遅延タイマー = null;
+let 表示遅延タイマ = null;
 
 function 表示範囲の初期化() {
     const 入力上 = document.getElementById('非表示上');
@@ -589,8 +589,8 @@ function 表示範囲の初期化() {
         表示制御(保存上, 保存下); // 復元された値で初回表示を切り替え
 
         const 遅延付きページ更新 = () => {
-            clearTimeout(表示遅延タイマー);
-            表示遅延タイマー = setTimeout(() => {
+            clearTimeout(表示遅延タイマ);
+            表示遅延タイマ = setTimeout(() => {
                 if (入力上.value !== '') localStorage.setItem('preview_from', 入力上.value);
                 else localStorage.removeItem('preview_from');
 
@@ -626,7 +626,7 @@ function 数値変更(入力欄, 増減値) {
     const 入力値 = document.getElementById(入力欄);
     if (!入力値) return;
 
-    const セリフ一覧 = document.querySelectorAll('.対話全体枠 > div');
+    const セリフ一覧 = document.querySelectorAll('.対話枠 > div');
     const 総数 = セリフ一覧.length;
 
     let 現在値 = parseInt(入力値.value, 10);
@@ -668,7 +668,7 @@ const 出現監視一覧   = new Map(); // threshold値 → IntersectionObserver
 function 出現実行(要素) {
     要素.classList.add('再生');
 
-    if (!初回タップ済み) return; // 未タップなら効果音はスキップ
+    if (!初回タップ済み || !スイッチ登場アニメ) return; // 未タップか登場アニメOFFなら登場効果音はスキップ
 
     const 対象要素 = 要素.matches('[data-se]') ? 要素 : 要素.querySelector('[data-se]'); // 効果音が指定されているなら再生
     if (対象要素 && 対象要素.dataset.se) {
@@ -689,7 +689,7 @@ function 出現実行(要素) {
 }
 
 function アニメ速度取得() {
-    const 計算値 = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--アニメ速度'));
+    const 計算値 = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--動速'));
     return (isNaN(計算値) || 計算値 <= 0) ? 1 : 計算値;
 }
  
@@ -725,8 +725,7 @@ function 出現監視取得(閾値) {
 }
 
 document.querySelectorAll('.▼').forEach((要素) => {
-    const 親要素監視系 = 要素.classList.contains('横滑') || 要素.classList.contains('拡大')
-                     || 要素.classList.contains('半倒'); // 初期配置が本配置と異なり、threshold 計算不能な要素
+    const 親要素監視系 = 要素.classList.contains('横滑') || 要素.classList.contains('拡大') || 要素.classList.contains('半転'); // 初期配置が本配置と異なり、threshold 計算不能な要素
     const 監視対象    = 親要素監視系 ? 要素.parentElement : 要素;
     const 指定閾値    = parseFloat(要素.dataset.th);
     const 閾値        = Number.isNaN(指定閾値) ? 出現閾値既定値 : 指定閾値;
@@ -740,7 +739,7 @@ document.querySelectorAll('.▼').forEach((要素) => {
 });
 
 
-// 🎛️スクロールによる画面外退去の監視 (連動消滅クラス)
+// 🎛️スクロールによる画面外退去の監視 (追従消滅クラス)
 
 const 画面外消去監視 = new IntersectionObserver((項目一覧, 監視) => {
     項目一覧.forEach((項目) => {
@@ -753,14 +752,14 @@ const 画面外消去監視 = new IntersectionObserver((項目一覧, 監視) =>
     threshold: 0 // 画面上部に消えた瞬間
 });
 
-document.querySelectorAll('.連動消滅').forEach((要素) => {
+document.querySelectorAll('.追従消滅').forEach((要素) => {
     画面外消去監視.observe(要素);
 });
 
 
 // 🎛️キャラ一覧
 
-const キャラ一覧 = document.querySelectorAll('.🥸, .🐰, .👩, .👤');
+const キャラ一覧 = document.querySelectorAll('.🥸, .🐰, .👩🏻, .🗣️');
 
 // ▫️エリアのクラスからキャラ判定
 
@@ -773,7 +772,7 @@ function キャラ取得(エリア) {
 // ▫️エリアのクラスから「身体アニメ管理用の種別」を判定
 
 function 種別取得(エリア) {
-    for (const 種別 of ['🥸', '🐰', '👩', '👤']) {
+    for (const 種別 of ['🥸', '🐰', '👩🏻', '🗣️']) {
         if (エリア.classList.contains(種別)) return 種別;
     }
     return '__既定__';
@@ -867,22 +866,22 @@ function 並び替え(リスト) {
     });
 }
 
-function 登場効果音(ふきだし) {
-    if (ふきだし.classList.contains('激情')) {
+function 登場効果音(エリア) {
+    if (エリア && エリア.classList.contains('激情')) {
         return {
             パス: 'https://kimuko11.github.io/unich/se/slide_h.mp3',
-            音量倍率: 0.25
+            音量倍率: 0.6
         };
     }
-    if (ふきだし.classList.contains('感情')) {
+    if (エリア && エリア.classList.contains('感情')) {
         return {
             パス: 'https://kimuko11.github.io/unich/se/slide_m.mp3',
-            音量倍率: 0.2
+            音量倍率: 0.5
         };
     }
     return {
         パス: 'https://kimuko11.github.io/unich/se/slide_l.mp3',
-        音量倍率: 0.15
+        音量倍率: 0.4
     };
 }
 
@@ -893,21 +892,21 @@ function 次キャラ処理() {
     const エリア = 待機リスト.shift();
     表示処理中 = true;
 
-    const 種別      = 種別取得(エリア);
+    const 種別       = 種別取得(エリア);
     const 前回エリア = 最終登場エリア[種別];
     if (前回エリア && 前回エリア !== エリア) {
         身体アニメ終了(前回エリア);
     }
     最終登場エリア[種別] = エリア;
 
-    const キャラ画像 = エリア.querySelector('.キャラ画像');
-    const ふきだし   = エリア.querySelector('.💬');
+    const キャラ画 = エリア.querySelector('.👤');
+    const ふきだし = エリア.querySelector('.💬');
 
-    キャラ画像.classList.add('登場');
-    ふきだし  .classList.add('発話');
+    キャラ画.classList.add('登場');
+    ふきだし.classList.add('発話');
 
     if (初回タップ済み && スイッチ登場アニメ && ふきだし) { // 未タップか登場アニメOFFなら登場効果音はスキップ
-        const { パス, 音量倍率 } = 登場効果音(ふきだし);
+        const { パス, 音量倍率 } = 登場効果音(エリア);
         if (typeof 効果音再生 === 'function') {
             効果音再生(パス, 音量倍率);
         }
@@ -945,7 +944,7 @@ function 次キャラ処理() {
 
 // ▫️登場アニメONなら transitionend を待つ
 
-    let 画像完了 = false;
+    let 画像完了     = false;
     let ふきだし完了 = false;
 
     function 完了チェック() {
@@ -954,13 +953,13 @@ function 次キャラ処理() {
         }
     }
 
-    // ▫️キャラ画像の移動（transform）完了を監視
+    // ▫️キャラ画の移動（transform）完了を監視
     
-    function 画像登場完了(イベント) {
+    function キャラ画登場完了(イベント) {
         if (イベント && イベント.propertyName !== 'transform') return;
         if (画像完了) return;
         画像完了 = true;
-        キャラ画像.removeEventListener('transitionend', 画像登場完了);
+        キャラ画.removeEventListener('transitionend', キャラ画登場完了);
         完了チェック();
     }
 
@@ -974,7 +973,7 @@ function 次キャラ処理() {
         完了チェック();
     }
 
-    キャラ画像.addEventListener('transitionend', 画像登場完了);
+    キャラ画.addEventListener('transitionend', キャラ画登場完了);
     ふきだし.addEventListener('transitionend', ふきだし登場完了);
 
     // ▫️すでに拡大完了している場合や発火しない場合の保険
@@ -985,7 +984,7 @@ function 次キャラ処理() {
     setTimeout(() => {
         if (!画像完了) {
             画像完了 = true;
-            キャラ画像.removeEventListener('transitionend', 画像登場完了);
+            キャラ画.removeEventListener('transitionend', キャラ画登場完了);
         }
         if (!ふきだし完了) {
             ふきだし完了 = true;
@@ -996,12 +995,12 @@ function 次キャラ処理() {
 }
 
 
-// 🎛️再生クラス付与で作動するアニメ(15) */
+// 🎛️再生付与で作動するアニメ (16) */
 
-// ▫️身体アニメ(4) & 汎用アニメ(9)
+// ▫️身体アニメ (4) & 表情アニメ (10)
 
 function 身体アニメ開始(エリア) {
-    エリア.querySelectorAll('.身体_縦伸, .身体_拍動, .身体_横揺, .身体_振動, .縦伸, .縦開, .拍動, .拍動→目瞬, .発射, .発射→拍動, .発射→拍微動, .横揺, .一転').forEach((要素) => {
+    エリア.querySelectorAll('.体縦, .体拍, .体横, .体振, .縦伸, .縦開, .拍動, .拍動→目瞬, .発射, .発射→拍動, .発射→微動, .発射→拍微, .横揺, .一転').forEach((要素) => {
         要素.style.animation  = '';
         要素.style.rotate     = '';
         要素.style.scale      = '';
@@ -1013,23 +1012,23 @@ function 身体アニメ開始(エリア) {
 // ▫️身体アニメ終了 (次のターン)
 
 function 身体アニメ終了(エリア) {
-    エリア.querySelectorAll('.身体_縦伸, .身体_拍動').forEach((要素) => {
+    エリア.querySelectorAll('.体縦, .体拍').forEach((要素) => {
         要素.classList.remove('再生');
         const 反転 = getComputedStyle(要素).getPropertyValue('--反転').trim() || '1';
         ニュートラル復帰(要素, 'scale', `${反転} 1`);
     });
 
-    エリア.querySelectorAll('.身体_横揺').forEach((要素) => {
+    エリア.querySelectorAll('.体横').forEach((要素) => {
         要素.classList.remove('再生');
         ニュートラル復帰(要素, 'rotate', '0deg');
     });
 
-    エリア.querySelectorAll('.身体_振動').forEach((要素) => {
+    エリア.querySelectorAll('.体振').forEach((要素) => {
         要素.classList.remove('再生');
     });
 }
 
-// ▫️口元アニメ(2)
+// ▫️口元アニメ (2)
 
 function 口元アニメ開始(エリア) {
     エリア.querySelectorAll('.パク, .ピク').forEach((要素) => {
@@ -1052,7 +1051,7 @@ function 口元アニメ終了(エリア) {
 
 // ▫️アニメ終了時のニュートラル復帰
 
-function ニュートラル復帰(要素, プロパティ, 目標値, 秒数 = 0.2) {
+function ニュートラル復帰(要素, プロパティ, 目標値, 秒数 = 0.1) {
     const 現在値 = getComputedStyle(要素)[プロパティ];
 
     要素.style.animation  = 'none';
@@ -1123,12 +1122,12 @@ function セリフ表示(エリア, 完了コールバック) {
     const 速度倍率   = parseFloat(ふきだし.dataset.sp || '1');   // data-sp 文字速度の増減 (未設定時 1)
     const タメ文字数 = parseInt(ふきだし.dataset.wt || '0', 10); // data-wt 追加の文字数   (未設定時 0)
 
-    // ▫️ふきだしクラス(なし/感情/激情)からボイス変動を指定
+    // ▫️エリアクラス(なし/感情/激情)からボイス変動を指定
     
     let ボイス変動率 = 0.02; // デフォ平静
-    if (ふきだし.classList.contains('感情')) {
+    if (エリア.classList.contains('感情')) {
         ボイス変動率 = 0.03;
-    } else if (ふきだし.classList.contains('激情')) {
+    } else if (エリア.classList.contains('激情')) {
         ボイス変動率 = 0.05;
     }
 
@@ -1137,7 +1136,7 @@ function セリフ表示(エリア, 完了コールバック) {
     function ト書き下表示() {
         const ト書き下 = ふきだし.querySelector('.ト書き下');
         if (ト書き下) {
-            ト書き下.classList.add('表示済');
+            ト書き下.classList.add('済');
         }
     }
 
@@ -1146,7 +1145,7 @@ function セリフ表示(エリア, 完了コールバック) {
     if (!モノローグ) 口元アニメ開始(エリア);
 
     let 現在位置     = 0;
-    let タイマーID   = null;
+    let タイマID     = null;
     let 前回発音時刻 = 0; // ボイス速度上限を制御するため
 
     // ▫️️1文字進めるステップ関数
@@ -1155,7 +1154,7 @@ function セリフ表示(エリア, 完了コールバック) {
         if (設定速度ms <= 0 || 速度倍率 <=0 || !スイッチ登場アニメ) { // 速度 0ms以下か、登場アニメOFFの場合、待ち時間なしで全表示＆即完了
             for (let i = 現在位置; i < 文字一覧.length; i++) {
                 if (文字一覧[i].nodeType === Node.ELEMENT_NODE && 文字一覧[i].tagName === 'SPAN') {
-                    文字一覧[i].classList.add('表示済');
+                    文字一覧[i].classList.add('済');
                 }
             }
             if (!モノローグ) 口元アニメ終了(エリア);
@@ -1178,7 +1177,7 @@ function セリフ表示(エリア, 完了コールバック) {
                 const 改行タメ倍率 = 5; // 改行は〇文字相当のタメ時間
                 次の遅延 = (設定速度ms * 速度倍率) * 改行タメ倍率;
             } else {
-                対象.classList.add('表示済'); // 通常の文字要素の場合
+                対象.classList.add('済'); // 通常の文字要素の場合
 
                 if (対象.textContent !== ' ') {
                     const 現在時刻 = performance.now();
@@ -1198,7 +1197,7 @@ function セリフ表示(エリア, 完了コールバック) {
 
         現在位置++;
 
-        タイマーID = setTimeout(次文字表示, 次の遅延); // 毎回その時点の「設定速度ms」を取得して次のタイマーを設定
+        タイマID = setTimeout(次文字表示, 次の遅延); // 毎回その時点の「設定速度ms」を取得して次のタイマを設定
     }
 
     次文字表示();
@@ -1333,6 +1332,8 @@ function 効果音キャッシュ化() {
 
     効果音一覧.add('https://kimuko11.github.io/unich/se/ryusei_s.mp3'); // 見出しのSE
     効果音一覧.add('https://kimuko11.github.io/unich/se/slide_h.mp3');  // スライド登場のSE
+    効果音一覧.add('https://kimuko11.github.io/unich/se/slide_m.mp3');
+    効果音一覧.add('https://kimuko11.github.io/unich/se/slide_l.mp3');
     効果音一覧.add('https://kimuko11.github.io/unich/se/rakka.mp3');
     効果音一覧.add('https://kimuko11.github.io/unich/se/kansei_hakusyu_l.mp3');
     効果音一覧.add('https://kimuko11.github.io/unich/se/button_m.mp3'); // 音声ONのSE
@@ -1381,7 +1382,7 @@ function 効果音再生(パス, 音量倍率 = 1) {
 
 // 🎛️流星の呼び出し
 
-const 流星レイヤー = document.querySelector('.宇宙レイヤー');
+const 流星レイヤ = document.querySelector('.宇宙レイヤ');
 
 function 流星作成() {
     const 流星 = document.createElement('div');
@@ -1398,7 +1399,7 @@ function 流星作成() {
         流星.style.top  = `${Math.random() * window.innerHeight * 0.8}px`;
     }
 
-    流星レイヤー.appendChild(流星);
+    流星レイヤ.appendChild(流星);
 
     setTimeout(() => { 流星.remove(); }, 1000); // 1秒で消去
 }

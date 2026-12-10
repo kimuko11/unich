@@ -1,0 +1,258 @@
+@charset "UTF-8";
+
+/* ⏹️設定: 登場アニメ OFF */
+
+/* 🔹OFF時に表示系 */
+
+body.即時 .出現,
+body.即時 .拡大,
+body.即時 .半転,
+body.即時 .横滑,
+body.即時 .落下, 
+body.即時 .出現拡大,
+body.即時 .出現拡大→点滅,
+body.即時 .横滑→縦伸,
+body.即時 .落下→縦伸,
+body.即時 .🌠,
+body.即時 .💬 {
+    opacity:   var(--出現, 1);
+    scale:     var(--拡大, 1);
+    rotate:    0deg;
+    translate: 0 0;
+    animation: none;
+}
+
+body.即時 .👤 {
+    opacity:   1;
+    transform: translateX(0);
+}
+
+/* 🔹OFF時に非表示系 */
+
+body.即時 .縮小 {
+    scale:     var(--縮小, 0);
+    animation: none;
+}
+
+body.即時 .消滅,
+body.即時 .出現→消滅 {
+    opacity:   var(--消滅, 0);
+    animation: none;
+}
+
+/* 🔹OFF時にアニメ再生系 */
+
+body.即時 .星群 { animation-play-state: running; }
+
+
+/* ▶️登場アニメクラス (汎用なので表情アニメの一部に使うこともある) */
+
+/* 🔹Opasity */
+
+.出現 { /* ▶️1️⃣  透過から不透過(--出現) */
+    opacity:    0;
+    animation:  forwards 出現 calc(var(--時間, 1s) / var(--動速, 1)) calc(var(--待機, 0s) / var(--動速, 1)) linear;
+}
+
+.消滅 { /* ▶️1️⃣  不透過(現状)から透過(--消滅) */
+    animation:  forwards 消滅 calc(var(--時間, 1s) / var(--動速, 1)) calc(var(--待機, 0s) / var(--動速, 1)) linear;
+}
+
+.追従消滅 { /* ▶️1️⃣  画面スクロールで不透過から半透過 */
+    --消滅:     0.5;
+    animation:  forwards 消滅 auto linear;
+    animation-timeline: view();
+}
+
+.出現→消滅 { /* ▶️1️⃣  透過から不透過(--出現)、時間の8割キープした後、透過(--消滅) */
+    opacity:    0;
+    animation:  forwards 出現→消滅 calc(var(--時間, 10s) / var(--動速, 1)) calc(var(--待機, 0s) / var(--動速, 1)) linear;
+}
+
+.点滅 { /* ▶️1️⃣, ▶️🔁♾️  透過から不透過(--出現)、透過(--消滅)、--不透過(--出現)を繰り返す */
+    opacity:    0;
+    animation:  forwards 出現 calc(var(--時間, 1s) / var(--動速, 1)) calc(var(--待機, 0s) / var(--動速, 1)) linear,
+               alternate 消滅 calc(var(--時間, 1s) / var(--動速, 1)) calc((var(--時間, 1s) + var(--待機, 0s)) / var(--動速, 1)) linear infinite;
+}
+
+/* 🔹Scale */
+
+.拡大 { /* ▶️1️⃣  ゼロから原型(--拡大) */
+    scale: 0;
+    transform-origin: var(--起点, 50% 100%);
+    animation:  forwards 拡大 calc(var(--時間, 1s) / var(--動速, 1)) calc(var(--待機, 0s) / var(--動速, 1)) var(--動き, cubic-bezier(0.175, 0.885, 0.32, 1.275));
+}
+
+.縮小 { /* ▶️1️⃣  原型(現状)からゼロ(--縮小) */
+    transform-origin: var(--起点, 0% 0%);
+    animation:  forwards 縮小 calc(var(--時間, 1s) / var(--動速, 1)) calc(var(--待機, 0s) / var(--動速, 1)) linear;
+}
+
+/* 🔹Rotate */
+
+.半転 { /* ▶️1️⃣  -90度(--半転)から0度 (カチンコ) */
+    opacity: 0;
+    rotate:  var(--半転, -90deg);
+    transform-origin: var(--起点, 0% 100%);
+    animation:  forwards 半転 calc(var(--時間, 1.5s) / var(--動速, 1)) calc(var(--待機, 0s) / var(--動速, 1)) var(--動き, cubic-bezier(0.175, 0.885, 0.32, 1.275));
+}
+
+/* 🔹Translate */
+
+.横滑 { /* ▶️1️⃣  画面端から定位置へスライド (左端から --横滑: -1) */
+    opacity:   0;
+    animation:  forwards 横滑 calc(var(--時間, 1s) / var(--動速, 1)) calc(var(--待機, 0s) / var(--動速, 1)) var(--動き, cubic-bezier(0.175, 0.885, 0.32, 1.07));
+}
+
+.上下 { /* ▶️🔁♾️  上下浮遊 (片幅 :--上下) */
+    animation: alternate 上下 calc(var(--時間, 1s) / var(--動速, 1)) calc(var(--待機, 0s) / var(--動速, 1)) ease-in-out infinite;
+}
+
+.落下 { /* ▶️1️⃣  画面上から落下、バウンドして着地 (標準 2秒) */
+    opacity:   0;
+    animation:  forwards 落下 calc(var(--時間, 2s) / var(--動速, 1)) calc(var(--待機, 0s) / var(--動速, 1)) ease-out;
+}
+
+/* 🔹Filter */
+
+.ネオン { /* ▶️🔁♾️  発光色のローテーション (標準 7秒) */
+    filter: drop-shadow(0 0 2px #F05);
+    animation: alternate ネオン calc(var(--時間, 7s) / var(--動速, 1)) calc(var(--待機, 0s) / var(--動速, 1)) linear infinite;
+}
+
+/* 🔹Mix */
+
+.出現拡大 { /* ▶️1️⃣  透過から不透過(--出現) ゼロから原型(--拡大) 同時 */
+    opacity: 0;
+    scale:   0;
+    transform-origin: var(--起点, center);
+    animation: forwards 拡大 calc(var(--時間, 1s) / var(--動速, 1)) calc(var(--待機, 0s) / var(--動速, 1)) ease-in-out,
+               forwards 出現 calc(var(--時間, 1s) / var(--動速, 1)) calc(var(--待機, 0s) / var(--動速, 1)) ease-in-out;
+}
+
+.出現拡大→点滅 { /* ▶️1️⃣, ▶️🔁♾️  透過から不透過(--出現) ゼロから原型(--拡大) 同時、透過(--消滅)、--不透過(--出現)を繰り返す */
+    opacity: 0;
+    scale:   0;
+    transform-origin: var(--起点, center);
+    animation:  forwards 拡大 calc(var(--時間, 1s) / var(--動速, 1)) calc(var(--待機, 0s) / var(--動速, 1)) ease-in-out,
+                forwards 出現 calc(var(--時間, 1s) / var(--動速, 1)) calc(var(--待機, 0s) / var(--動速, 1)) ease-in-out,
+               alternate 消滅 calc(var(--時間, 1s) / var(--動速, 1)) calc((var(--時間, 1s) + var(--待機, 0s)) / var(--動速, 1)) ease-in-out infinite;
+}
+
+
+/* #️⃣演奏隊アニメ */
+
+.横滑→縦伸 { /* ▶️1️⃣, ▶️🔁🔢  translate x 2: 横から登場して演奏 */
+    opacity: 0;
+    transform-origin: var(--起点, 50% 100%);
+    animation: forwards  横滑      var(--時間_1, 1s)      var(--待機_1, 0s) cubic-bezier(0.175, 0.885, 0.32, 1.07),
+               alternate 縦伸      var(--時間_2, 1s)      var(--待機_2, 0s) ease-in-out var(--回数, 24);
+}
+
+.落下→縦伸 { /* ▶️1️⃣, ▶️🔁🔢  translate x 2: 上から登場して演奏 */
+    opacity: 0;
+    transform-origin: var(--起点, 50% 100%);
+    animation: forwards  落下      var(--時間_1, 2s)      var(--待機_1, 0s) ease-out,
+               alternate 縦伸      var(--時間_2, 0.25s)   var(--待機_2, 2s) ease-in-out var(--回数, 24);
+}
+
+
+/* #️⃣スタッフ */
+
+.タップ済 { display: none; } /* 初期状態、タップ済の文は隠す */
+
+
+/* #️⃣キーフレーム */
+
+/* 🔹Opasity */
+
+@keyframes 出現 { /* 透過(現状)から不透過(--出現) */
+      0% { opacity: auto; }
+    100% { opacity: var(--出現, 1); }
+}
+
+@keyframes 消滅 { /* 不透過(現状)から透過(--消滅) */
+      0% { opacity: auto; }
+    100% { opacity: var(--消滅, 0); }
+}
+
+@keyframes 出現→消滅 { /* 透過から不透過(--出現)、時間の8割キープした後、透過(--消滅) */
+      0%      { opacity:    var(--消滅, 0); }
+     10%, 90% { opacity:    var(--出現, 1); }
+    100%      { opacity:    var(--消滅, 0);
+                visibility: hidden; }
+}
+
+/* 🔹Scale */
+
+@keyframes 拡大 { /* ゼロ(現状)から原型(--拡大) */
+      0% { scale: auto; }
+    100% { scale: var(--拡大, 1); }
+}
+
+@keyframes 縮小 { /* 原型(現状)からゼロ(--縮小) */
+      0% { scale: auto; }
+    100% { scale: var(--縮小, 0); }
+}
+
+/* 🔹Rotate */
+
+@keyframes 半転 { /* -90度(--半転)から0度 (カチンコ) */
+      0% { rotate:  var(--半転, -90deg); }
+    100% { rotate:  0deg;
+           opacity: 1; }
+}
+
+/* 🔹Translate */
+
+@keyframes 横滑 { /* 画面端から定位置へスライド (左端から --横滑: -1) */
+      0% { translate: calc(var(--横滑, 1) * 99vw) 0; }
+    100% { translate: 0 0;
+           opacity:   1; }
+}
+
+@keyframes 上下 { /* 上下浮遊 (片幅 :--上下) */
+      0% { translate: 0 calc(var(--上下, 3px) *  1); }
+    100% { translate: 0 calc(var(--上下, 3px) * -1); }
+}
+
+@keyframes 落下 { /* 画面上から落下、バウンドして着地 (標準 2秒) */
+     0% {
+        opacity:   1;
+        translate: 0 -99vh;
+        animation-timing-function: ease-in;
+    }
+    60% {
+        translate: 0 0;
+        animation-timing-function: ease-out;
+    }
+    70% {
+        translate: 0 -30px;
+        animation-timing-function: ease-in;
+    }
+    80% {
+        translate: 0 0;
+        animation-timing-function: ease-out;
+    }
+    90% {
+        translate: 0 -10px;
+        animation-timing-function: ease-in;
+    }
+    100% {
+        opacity:   1;
+        translate: 0 0;
+    }
+}
+
+/* 🔹Filter */
+
+@keyframes ネオン { /* 発光色のローテーション (標準 7秒) */
+    0% { filter: drop-shadow(0 0 var(--ネオン, 2px) #F05) hue-rotate(  0deg); }
+  100% { filter: drop-shadow(0 0 var(--ネオン, 2px) #F05) hue-rotate(360deg); }
+}
+
+
+/* 🔽スクロール出現監視 (※必ず animation ショートハンドより後に配置) */
+
+.▼      { animation-play-state: paused; }
+.▼.再生 { animation-play-state: running; }

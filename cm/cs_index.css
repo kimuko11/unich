@@ -81,7 +81,7 @@
 .題目 .サムネ {
     right: 1rem;
 
-    width:  calc(60% + var(--画像サイズ, 4) * 1.5%); /* 画面横幅の 60～73.5% */
+    width:  calc(60% + var(--画寸, 4) * 1.5%); /* 画面横幅の 60～73.5% */
     height: 3rem;
 
     background: gray no-repeat;
