@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>🌌宇宙よろず相談室 📻#001 - 回答</title>
-
+    
+    <link rel="stylesheet" href="../cm/cs_style.css">
     <link rel="stylesheet" href="../cm/cs_back.css">
     <link rel="stylesheet" href="../cm/cs_head.css">
     <link rel="stylesheet" href="../cm/cs_main.css">
     <link rel="stylesheet" href="../cm/cs_chara.css">
     <link rel="stylesheet" href="../cm/cs_anime.css">
-    <link rel="stylesheet" href="../cm/cs_style.css">
 
     <script src="../cm/script.js" defer></script>
 </head>
@@ -79,9 +79,9 @@
 
     <div class="🖼️" style="padding: calc(50vh - var(--画寸, 4) * 1vh) 0;">
         <img src="../im/ryusei.webp" class="🌠 ▼" style="--待機: 1s;"
-            data-sw="1"
-            data-se="../se/hikari_m.mp3"
-            data-sv="0.1">
+            data-待機 = "1"
+            data-効音 = "../se/hikari_m.mp3"
+            data-音量 = "0.1">
     </div>
 
 
@@ -98,12 +98,12 @@
         --起点 %, --待機 s, --速度 (--時間 の倍数)
 
     💬カスタムデータ
-        data-sp: 文字速度の倍率   (20倍で通常の1行相当の時間)
-        data-vv: ボイス音量の倍率 (音量はデフォ0.4なので､0～2.5倍を推奨)
-        data-sw: 効果音の待機時間 (秒)
-        data-se: 効果音 URL
-        data-sv: 効果音量の倍率   (音量はデフォ0.2なので､0～5倍を推奨)
-        data-wt: セリフ終了後のタメ文字数
+        data-速度: 文字速度の倍率   (20倍で通常の1行相当の時間)
+        data-声量: ボイス音量の倍率 (デフォ0.4なので､0～2.5倍を推奨)
+        data-待機: 効果音の待機時間 (秒)
+        data-効音: 効果音 URL
+        data-音量: 効果音量の倍率   (デフォ0.2なので､0～5倍を推奨)
+        data-タメ: セリフ終了後のタメ文字数
     -->
 
     <!-- 🔸セリフ 1 ～ 10 -->
@@ -121,7 +121,7 @@
                 <img src="../ch/ua_makasero_ude.webp"      alt="💪" class="∆ 発射"       style="--起点: 50% 90%;   --発射: 1.05;">
             </div>
             <div class="💬" style="--左尾: 25px;"
-                data-se="../se/button_kaito.mp3">
+                data-効音 = "../se/button_kaito.mp3" >
                 じゃあ､<br>
                 ユニちゃんがよい気分を保てゆと思う見方を発表すゆでしゅ｡
             </div>
@@ -134,8 +134,8 @@
                 <img src="../ch/dt_ok-migi.webp" alt="🥸">
             </div>
             <div class="💬" style="--右間: 7%; --右尾: -30px; padding-left: 40px; padding-right: 40px;"
-                data-se="../se/kansei_hakusyu_m.mp3"
-                data-wt="20">
+                data-効音 = "../se/kansei_hakusyu_m.mp3"
+                data-タメ = "20" >
                 ヨロw
             </div>
         </div>
@@ -154,7 +154,7 @@
                 </div>
             </div>
             <div class="💬"
-                data-se="../se/tojo.mp3">
+                data-効音 = "../se/tojo.mp3" >
                 その親友ちゃんも､｢<em>じぶんと同じく神</em>｣なのでしゅ！<br>
                 だから偶像崇拝も､神の体験なのでしゅ！<br>
                 まちがいや正解があゆんじゃなくて､ぜんぶ｢神の遊び｣！<br>
@@ -173,8 +173,8 @@
                 <img src="../ch/da_kanrui_kuchi.webp"  alt="👄" class="∆ ピク">
             </div>
             <div class="💬"
-                data-se="../se/kansei_hakusyu_l.mp3"
-                data-wt="10">
+                data-効音 = "../se/kansei_hakusyu_l.mp3"
+                data-タメ = "10" >
                 ドヤ顔いただきますたww<br>
                 ユニちゃそ社長､わかりみ深すぎて全小生が泣いたwww<br>
                 そーしてよい気分を保ち続けたなら､おたがいに神として選んだ遊びのテーマは違っても､自分が好む世界線に進むことは確実ですぢゃ♥️
@@ -189,7 +189,7 @@
                 <img src="../ch/uf_bimyo_ude.webp" alt="💪" class="∆ 発射" style="--起点: 25% 90%; --発射: 1;">
             </div>
             <div class="💬" style="--左尾: 10px;"
-                data-se="../se/bozen.mp3">
+                data-効音 = "../se/bozen.mp3" >
                 ……でも､いざじぶんが感情的になったときに､こんなふーに神とちて考えられゆ自信はぜんぜんないでしゅねえ…｡
             </div>
         </div>
@@ -204,8 +204,8 @@
                 <img src="../ch/dt_ok-migi_ude.webp"     alt="👌" class="∆ 発射→拍微" style="--起点: 80% 99%; --発射: 1.03; --時間2: 2s;">
             </div>
             <div class="💬"
-                data-se="../se/hirameki.mp3"
-                data-wt="10">
+                data-効音 = "../se/hirameki.mp3"
+                data-タメ = "10" >
                 それを把握してるだけで控えめに言って神すぎワロタww<br>
                 イヤな気分になった自分も神､イヤな気分も神の体験｡<br>
                 そこからどんな好ましい見方を選ぼーかと考えることも神の新しい体験であり拡大｡<br>
@@ -226,8 +226,8 @@
 
             </div>
             <div class="💬" style="--左尾: 10px;"
-                data-sw="2"
-                data-se="../se/heart.mp3">
+                data-待機 = "2"
+                data-効音 = "../se/heart.mp3" >
                 ……あのねえ､じつははじめて告白すゆんだけど､ユニちゃん､大好きな推ちキャラがいゆのでしゅ｡
             </div>
         </div>
@@ -243,9 +243,9 @@
                 <img src="../ch/dt_nani_kuchi.webp"   alt="👄" class="∆ パク"       style="--起点: 50% 71%;">
             </div>
             <div class="💬"
-                data-se="../se/kodo_comical.mp3"
-                data-sv="2"
-                data-wt="10">
+                data-効音 = "../se/kodo_comical.mp3"
+                data-音量 = "2"
+                data-タメ = "10" >
                 キタコレwww<br>
                 何ですかのう､イマドキの女児は何にエモみ爆発なのか､極めて興味シンシンですじゃ！ﾌﾝｽﾌﾝｽ!!
             </div>
@@ -260,8 +260,8 @@
                 <img src="../ch/ua_munekyun_kuchi.webp" alt="👄" class="∆ ピク">
             </div>
             <div class="💬" style="--左尾: 25px;"
-                data-se="../se/utukusi.mp3"
-                data-wt="10">
+                data-効音 = "../se/utukusi.mp3"
+                data-タメ = "10" >
                 ユニちゃん……聖帝サ〇ザーさまをひとめ見た瞬間から胸キュン母性がとまらないのでしゅ♥️♥️<br>
                 サウ〇ーさまのフィギュアなら､もらってやってもいっこうにかまわぬでしゅぞ｡
             </div>
@@ -275,8 +275,8 @@
                 <img src="../ch/dt_abon_kuchi.webp" alt="👄" class="∆ 縦開" style="--起点: 50% 70%;">
             </div>
             <div class="💬" style="--右間: 6%; --右尾: -20px; padding-left: 40px; padding-right: 40px;"
-                data-sp="5"
-                data-se="../se/orin.mp3">
+                data-速度 = "5"
+                data-効音 = "../se/orin.mp3" >
                 あぼーん
             </div>
         </div>
@@ -290,7 +290,7 @@
 
     <div class="🖼️ □50">
         <img src="../im/ryusei.webp" class="🌠 ▼"
-            data-se="../se/ochi.mp3">
+            data-効音 = "../se/ochi.mp3" >
     </div>
 
 
@@ -299,8 +299,8 @@
     <p class="白枠">
         <span class="見出頭 拡大 ▼">✒️</span>
         <span class="見出文 横滑 ▼"
-            data-se="../se/ryusei_s.mp3"
-            data-sv="0.5">
+            data-効音 = "../se/ryusei_s.mp3"
+            data-音量 = "0.5">
             ON AIR #001 あとがき
         </span>
     </p>
@@ -312,27 +312,27 @@
 
     <div>
     <p class="🟥 横滑 ▼" style="--待機: 0.2s;"
-        data-sw="0.2"
-        data-se="../se/slide_h.mp3"
-        data-sv="0.5">
+        data-待機 = "0.2"
+        data-効音 = "../se/slide_h.mp3"
+        data-音量 = "0.5" >
         というわけで､｢宇宙よろず相談室｣､最後まで見て (聴いて) いただき､ありがとうございました‼️‼️‼️
     </p>
     </div>
 
     <div>
     <p class="横滑 ▼" style="--待機: 0.4s; --横滑: -1;"
-        data-sw="0.4"
-        data-se="../se/slide_m.mp3"
-        data-sv="0.5">
+        data-待機 = "0.4"
+        data-効音 = "../se/slide_m.mp3"
+        data-音量 = "0.5" >
         一応作者の､<ruby>木村晃士<rt>きむらこうじ</rt></ruby>です！
     </p>
     </div>
 
     <div>
     <p class="横滑 ▼" style="--待機: 0.6s;"
-        data-sw="0.6"
-        data-se="../se/slide_l.mp3"
-        data-sv="0.5">
+        data-待機 = "0.6"
+        data-効音 = "../se/slide_l.mp3"
+        data-音量 = "0.5" >
         Dr.YOU とユニちゃんによるスピリチュアル･ラジオ番組､あなたにも楽しんでもらえたなら嬉しいのですけど､どーでしょね☺️
     </p>
     </div>
@@ -344,8 +344,8 @@
 
     <div>
     <p class="🟥 横滑 ▼"
-        data-se="../se/slide_l.mp3"
-        data-sv="0.5">
+        data-効音 = "../se/slide_l.mp3"
+        data-音量 = "0.5" >
         まず､ON AIR #001 が生まれたきっかけをば｡<br>
         <span class="小字 銀 出現 ▼" style="--時間: 2s;">（本作全体のきっかけについては､<a href="cr_026_11.html" class="金 下線">UNI-CH､誕生秘話</a> をご覧ください）</span>
     </p>
@@ -353,9 +353,9 @@
 
     <div>
     <p class="横滑 ▼" style="--待機: 0.2s; --横滑: -1;"
-        data-sw="0.2"
-        data-se="../se/slide_l.mp3"
-        data-sv="0.5">
+        data-待機 = "0.2"
+        data-効音 = "../se/slide_l.mp3"
+        data-音量 = "0.5" >
         私の創作手順では､まず始めに｢<ruby>人物像<rt>キャラクター</rt></ruby>｣を作ります｡<br>
         作者の意思とは無関係に自由に動きしゃべる｢固有周波数｣を｡
     </p>
@@ -363,9 +363,9 @@
 
     <div>
     <p class="横滑 ▼" style="--待機: 0.4s;"
-        data-sw="0.4"
-        data-se="../se/slide_l.mp3"
-        data-sv="0.5">
+        data-待機 = "0.4"
+        data-効音 = "../se/slide_l.mp3"
+        data-音量 = "0.5" >
         私の好みとして､教える側のキャラクターが偉そうなのは得意ではないので､思いっきし｢おバカ｣にします｡
     </p>
     </div>
@@ -379,12 +379,12 @@
 
             <img src="../pc/tomo_kou.jpg" alt="ともしび仙人とこうじうさぎ"
                 class="小画 出現 ▼" style="--待機: 3s; --時間: 3s; --出現: 0.6; position: absolute; top: -25px; right: 0;"
-                data-sw="3"
-                data-se="../se/moso.mp3">
+                data-待機 = "3"
+                data-効音 = "../se/moso.mp3" >
 
             <div class="💬 小字" style="--左尾: 0px;"
-                data-vv="0.5"
-                data-se="../se/hirameki.mp3">
+                data-声量 = "0.5"
+                data-効音 = "../se/hirameki.mp3" >
                 むか〜し<br>書いていて楽しかった｢とも◯び仙人｣というエッチでおバカなキャラクターがいたな…<br>
                 よし､セルフ･オマージュしよう！<br>
                 うん､今回は形而上学者のオタク廃人とか､めっちゃ楽しそーだぞ♪
@@ -396,8 +396,8 @@
 
     <div>
     <p class="横滑 ▼"
-        data-se="../se/slide_m.mp3"
-        data-sv="0.5">
+        data-効音 = "../se/slide_m.mp3"
+        data-音量 = "0.5" >
         というわけで､Dr.YOU が生まれました｡<br>
         <span class="小字 銀 出現 ▼" style="--時間: 2s;">（外側の権威が教えてくれるのではなく､彼は｢あなた自身｣だという意味を込めて｢Dr.YOU｣という名になりました）</span>
     </p>
@@ -405,9 +405,9 @@
 
     <div>
     <p class="横滑 ▼" style="--待機: 0.2s; --横滑: -1;"
-        data-sw="0.2"
-        data-se="../se/slide_l.mp3"
-        data-sv="0.5">
+        data-待機 = "0.2"
+        data-効音 = "../se/slide_l.mp3"
+        data-音量 = "0.5" >
         ユニちゃん社長がうさぎの着ぐるみを着ているのも､と◯しび仙人の相方がうさぎだったからという､ただそれだけの理由🤭
     </p>
     </div>
@@ -419,18 +419,18 @@
 
     <div>
     <p class="横滑 ▼" style="--待機: 0.4s;"
-        data-sw="0.4"
-        data-se="../se/slide_l.mp3"
-        data-sv="0.5">
+        data-待機 = "0.4"
+        data-効音 = "../se/slide_l.mp3"
+        data-音量 = "0.5" >
         ひょいと Dr.YOU のデザインを試し描きしたら､なんか勝手に｢萌えフィギュア｣を持っていたので､自動的に今回の｢偶像崇拝｣というテーマが生まれました｡
     </p>
     </div>
 
     <div>
     <p class="横滑 ▼ 改幅5" style="--待機: 0.6s; --横滑: -1;"
-        data-sw="0.6"
-        data-se="../se/slide_m.mp3"
-        data-sv="0.5">
+        data-待機 = "0.6"
+        data-効音 = "../se/slide_m.mp3"
+        data-音量 = "0.5" >
         まあ､第1回目のテーマとしては､偶像崇拝なんてマニアックすぎるなあ…と思ったのですが､<ruby>理屈<rt>エゴ</rt></ruby>の声は無視して勢いで GO！<br>
         ふたりが勝手に動いて､大満足の面白い内容になりました🎵
     </p>
@@ -443,43 +443,43 @@
 
     <div>
     <p class="🟥 横滑 ▼"
-        data-se="../se/slide_m.mp3"
-        data-sv="0.5">
+        data-効音 = "../se/slide_m.mp3"
+        data-音量 = "0.5" >
         今後も基本的に１話完結方式で､それを<em>全話無料</em>で配信します｡
     </p>
     </div>
 
     <div>
     <p class="横滑 ▼" style="--待機: 0.2s; --横滑: -1;"
-        data-sw="0.2"
-        data-se="../se/slide_l.mp3"
-        data-sv="0.5">
+        data-待機 = "0.2"
+        data-効音 = "../se/slide_l.mp3"
+        data-音量 = "0.5" >
         ｢じゃあ､コンテンツを継続していくための収益はどーするの？｣と思われるかもしれませんが､毎回番外編として｢<em>配信後の楽屋裏</em> (有料)｣を用意します｡
     </p>
     </div>
 
     <div>
     <p class="横滑 ▼" style="--待機: 0.4s;"
-        data-sw="0.4"
-        data-se="../se/slide_l.mp3"
-        data-sv="0.5">
+        data-待機 = "0.4"
+        data-効音 = "../se/slide_l.mp3"
+        data-音量 = "0.5" >
         楽屋裏は｢本配信を気に入ってくださったかた向けのファンサービス｣として､ユル〜いお遊び的な位置づけです｡
     </p>
     </div>
 
     <div>
     <p class="横滑 ▼" style="--待機: 0.6s; --横滑: -1;"
-        data-sw="0.6"
-        data-se="../se/slide_m.mp3"
-        data-sv="0.5">
+        data-待機 = "0.6"
+        data-効音 = "../se/slide_m.mp3"
+        data-音量 = "0.5" >
         ON AIR #001 のアヤシイ楽屋裏はサンプルとして無料にしていますので､よろしければ続けてお楽しみください😉<span class="発光">⭐</span>
     </p>
     </div>
 
     <p class="出現 ▼" style="--待機: 0.8s;"
-        data-sw="0.8"
-        data-se="../se/hikari_l.mp3"
-        data-sv="0.5">
+        data-待機 = "0.8"
+        data-効音 = "../se/hikari_l.mp3"
+        data-音量 = "0.5" >
         ON AIR #001 楽屋裏（制作中､未リンク）
     </p>
 

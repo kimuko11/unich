@@ -5,27 +5,27 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>🌌宇宙よろず相談室 📻#001</title>
-
+    
+    <link rel="stylesheet" href="../cm/cs_style.css">
     <link rel="stylesheet" href="../cm/cs_back.css">
     <link rel="stylesheet" href="../cm/cs_head.css">
     <link rel="stylesheet" href="../cm/cs_main.css">
     <link rel="stylesheet" href="../cm/cs_chara.css">
     <link rel="stylesheet" href="../cm/cs_anime.css">
-    <link rel="stylesheet" href="../cm/cs_style.css">
 
     <script>
         window.追加読み込みリスト = [
             '../im/logo_fk.webp',
-            '../pc/hosocyu_yuka.webp',
-            '../pc/hosocyu_unich.webp',
-            '../pc/hosocyu.webp',
-            '../pc/hosocyu_hosoto.webp'
+            '../pc/001.webp',
+            '../pc/001_yuka.webp',
+            '../pc/001_unich.webp',
+            '../pc/001_onair.webp'
         ];
     </script>
     <script src="../cm/script.js" defer></script>
 </head>
 
-<body data-app-base-time="0000" data-entry-base-time="9000"> <!-- ⚠️出現基準時間 & 登場基準時間 -->
+<body data-出現="11000" data-登場="9000"> <!-- ⚠️出現基準時間 & 登場基準時間 -->
 
 
 <!-- 🔶ローディングマスク -->
@@ -41,10 +41,7 @@
 
     <div id="ロゴ" class="ロゴ">
 
-        <div class="👆 巻送半縮 発光 横滑 ▼" style="--待機: 1s;"
-            data-sw="1"
-            data-se="../se/slide_h.mp3"
-            data-sv="0.2">
+        <div class="👆 巻送半縮 発光 横滑" style="--待機: 1s;">
             <img src="../im/logo.webp" alt="🦉宇宙よろず相談室🐰">
             <img src="../im/logo_st.webp"  class="∆ 副題 出現" style="--待機: 1s;">
             <img src="../im/logo_fk.webp"  class="∆ 副題 出現" style="--待機: 2s;">
@@ -84,15 +81,10 @@
     <!-- 🔶サイト概要 -->
 
     <div class="🖼️ □">
-        <img src="../pc/hosocyu_yuka.webp">
-        <img src="../pc/hosocyu_unich.webp"  class="∆ ネオン">
-        <img src="../pc/hosocyu_hosoto.webp" class="∆ 出現 ▼"      style="--待機: 4s;"
-            data-sw="4.5"
-            data-se="../se/kansei_hakusyu_l.mp3">
-        <img src="../pc/hosocyu.webp"        class="∆ 発光 落下 ▼" style="--待機: 2s;" alt="🥸ドクと🐰ユニちゃん"
-            data-sw="2.5"
-            data-se="../se/rakka.mp3"
-            data-sv="0.2">
+        <img src="../pc/001_yuka.webp">
+        <img src="../pc/001_unich.webp" class="∆ ネオン">
+        <img src="../pc/001_onair.webp" class="∆ 出現"      style="--待機: 4s;">
+        <img src="../pc/001.webp"       class="∆ 発光 落下" style="--待機: 2s;" alt="🥸ドクと🐰ユニちゃん">
     </div>
 
     <p class="🟥 出現" style="--待機: 5s;">
@@ -131,8 +123,8 @@
                 <img src="../ch/st_migi_hitosasi.webp" alt="☝️" class="∆ 発射"          style="--起点: 50% 100%; --発射: 1.03;">
             </div>
             <div class="💬 極小" style="--余白左: 3%; --右尾: -45px;"
-                data-sp="0"
-                data-se="../se/danryoku_h.mp3">
+                data-速度 = "0"
+                data-効音 = "../se/danryoku_h.mp3" >
                 <div class="ト書き上 右寄 銀">（番組スタッフ）</div>
                 <div class="未タップ">
                     画面を<em class="操作">タップ</em><em class="機器">👇</em><span class="操作2"></span>すると､<em>効果音</em>付きのリッチコンテンツをお楽しみいただけます｡<br>
@@ -152,12 +144,12 @@
 
     <!-- 🔶キャラ紹介 -->
 
-    <p class="星群 ▼"></p> <!-- ▼ は JS でスクロール出現を監視 (data-th で出現割合を指定) -->
+    <p class="星群 ▼"></p> <!-- ▼ は JS でスクロール出現を監視 (data-閾値 で出現割合を指定) -->
     <p class="白枠">
         <span class="見出頭 拡大 ▼">🎙️</span>
         <span class="見出文 横滑 ▼"
-            data-se="../se/ryusei_s.mp3"
-            data-sv="0.5">
+            data-効音 = "../se/ryusei_s.mp3"
+            data-音量 = "0.5" >
             番組パーソナリティ
         </span>
     </p>
@@ -166,17 +158,17 @@
 
     <div class="🖼️ 発光">
     <div class="拡大 ▼"
-        data-th="0.8"
-        data-se="../se/tojo_cute.mp3">
+        data-閾値 = "0.8"
+        data-効音 = "../se/tojo_cute.mp3" >
         <img src="../pc/dc_001.webp" alt="🥸アイドルライブを楽しむドク">
     </div>
     </div>
 
     <div>
     <p class="白枠 横滑 ▼" style="--横滑: -1; --待機: 0.3s; margin-top: -1.75rem;"
-        data-sw="0.3"
-        data-se="../se/slide_h.mp3"
-        data-sv="0.5">
+        data-待機 = "0.3"
+        data-効音 = "../se/slide_h.mp3"
+        data-音量 = "0.5" >
         <b class="小見出"><span class="極大">D</span>r. YOU (ドクター･ユー)</b>
     </p>
     </div>
@@ -194,17 +186,17 @@
 
     <div class="🖼️ 発光">
     <div class="拡大 ▼"
-        data-th="0.8"
-        data-se="../se/tojo_cute.mp3">
+        data-閾値 = "0.8"
+        data-効音 = "../se/tojo_cute.mp3" >
         <img src="../pc/un_001.webp" alt="🐰買い物中のユニちゃん">
     </div>
     </div>
 
    <div>
     <p class="白枠 横滑 ▼" style="--横滑: -1; --待機: 0.3s; margin-top: -1.75rem;"
-        data-sw="0.3"
-        data-se="../se/slide_h.mp3"
-        data-sv="0.5">
+        data-待機 = "0.3"
+        data-効音 = "../se/slide_h.mp3"
+        data-音量 = "0.5" >
         <b class="小見出"><span class="極大">ユ</span>ニちゃん社長 (ユニ･バース)</b>
     </p>
     </div>
@@ -223,8 +215,8 @@
 
     <div class="🖼️ 発光" style="z-index: 1;">
         <div class  = "半転 □20 ▼"
-            data-se="../jg/jazz.mp3"
-            data-sv="0.5">
+            data-効音 = "../jg/jazz.mp3"
+            data-音量 = "0.5" >
             <img src="../im/kachinko.webp">
             <p class="カチンコ 中央">
                 <em class="塊 □">ON AIR #001</em>
@@ -234,16 +226,16 @@
     </div>
 
     <p class="星群 ▼" style="--待機: 2s; margin-top: -40vh; margin-bottom: 40vh;"
-        data-se="../se/hyosigi_m.mp3">
+        data-効音 = "../se/hyosigi_m.mp3" >
     </p>
 
     <!-- 🔸1画面弱の空白と流星 ⚠️ * 〇vh は 合計セリフ数 / 10 (空白と画像サイズを反比例させる) -->
 
     <div class="🖼️" style="margin-bottom: calc(60vh - var(--画寸, 4) * 6vh);">
         <img src="../im/ryusei.webp" class="🌠 ▼"
-            data-sw="1"
-            data-se="../se/hikari_m.mp3"
-            data-sv="0.5">
+            data-待機 = "1"
+            data-効音 = "../se/hikari_m.mp3"
+            data-音量 = "0.5" >
     </div>
 
 
@@ -260,12 +252,12 @@
         --起点 %, --待機 s, --時間 s  (--時間1 s, --時間2 s)
 
     💬カスタムデータ
-        data-sp: 文字速度の倍率   (20倍で通常の1行相当の時間)
-        data-vv: ボイス音量の倍率 (音量はデフォ0.4なので､0～2.5倍を推奨)
-        data-sw: 効果音の待機時間 (秒)
-        data-se: 効果音 URL
-        data-sv: 効果音量の倍率   (音量はデフォ0.2なので､0～5倍を推奨)
-        data-wt: セリフ終了後のタメ文字数
+        data-速度: 文字速度の倍率   (20倍で通常の1行相当の時間)
+        data-声量: ボイス音量の倍率 (デフォ0.4なので､0～2.5倍を推奨)
+        data-待機: 効果音の待機時間 (秒)
+        data-効音: 効果音 URL
+        data-音量: 効果音量の倍率   (デフォ0.2なので､0～5倍を推奨)
+        data-タメ: セリフ終了後のタメ文字数
     -->
 
     <!-- 🔸セリフ 2 ～ 13 -->
@@ -285,7 +277,7 @@
                 </div>
             </div>
             <div class="💬"
-                data-se="../se/kansei_hakusyu_m.mp3">
+                data-効音 = "../se/kansei_hakusyu_m.mp3" >
                 人類の起源から魂の行き先まで､リスナーのあらゆゆ疑問や謎にこたえゆ ｢<em>宇宙よろず相談室</em>｣！<br>
                 みんなのアイドル､<em>ユニちゃん</em>でしゅ！
             </div>
@@ -300,7 +292,7 @@
                 <img src="../ch/dt_figure_figure.webp" alt="💪" class="∆ 発射→拍微" style="--起点: 50% 99%; --発射: 1.03; --時間2: 2s;">
             </div>
             <div class="💬" style="--右尾: 15px;"
-                data-se="../se/oyorokobi.mp3">
+                data-効音 = "../se/oyorokobi.mp3" >
                 デュフフww<br>
                 本日は行きつけの中古ショップでプレミア価格10倍の絶版フィギュアを保護できて大満足の <em>Dr. YOU</em> (ドクター･ユー) ですぢゃ♥️
             </div>
@@ -317,7 +309,7 @@
                 <img src="../ch/ut_kyogaku_ude.webp"     alt="💪" class="∆ 発射"       style="--起点: 50% 90%; --発射: 1.03;">
             </div>
             <div class="💬"
-                data-se="../se/odoroki.mp3">
+                data-効音 = "../se/odoroki.mp3" >
                 ぬわにっ!?<br>
                 おま､今月の生活費は残りきびちーって口をすっぱくちてゆってたのにまた…耳をなくちたんか！<br>
                 だいたいフィギュアなどと…
@@ -335,7 +327,7 @@
                 </div>
             </div>
             <div class="💬" style="--右尾: 20px;"
-                data-se="../se/hikari_h.mp3">
+                data-効音 = "../se/hikari_h.mp3" >
                 オウフwww<br>
                 そんな難しい言葉､よくぞご存知でwww<br>
                 そーゆーユニちゃそ社長には､年相応なプリ〇ュアの人形をあげませう｡<br>
@@ -352,10 +344,10 @@
                 <img src="../ch/uf_sizukana-ikari_kekkan.webp" alt="💢" class="∆ 拍動" style="--起点: 33% 55%;">
             </div>
             <div class="💬" style="--左間: 5%; --左尾: -20px;"
-                data-sp="10"
-                data-vv="0.1"
-                data-se="../se/jinari.mp3"
-                data-sv="2">
+                data-速度 = "10"
+                data-声量 = "0.1"
+                data-効音 = "../se/jinari.mp3"
+                data-音量 = "2" >
                 <b>・・・・💢</b>
             </div>
         </div>
@@ -368,8 +360,8 @@
                 <img src="../ch/df_chiikawa_chiikawa.webp" alt="🤲" class="∆ 発射→拍微" style="--起点: 50% 99%; --時間: 2s; --発射: 1.02;">
             </div>
             <div class="💬" style="--右尾: -10px;"
-                data-se="../se/deru_m.mp3"
-                data-wt="20">
+                data-効音 = "../se/deru_m.mp3"
+                data-タメ = "20" >
                 おや､お気に召されない？<br>
                 ちい〇わの方がよかったですかのう…
                 <div class="ト書き下">（次々フィギュアを出してくる）</div>
@@ -386,9 +378,9 @@
                 <img src="../ch/ut_ikari_kuchi.webp"    alt="👄" class="∆ パク" style="--起点: 50% 79%;">
             </div>
             <div class="💬" style="--左尾: 10px;"
-                data-vv="1.5"
-                data-se="../se/denki.mp3"
-                data-sv="3">
+                data-声量 = "1.5"
+                data-効音 = "../se/denki.mp3"
+                data-音量 = "3" >
                 <b>それを買うおカネはどこから出たああ〜〜！<br>
                 モーロクぢぢい〜〜！</b>
             </div>
@@ -407,7 +399,7 @@
                 </div>
             </div>
             <div class="💬"
-                data-se="../se/regi.mp3">
+                data-効音 = "../se/regi.mp3" >
                 またまたそんなイケナイ言葉wをどこで覚えたのやら…ﾌﾟﾌｫww<br>
                 そんなにプリプリしてると､やって来たるものも来たれなくなっちゃいますぞい♥️
             </div>
@@ -427,8 +419,8 @@
                 </div>
             </div>
             <div class="💬" style="--左尾: 10px;"
-                data-vv="2"
-                data-se="../se/fire.mp3">
+                data-声量 = "2"
+                data-効音 = "../se/fire.mp3" >
                 <b>ハートマークつけとゆばやいか､反省ちろ〜〜〜！！💢</b>
             </div>
         </div>
@@ -442,7 +434,7 @@
                 <img src="../ch/dt_ok-migi_ude.webp"    alt="👌" class="∆ 発射→拍微" style="--起点: 80% 99%; --発射: 1.05;">
             </div>
             <div class="💬"
-                data-se="../se/kodutumi.mp3">
+                data-効音 = "../se/kodutumi.mp3" >
                 いや失敬失敬ww<br>
                 シカーリお仕事させていただきますぞいwwwおkおk
             </div>
@@ -457,8 +449,8 @@
                 <img src="../ch/ut_tameiki_tameiki.webp" alt="💨" class="∆ 発射→拍動" style="--時間: 2s; --発射: 1.05; --拍動: 1.05;">
             </div>
             <div class="💬" style="--左尾: 5px;"
-                data-se="../se/tameiki_m.mp3"
-                data-wt="10">
+                data-効音 = "../se/tameiki_m.mp3"
+                data-タメ = "10" >
                 草ばかり生やちくさって､あったりまえでしゅ！<br>
                 このインターネット老人会め｡<br>
                 んじゃ､今日はこちらのご相談コメントにこたえていくでしゅよ｡
@@ -472,10 +464,10 @@
                 <img src="../ch/guest.webp" alt="🗣️">
             </div>
             <div class="💬"
-                data-vv="0.5"
-                data-se="../se/kuso.mp3"
-                data-sv="0.5"
-                data-wt="10">
+                data-声量 = "0.5"
+                data-効音 = "../se/kuso.mp3"
+                data-音量 = "0.5"
+                data-タメ = "10" >
                 私はスピリチュアリティを学んで10年以上､自分は神とひとつのワンネスであるということを理解しています｡<br>
                 私には仲のよい昔からの親友がいるのですが､困ったことに先日､彼女はとある教祖の偶像を救いの神のように崇めるようになってしまいました｡<br>
                 ｢偶像崇拝｣がなぜ問題か､いつも丁寧に説明するのですが理解されず､最後は険悪な雰囲気になって別れます｡<br>
@@ -499,7 +491,7 @@
                 <img src="../ch/da_sibuki_sibuki.webp" alt="💦" class="∆ 発射" style="--起点: 60% 80%;">
             </div>
             <div class="💬" style="--右尾: 10px;"
-                data-se="../se/cymbals.mp3">
+                data-効音 = "../se/cymbals.mp3" >
                 <b>ドプフォwwww</b><br>
                 このコメを拾ったのが､小生への当てつけ以外の何ものでもない件についてwww
             </div>
@@ -512,7 +504,7 @@
                 <img src="../ch/uf_tumetaime.webp" alt="🐰">
             </div>
             <div class="💬"
-                data-se="../se/yobirin.mp3">
+                data-効音 = "../se/yobirin.mp3" >
                 なにをゆってるでしゅ｡<br>
                 ユニちゃんはドクがどわ〜い好きでしゅよ｡ﾌﾌﾝ
             </div>
@@ -527,7 +519,7 @@
                 <img src="../ch/df_dogeza_kuchi.webp" alt="👄" class="∆ パク" style="--起点: 50% 72%;">
             </div>
             <div class="💬"
-                data-se="../se/tento.mp3">
+                data-効音 = "../se/tento.mp3" >
                 その冷たい目線､<br>
                 待って無理ご褒美すぎ本当にありがとうございましたww
             </div>
@@ -541,7 +533,7 @@
                 <img src="../ch/ut_teikan_kuchi.webp" alt="👄" class="∆ パク" style="--起点: 50% 81%;">
             </div>
             <div class="💬" style="--左尾: 5px;"
-                data-se="../se/kinuke.mp3">
+                data-効音 = "../se/kinuke.mp3" >
                 いーから<br>
                 さくさくグッドな回答をちやがれでしゅ！
             </div>
@@ -556,8 +548,8 @@
                 <img src="../ch/dt_hitosasi_ude.webp"    alt="☝️" class="∆ 発射→拍微" style="--起点: 50% 99%; --発射: 1.03;">
             </div>
             <div class="💬" style="--右尾: 20px;"
-                data-se="../se/hirameki.mp3"
-                data-wt="10">
+                data-効音 = "../se/hirameki.mp3"
+                data-タメ = "10" >
                 いや失敬失敬ww<br>
                 ｢<em>偶像崇拝</em>｣について､でございますな｡キタコレww<br>
                 いわゆる有名どころの一神教で｢偶像崇拝ほんと無理〜w｣って禁止されてることが多いのは､言わずもがな人間の想像で神の概念の矮小化を防ぐ目的と､推しと運営とオタクの序列を維持するためですぢゃ｡
@@ -572,7 +564,7 @@
                 <img src="../ch/ut_tantan_kuchi.webp" alt="👄" class="∆ パク" style="--起点: 50% 84%;">
             </div>
             <div class="💬" style="--左間: 4%;"
-                data-se="../se/tameiki_s.mp3">
+                data-効音 = "../se/tameiki_s.mp3" >
                 …<b>神</b>と<b>宗教</b>と<b>人間</b><br>
                 のことでしゅね｡
             </div>
@@ -587,7 +579,7 @@
                 <img src="../ch/da_megane_kuchi.webp"  alt="👄" class="∆ ピク">
             </div>
             <div class="💬" style="--右尾: 20px;"
-                data-se="../se/hero_1.mp3">
+                data-効音 = "../se/hero_1.mp3" >
                 しかしここでコメ主殿がおっさってるのはその意味ではなく､スピリチュアルな意味での文脈だと把握しますた｡(メガネ､クイッ)<br>
                 推しは自分から分離した外側にいるのではなく､わが内側にこそいるのだと｡<br>
                 だから外側の推しの偶像を崇めることは､自分自身の内側の神性や目覚めを否定することになるゆえ､｢解釈違いほんと無理しぬww｣とゆーわけでございまするwwwコポォ
@@ -603,8 +595,8 @@
                 <img src="../ch/uf_unun_unun.webp" alt="💨" class="∆ 発射" style="--起点: 70% 80%; --時間: 2s; --待機: 1s;">
             </div>
             <div class="💬" style="--左尾: 15px;"
-                data-sw="1"
-                data-se="../se/mabataki_2.mp3">
+                data-待機 = "1"
+                data-効音 = "../se/mabataki_2.mp3" >
                 ドクのアタオカ解説はともかく､このリスナーさまはよく理解されてゆでしゅね｡<br>
                 だから精神的に成熟ちた人なら､外がわの偶像を崇拝なんてすゆわけないでしゅ｡<br>
                 フィギュアにオネツのドクは､赤ちゃんでしゅ｡ﾌﾟﾌﾟﾌﾟ
@@ -621,8 +613,8 @@
                 <img src="../ch/da_pyo-n_kuchi.webp"   alt="👄" class="∆ パク" style="--起点: 50% 60%;">
             </div>
             <div class="💬" style="--起点: top center; --余白右: 0%;"
-                data-se="../se/fc_jump.mp3"
-                data-wt="20">
+                data-効音 = "../se/fc_jump.mp3"
+                data-タメ = "20" >
                 バブみ盛り盛り､<br>
                 チパ〜イ♥️
                 <div class="ト書き下" style="margin-right: -100px;">(ユニちゃんに抱きつこうとする)</div>
@@ -640,7 +632,7 @@
                 </div>
             </div>
             <div class="💬" style="--左間: 5%;"
-                data-se="../se/hammer.mp3">
+                data-効音 = "../se/hammer.mp3" >
                 <b>キモっ！<br>
                 近よゆなでしゅ！</b>
             </div>
@@ -661,7 +653,7 @@
                 </div>
             </div>
             <div class="💬" style="--右尾: 15px;"
-                data-se="../se/knockout.mp3">
+                data-効音 = "../se/knockout.mp3" >
                 結果として偶像崇拝しないなら､それでいーんじゃないっスかね♪<br>
                 結構なことですぞいw
             </div>
@@ -675,7 +667,7 @@
                 <img src="../ch/ut_tomadoi_kuchi.webp" alt="👄" class="∆ パク" style="--起点: 50% 76%;">
             </div>
             <div class="💬" style="--左尾: 5px;"
-                data-se="../se/azen.mp3">
+                data-効音 = "../se/azen.mp3" >
                 あれ？<br>
                 軽いでしゅねえ｡<br>
                 ドクはじぶんの偶像崇拝を正当化すゆかと思ってたのに､ちないのでしゅか？
@@ -691,7 +683,7 @@
                 <img src="../ch/dt_ok-hidari_ude.webp"    alt="👌" class="∆ 発射→拍微" style="--起点: 50% 99%; --時間2: 2s; --発射: 1.03;">
             </div>
             <div class="💬" style="--右尾: 20px;"
-                data-se="../se/hikari_h.mp3">
+                data-効音 = "../se/hikari_h.mp3" >
                 キタコレww<br>
                 だって小生､そーゆー目で見てないでござるww
             </div>
@@ -707,7 +699,7 @@
                 <img src="../ch/ut_nani_ude.webp"   alt="💪" class="∆ 微動">
             </div>
             <div class="💬" style="--左間: 2%;"
-                data-se="../se/haretu_l.mp3">
+                data-効音 = "../se/haretu_l.mp3" >
                 そーゆー目…って…なにが？
             </div>
         </div>
@@ -723,7 +715,7 @@
                 <img src="../ch/da_heart_ude.webp"    alt="🙏" class="∆">
             </div>
             <div class="💬" style="--右尾: 10px;"
-                data-se="../se/heart.mp3">
+                data-効音 = "../se/heart.mp3" >
                 偶像崇拝を｢正しい｣とか｢間違ってる｣とか､そーゆー目で見てないって意味ですぢゃw<br>
                 小生が選択基準にしてるのは､自分が採用する<em>その見方</em>が｢自分をよい気分にするか？ イヤな気分にするか？｣､ただそれだけナリ♥️
             </div>
@@ -740,7 +732,7 @@
                 <img src="../ch/ut_odoroki_ude.webp"     alt="🙌" class="∆ 発射"       style="--起点: 50% 99%; --発射: 1.05;">
             </div>
             <div class="💬" style="--左尾: 10px;"
-                data-se="../se/odoroki.mp3">
+                data-効音 = "../se/odoroki.mp3" >
                 ええ〜､なにそれっ！<br>
                 じぶんが気分よければ､まちがっててもいーのっ！<br>
                 おま､それでも学者のはちくれか！？
@@ -755,8 +747,8 @@
                 <img src="../ch/da_sibuki_sibuki.webp" alt="💦" class="∆ 発射" style="--起点: 60% 80%;">
             </div>
             <div class="💬" style="--右尾: 10px;"
-                data-se="../se/kanadarai.mp3"
-                data-wt="10">
+                data-効音 = "../se/kanadarai.mp3"
+                data-タメ = "10" >
                 ドプフォwww<br>
                 そもそも｢<em>間違い</em>｣て何ですぞな？<br>
                 それって宇宙のどこかに存在するものぞな？
@@ -773,7 +765,7 @@
                 <img src="../ch/ut_hatena_ude.webp"    alt="💪" class="∆ 発射→拍微" style="--起点: 35% 95%; --時間2: 8s; --発射: 1.03;">
             </div>
             <div class="💬" style="--左尾: 5px;"
-                data-se="../se/deru_cute_m.mp3">
+                data-効音 = "../se/deru_cute_m.mp3" >
                 <b>？？？</b><br>
                 なにゆってゆでしゅか…？<br>
                 存在すゆにきまってゆじゃないでしゅか｡
@@ -788,8 +780,8 @@
                 <img src="../ch/dt_hitosasi_ude.webp" alt="☝️" class="∆ 発射→拍微" style="--起点: 50% 100%; --時間2: 2s; --発射: 1.03;">
             </div>
             <div class="💬" style="--右尾: 15px;"
-                data-se="../se/hikari_l.mp3"
-                data-wt="10">
+                data-効音 = "../se/hikari_l.mp3"
+                data-タメ = "10" >
                 再確認ヨロシ？<br>
                 コメ主殿が言う｢ワンネス(Oneness)｣て､｢<em>自分が推しとひとつ</em>｣てことですぢゃよね｡
             </div>
@@ -804,7 +796,7 @@
                 <img src="../ch/ut_hitotu_ude.webp"   alt="☝️" class="∆ 発射" style="--起点: 50% 95%; --発射: 1.03;">
             </div>
             <div class="💬" style="--左間: 2%; --左尾: 5px;"
-                data-se="../se/stamp.mp3">
+                data-効音 = "../se/stamp.mp3" >
                 …神とひとつ､でしゅね｡
             </div>
         </div>
@@ -821,7 +813,7 @@
                 <img src="../ch/dt_good_ude.webp"      alt="👍" class="∆ 発射"       style="--起点: 30% 99%; --発射: 1.1;">
             </div>
             <div class="💬" style="--右尾: 30px;"
-                data-se="../se/hikari_h.mp3">
+                data-効音 = "../se/hikari_h.mp3" >
                 ワンネス同意､いただきますたw<br>
                 それなら神が世界をクリエイトしてるのだから､｢あなたが｣世界をクリエイトしてるてーことになるのですがそれは｡
             </div>
@@ -837,9 +829,9 @@
                 <img src="../ch/ua_hatena_ude.webp"    alt="👆" class="∆ 発射"       style="--起点: 20% 99%; --発射: 1;">
             </div>
             <div class="💬" style="--左間: 6%; --左尾: -20px;"
-                data-sp="5"
-                data-vv="0.5"
-                data-se="../se/deru_cute_s.mp3">
+                data-速度 = "5"
+                data-声量 = "0.5"
+                data-効音 = "../se/deru_cute_s.mp3" >
                 ・・・・？
             </div>
         </div>
@@ -853,7 +845,7 @@
                 <img src="../ch/da_megane_kuchi.webp"  alt="👄" class="∆ ピク">
             </div>
             <div class="💬" style="--右尾: 20px;"
-                data-se="../se/hikari_t.mp3">
+                data-効音 = "../se/hikari_t.mp3" >
                 いや失敬失敬ww<br>
                 あなたが｢これが正解だ｣と採用するなら､<em>あなた固有の世界</em>ではそれが｢正解｣になるし､あなたが｢これが間違いだ｣と採用するなら､<em>あなた固有の世界</em>ではそれが｢間違い｣になる…ただそれだけのことでは｡<br>
                 <em>それが神では｡</em>（ｷﾘｯ
@@ -869,9 +861,9 @@
                 <img src="../ch/ut_odoroki_kuchi.webp" alt="👄" class="∆ 縦開" style="--起点: 50% 78%;">
             </div>
             <div class="💬" style="--左間: 5%; --左尾: -20px;"
-                data-sp="5"
-                data-vv="0.5"
-                data-se="../se/kizuki.mp3">
+                data-速度 = "5"
+                data-声量 = "0.5"
+                data-効音 = "../se/kizuki.mp3" >
                 <b>・・・・！</b>
             </div>
         </div>
@@ -884,7 +876,7 @@
                 <img src="../ch/da_sibuki_sibuki.webp" alt="💦" class="∆ 発射" style="--起点: 60% 80%;">
             </div>
             <div class="💬" style="--右尾: 10px;"
-                data-se="../se/cymbals.mp3">
+                data-効音 = "../se/cymbals.mp3" >
                 もしこの宇宙のどこかに､自分とは関係なしに最初から意味の決まったものなんてあるなら､自分は神とひとつではない…<br>
                 ｢<em>神なのに､その外側に制御できない何かがあるww</em>｣という､あり得ないパラドクースが成立しちゃいますぢゃよねwwwフォカヌポウ
             </div>
@@ -902,8 +894,8 @@
                 <img src="../ch/ut_kyogaku_ude.webp"         alt="🙏" class="∆ 発射"       style="--起点: 50% 90%; --発射: 1;">
             </div>
             <div class="💬" style="--左間: 3%;"
-                data-sp="2"
-                data-se="../se/hikari_h.mp3">
+                data-速度 = "2"
+                data-効音 = "../se/hikari_h.mp3" >
                 なにそれ…!!<br>
                 あああ…そっか…<br>
                 そーでしゅよね…｡
@@ -918,8 +910,8 @@
                 <img src="../ch/dt_hitosasi_ude.webp" alt="☝️" class="∆ 発射→拍微" style="--起点: 50% 100%; --発射: 1.03; --時間2: 2s;">
             </div>
             <div class="💬" style="--右尾: 20px;"
-                data-se="../se/bane.mp3"
-                data-wt="10">
+                data-効音 = "../se/bane.mp3"
+                data-タメ = "10" >
                 何かを間違ってるとケテーイしたら､イヤな気分はゼターイ不可避｡<br>
                 だってそれは､あなたという神による｢自己拒絶のクリエイト｣以外の何ものでもないからww
             </div>
@@ -942,8 +934,8 @@
                 <img src="../ch/ut_hitotu_ude.webp"   alt="☝️" class="∆ 発射" style="--起点: 50% 95%; --待機: 1s; --発射: 1.03;">
             </div>
             <div class="💬" style="--左尾: 5px;"
-                data-sw="1"
-                data-se="../se/deru_cute_s.mp3">
+                data-待機 = "1"
+                data-効音 = "../se/deru_cute_s.mp3" >
                 ・・・・・｡<br>
                 参考までに､ドクにとっての｢よい気分｣の見方を教えてほちいでしゅ｡
             </div>
@@ -958,7 +950,7 @@
                 <img src="../ch/dt_ok-migi_ude.webp" alt="👌" class="∆ 発射→拍微" style="--起点: 80% 99%; --発射: 1.03; --時間2: 2s;">
             </div>
             <div class="💬"
-                data-se="../se/hikari_l.mp3">
+                data-効音 = "../se/hikari_l.mp3" >
                 オゥフww<br>
                 控えめに言って､その素直さ最高♥️<br>
                 でもただの参考に留めて､自分の心が安らぎと力強さを感じるかどうかで選ぶのですぢゃよ？<br>
@@ -974,7 +966,7 @@
                 <img src="../ch/ut_hojihoji_hojihoji.webp" alt="💨" class="∆ 発射">
             </div>
             <div class="💬"
-                data-se="../se/mabataki_2.mp3">
+                data-効音 = "../se/mabataki_2.mp3" >
                 心配すゆな､<br>
                 ドクは権威者じゃないでしゅ｡
             </div>
@@ -989,8 +981,8 @@
                 <img src="../ch/da_pya_sibuki.webp" alt="💦" class="∆ 発射" style="--起点: 60% 80%;">
             </div>
             <div class="💬" style="--右尾: 20px;"
-                data-se="../se/ichimokusan.mp3"
-                data-wt="10">
+                data-効音 = "../se/ichimokusan.mp3"
+                data-タメ = "10" >
                 ピャーーwww<br>
                 これは失敬失敬ww<br>
                 小生が採用した目から見ると､どんな人も､どんな物質も､どんな経験も､どんな出来事も､ひとつ残らず｢<em>神の一部</em>｣で､｢<em>神自身</em>｣ですぢゃ♥️
@@ -1006,7 +998,7 @@
                 <img src="../ch/ut_tateme_kuchi.webp" alt="👄" class="∆ パク" style="--起点: 50% 82%;">
             </div>
             <div class="💬" style="--左尾: 5px;"
-                data-se="../se/deru_cute_s.mp3">
+                data-効音 = "../se/deru_cute_s.mp3" >
                 悪人も､貧こんも､戦争も､<br>
                 ちきう破壊も？
             </div>
@@ -1021,8 +1013,8 @@
                 <img src="../ch/da_okane_heart.webp" alt="♥️" class="∆ 発射→拍動" style="--起点: 50% 90%; --時間: 3s;">
             </div>
             <div class="💬" style="--右間: 2%; --右尾: -5px;"
-                data-se="../se/hikari_l.mp3"
-                data-wt="10">
+                data-効音 = "../se/hikari_l.mp3"
+                data-タメ = "10" >
                 もちろん神自身ですぢゃ♥️
             </div>
         </div>
@@ -1035,9 +1027,9 @@
                 <img src="../ch/ut_iya_ude.webp" alt="💪" class="∆">
             </div>
             <div class="💬"
-                data-sp="2"
-                data-se="../se/kinuke.mp3"
-                data-sv="0.5">
+                data-速度 = "2"
+                data-効音 = "../se/kinuke.mp3"
+                data-音量 = "0.5" >
                 そんな神､イヤでしゅ…｡
             </div>
         </div>
@@ -1053,7 +1045,7 @@
                 <img src="../ch/dt_hitosasi_ude.webp"     alt="☝️" class="∆ 発射→拍微" style="--起点: 50% 99%; --時間2: 2s; --発射: 1.03;">
             </div>
             <div class="💬" style="--右尾: 20px;"
-                data-se="../se/hirameki.mp3">
+                data-効音 = "../se/hirameki.mp3" >
                 肝要なのはここで､<br>
                 自分のキボンヌと気分は､ハキーリわけて考えることがポイントなのですぢゃw
             </div>
@@ -1068,8 +1060,8 @@
                 <img src="../ch/ut_tateme_kuchi.webp" alt="👄" class="∆ パク" style="--起点: 50% 82%;">
             </div>
             <div class="💬"
-                data-sp="1.5"
-                data-se="../se/danryoku_l.mp3">
+                data-速度 = "1.5"
+                data-効音 = "../se/danryoku_l.mp3" >
                 キボン…ああ､希望｡<br>
                 じぶんの希望と､気分を､わけて…？
             </div>
@@ -1085,7 +1077,7 @@
                 <img src="../ch/da_heart_ude.webp"    alt="🙏" class="∆">
             </div>
             <div class="💬" style="--右尾: 10px;"
-                data-se="../se/hikari_h.mp3">
+                data-効音 = "../se/hikari_h.mp3" >
                 ｢望まないもの｣を見て自分の｢望むもの｣が決まるのは大変ケコーウなことですぢゃw<br>
                 むしろ<em>自分の望むものを決めるためにこそ､自分で望まないものをクリエイトした</em>のですから｡
             </div>
@@ -1100,9 +1092,9 @@
                 <img src="../ch/ut_odoroki_kuchi.webp" alt="👄" class="∆ パク" style="--起点: 50% 81%; --待機: 2s;">
             </div>
             <div class="💬" style="--左間: 5%; --左尾: -20px;"
-                data-sp="5"
-                data-vv="0.5"
-                data-se="../se/kaiso_1.mp3">
+                data-速度 = "5"
+                data-声量 = "0.5"
+                data-効音 = "../se/kaiso_1.mp3" >
                 ・・・・！
             </div>
         </div>
@@ -1117,7 +1109,7 @@
                 <img src="../ch/da_udehiroge_kuchi.webp"  alt="👄" class="∆ パク"       style="--起点: 50% 58%;">
             </div>
             <div class="💬" style="--右尾: 50px;"
-                data-se="../se/hirameki.mp3">
+                data-効音 = "../se/hirameki.mp3" >
                 あなたが多様性の世界の中に見る望まないものは､あなた固有の世界を｢<em>どのよーなキボンヌでイパーイのステキな世界にクリエイトするかを決める材料</em>｣として､包括的なあなたがクリエイトしたのですぢゃ💡
             </div>
         </div>
@@ -1132,8 +1124,8 @@
                 <img src="../ch/ut_odoroki-s_ude.webp"   alt="🙏" class="∆ 発射" style="--起点: 50% 90%; --発射: 1.1;">
             </div>
             <div class="💬" style="--左間: 4%;"
-                data-sp="2"
-                data-se="../se/impact.mp3">
+                data-速度 = "2"
+                data-効音 = "../se/impact.mp3" >
                 まぢでしゅか…｡
             </div>
         </div>
@@ -1145,8 +1137,8 @@
                 <img src="../ch/df_x.webp" alt="🥸">
             </div>
             <div class="💬"
-                data-se="../se/bozen-jisitu.mp3"
-                data-wt="10">
+                data-効音 = "../se/bozen-jisitu.mp3"
+                data-タメ = "10" >
                 しかし､エゴとしてのあなたがこだわる｢イヤな気分｣は､それとは別ですぢゃ｡<br>
                 イヤな気分の前には必ず､｢それは間違ってる｣という判断…見方の採用がありますぢゃ｡<br>
                 大抵は､かつての権威から学んだ｢これが正しい､これが常識､こーあるべきべき！｣という<em>制限的な信念</em>に同意した見方が｡
@@ -1160,11 +1152,11 @@
                 <img src="../ch/uf_unun.webp" alt="🐰">
             </div>
             <div class="💬 無声" style="--左間: 6%; --左尾: -20px;"
-                data-sp="10"
-                data-vv="0"
-                data-sw="1.5"
-                data-se="../se/mokugyo.mp3"
-                data-sv="0.5">
+                data-速度 = "10"
+                data-声量 = "0"
+                data-待機 = "1.5"
+                data-効音 = "../se/mokugyo.mp3"
+                data-音量 = "0.5" >
                 …思い出し中…
             </div>
         </div>
@@ -1181,8 +1173,8 @@
 
             </div>
             <div class="💬" style="--右尾: 60px;"
-                data-se="../se/hikari_m.mp3"
-                data-wt="10">
+                data-効音 = "../se/hikari_m.mp3"
+                data-タメ = "10" >
                 このイヤな｢気分｣を長く継続させることが､自分固有の世界に悪人や戦争や貧困やちきう破壊をクリエイトしてるあなたの｢神の力そのもの｣なのですぢゃね｡<br>
                 あなたは<em>神の指示厨</em>で､今の気分の連続で自分固有の世界をクリエイトしてる､偉大すぎワロタwwな存在なのですぢゃ♥️
             </div>
@@ -1198,8 +1190,8 @@
                 <img src="../ch/ua_nattoku_ude.webp"   alt="☝️" class="∆ 発射" style="--起点: 50% 90%; --待機: 1s; --発射: 1.1;">
             </div>
             <div class="💬" style="--左尾: 20px;"
-                data-sw="1"
-                data-se="../se/deru_cute_2.mp3">
+                data-待機 = "1"
+                data-効音 = "../se/deru_cute_2.mp3" >
                 なゆほろ…<br>
                 ドクは､じぶん自身を神とひとつだと受けいれてゆのでしゅね｡<br>
                 だからドクは､じぶん自身に｢よい気分をもたらす見方｣だけを採用すゆとゆーわけ……<br>
@@ -1215,7 +1207,7 @@
                 <img src="../ch/dt_hitosasi_ude.webp" alt="☝️" class="∆ 発射→拍微" style="--起点: 50% 99%; --時間2: 2s; --発射: 1.03;">
             </div>
             <div class="💬" style="--右尾: 20px;"
-                data-se="../se/deru_s.mp3">
+                data-効音 = "../se/deru_s.mp3" >
                 このコメ主殿は､じつはまだ自分自身をエゴの視点から見ることを採用してて､それゆえに偶像崇拝に傾倒した親友のエゴを心配したり､親友を失う恐れを感じたのでせう｡<br>
                 他人のエゴにわかりみ深いのは､自分のエゴだけですからねw
             </div>
@@ -1229,7 +1221,7 @@
                 <img src="../ch/uf_bimyo_ude.webp" alt="💪" class="∆ 発射" style="--起点: 25% 90%; --発射: 1;">
             </div>
             <div class="💬" style="--左尾: 10px;"
-                data-se="../se/kinuke.mp3">
+                data-効音 = "../se/kinuke.mp3" >
                 その見方だと､<br>
                 イヤな気分になってとーぜんかも…｡
             </div>
@@ -1247,7 +1239,7 @@
                 <img src="../ch/dt_go_ude-migi.webp"   alt="👆" class="∆ 発射" style="--起点: 99% 80%;">
             </div>
             <div class="💬" style="--右尾: 50px;"
-                data-se="../se/kansei_donpafu.mp3">
+                data-効音 = "../se/kansei_donpafu.mp3" >
                 では､このコメ主殿は､親友を｢どのよーな見方で｣見たら､よい気分を保てたでせうか？<br>
                 今これを聴いてくだすってるリスナーのニキネキも､シンキング･タ〜イム♪♪<br>
                 自分が同じ状況なら､どのよーに見るとよい気分を保てるか､自分なりのアンサーを出してから次へ進んでくだされ｡<br>
@@ -1264,7 +1256,7 @@
         <div class="■40"></div>
         <div class="🖼️">
             <img src="../im/ryusei.webp" class="🌠 ▼"
-                data-se="../se/syutudai_2.mp3">
+                data-効音 = "../se/syutudai_2.mp3" >
         </div>
         <div class="■40"></div>
     </a>
@@ -1283,8 +1275,8 @@
                 <img src="../ch/st_migi_hitosasi.webp" alt="☝️" class="∆ 発射" style="--起点: 50% 100%; --発射: 1.03;">
             </div>
             <div class="💬 極小" style="--右尾: -45px;"
-                data-sp="0"
-                data-se="../se/danryoku_h.mp3">
+                data-速度 = "0"
+                data-効音 = "../se/danryoku_h.mp3" >
                 アンサーが出たら､<br>
                 画面を<span class="操作">タップ</span>してくださいね♪
             </div>

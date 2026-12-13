@@ -6,12 +6,12 @@
 
     <title>🌌宇宙よろず相談室 🌜CM</title>
 
+    <link rel="stylesheet" href="../cm/cs_style.css">
     <link rel="stylesheet" href="../cm/cs_back.css">
     <link rel="stylesheet" href="../cm/cs_head.css">
     <link rel="stylesheet" href="../cm/cs_main.css">
     <link rel="stylesheet" href="../cm/cs_chara.css">
     <link rel="stylesheet" href="../cm/cs_anime.css">
-    <link rel="stylesheet" href="../cm/cs_style.css">
 
     <script>
         window.追加読み込みリスト = [
@@ -25,7 +25,7 @@
     <script src="../cm/script.js" defer></script>
 </head>
 
-<body data-app-base-time="000" data-entry-base-time="12000"> <!-- ⚠️出現基準時間 & 登場基準時間 -->
+<body data-出現="000" data-登場="12000"> <!-- ⚠️出現基準時間 & 登場基準時間 -->
 
 
 <!-- 🔶ローディング・マスク -->
@@ -62,9 +62,9 @@
     <p class="白枠 □5" style="--待機: 1s;">
         <span class="見出頭 拡大 ▼">🌜</span>
         <span class="見出文 横滑 ▼"
-            data-sw = "1"
-            data-se = "../se/ryusei_s.mp3"
-            data-sv = "0.5">
+            data-待機 = "1"
+            data-効音 = "../se/ryusei_s.mp3"
+            data-音量 = "0.5" >
             こまーしゃる
         </span>
     </p>
@@ -75,18 +75,18 @@
 
         <div class="🖼️ 大画 発光">
             <img src="../pc/ad_001.webp" class="拡大 ▼" style="--待機: 4s; --時間: 2s;" alt="架空CM画像"
-                data-sw = "4"
-                data-se = "../se/kaiso_2.mp3"
-                data-sv = "0.5">
+                data-待機 = "4"
+                data-効音 = "../se/kaiso_2.mp3"
+                data-音量 = "0.5" >
         </div>
 
 
         <!-- 🔶演奏隊 (ジングル長さで--回数を変える: 秒 x 4) -->
 
         <p class="発光 ▼" style="--待機: 4s; --待機_2: 2s; --回数: 24; display: flex; justify-content: space-between; align-items: center; margin-top: -15px;"
-                data-sw = "6"
-                data-se = "../jg/mus2_jgl_19.mp3"
-                data-sv = "0.5">
+                data-待機 = "6"
+                data-効音 = "../jg/mus2_jgl_19.mp3"
+                data-音量 = "0.5">
             <img src="../im/es_acco.webp"   class="横滑→縦伸" style="--待機_1: 3s; --横滑: -1;">
             <img src="../im/es_chello.webp" class="落下→縦伸" style="--待機_1: 2s;">
             <img src="../im/es_rappa.webp"  class="落下→縦伸" style="--待機_1: 2s;">
@@ -99,9 +99,9 @@
 
         <div class="🖼️ ■40">
             <img src="../im/ufo.webp" class="🌠 ▼" style="--待機: 7s;"
-                data-sw = "7"
-                data-se = "../se/slide_t.mp3"
-                data-sv = "0.5">
+                data-待機 = "7"
+                data-効音 = "../se/slide_t.mp3"
+                data-音量 = "0.5" >
         </div>
 
         <!-- 🔸ガイド -->
@@ -116,9 +116,9 @@
                     <img src="../ch/st_migi_hitosasi.webp" alt="☝️" class="∆ 発射" style="--起点: 50% 100%; --倍率: 1.03;">
                 </div>
                 <div class="💬 極小" style="--右尾: -45px;"
-                    data-sp = "0"
-                    data-se = "../se/danryoku_h.mp3"
-                    data-sv = "0.5">
+                    data-速度 = "0"
+                    data-効音 = "../se/danryoku_h.mp3"
+                    data-音量 = "0.5" >
                     画面を<span class="操作">タップ</span>して、<br>
                     ｢宇宙よろず相談室｣<br>
                     続きます♪  

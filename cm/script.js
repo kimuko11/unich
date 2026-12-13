@@ -657,11 +657,11 @@ const ページ開始時刻 = performance.now(); // キャラの画面内登場�
 const body要素       = document.body;
 
 const 開発用フラグ   = localStorage.getItem('preview_from') !== null || localStorage.getItem('preview_to') !== null;
-const 出現指定時間   = body要素 ? parseInt(body要素.dataset.appBaseTime, 10) : NaN;
+const 出現指定時間   = body要素 ? parseInt(body要素.dataset["出現"], 10) : NaN;
 const 指定出現時間   = !isNaN(出現指定時間) ? 出現指定時間 : 0; // 指定時間がない場合は即出現
 const 出現基準時間   = 開発用フラグ ? 0 : 指定出現時間;         // 開発モード中も即出現
 
-const 出現閾値既定値 = 1;         // data-th(threshold) 既定値
+const 出現閾値既定値 = 1;         // data-閾値 (threshold) 既定値
 const 出現マップ     = new Map(); // 監視対象要素 → .再生 を付与する要素の配列
 const 出現監視一覧   = new Map(); // threshold値 → IntersectionObserver（同じ閾値は1つに共有）
 
@@ -670,11 +670,11 @@ function 出現実行(要素) {
 
     if (!初回タップ済み || !スイッチ登場アニメ) return; // 未タップか登場アニメOFFなら登場効果音はスキップ
 
-    const 対象要素 = 要素.matches('[data-se]') ? 要素 : 要素.querySelector('[data-se]'); // 効果音が指定されているなら再生
-    if (対象要素 && 対象要素.dataset.se) {
-        const パス     = 対象要素.dataset.se;
-        const 音量倍率 = parseFloat(対象要素.dataset.sv || '1'); // data-sv 未設定時は 1
-        const 待機秒   = parseFloat(対象要素.dataset.sw || '0'); // data-sw 未設定時は 0
+    const 対象要素 = 要素.matches('[data-効音]') ? 要素 : 要素.querySelector('[data-効音]'); // 効果音が指定されているなら再生
+    if (対象要素 && 対象要素.dataset["効音"]) {
+        const パス     = 対象要素.dataset["効音"];
+        const 音量倍率 = parseFloat(対象要素.dataset["音量"] || '1'); // data-音量 未設定時は 1
+        const 待機秒   = parseFloat(対象要素.dataset["待機"] || '0'); // data-待機 未設定時は 0
 
         if (待機秒 > 0) {
             const アニメ速度倍率 = アニメ速度取得();
@@ -727,7 +727,7 @@ function 出現監視取得(閾値) {
 document.querySelectorAll('.▼').forEach((要素) => {
     const 親要素監視系 = 要素.classList.contains('横滑') || 要素.classList.contains('拡大') || 要素.classList.contains('半転'); // 初期配置が本配置と異なり、threshold 計算不能な要素
     const 監視対象    = 親要素監視系 ? 要素.parentElement : 要素;
-    const 指定閾値    = parseFloat(要素.dataset.th);
+    const 指定閾値    = parseFloat(要素.dataset["閾値"]);
     const 閾値        = Number.isNaN(指定閾値) ? 出現閾値既定値 : 指定閾値;
     const 監視        = 出現監視取得(閾値);
 
@@ -818,7 +818,7 @@ const 画面外停止監視 = new IntersectionObserver((項目一覧) => {
 
 // ▫️初回登場トリガー用 ＆ 常時監視の登録
 
-const 登場指定時間 = body要素 ? parseInt(body要素.dataset.entryBaseTime, 10) : NaN;
+const 登場指定時間 = body要素 ? parseInt(body要素.dataset["登場"], 10) : NaN;
 const 指定基準時間 = !isNaN(登場指定時間) ? 登場指定時間 : 0; // 指定時間がない場合は即登場
 const 登場基準時間 = 開発用フラグ ? 0 : 指定基準時間;         // 開発モード中も即登場
 
@@ -919,10 +919,10 @@ function 次キャラ処理() {
         ふきだし.style.setProperty('--縦幅', `${ふきだし.offsetHeight}px`);
 
         if (初回タップ済み && スイッチ表情アニメ) { // 未タップか表情アニメOFFなら効果音はスキップ
-            const 効果音パス = ふきだし.dataset.se;
+            const 効果音パス = ふきだし.dataset["効音"];
             if (効果音パス) {
-                const 音量倍率 = parseFloat(ふきだし.dataset.sv || '1'); // data-sv 未設定時は 1
-                const 待機秒   = parseFloat(ふきだし.dataset.sw || '0'); // data-sw 未設定時は 0
+                const 音量倍率 = parseFloat(ふきだし.dataset["音量"] || '1'); // data-音量 未設定時は 1
+                const 待機秒   = parseFloat(ふきだし.dataset["待機"] || '0'); // data-待機 未設定時は 0
                 
                 if (待機秒 > 0) {
                     const アニメ速度倍率 = アニメ速度取得();
@@ -1119,8 +1119,8 @@ function セリフ表示(エリア, 完了コールバック) {
     const キャラ     = キャラ取得(エリア);
     const 文字一覧   = 文字分解(ふきだし);
 
-    const 速度倍率   = parseFloat(ふきだし.dataset.sp || '1');   // data-sp 文字速度の増減 (未設定時 1)
-    const タメ文字数 = parseInt(ふきだし.dataset.wt || '0', 10); // data-wt 追加の文字数   (未設定時 0)
+    const 速度倍率   = parseFloat(ふきだし.dataset["速度"] || '1');   // data-速度 (未設定時 1)
+    const タメ文字数 = parseInt(ふきだし.dataset["タメ"] || '0', 10); // data-タメ (未設定時 0)
 
     // ▫️エリアクラス(なし/感情/激情)からボイス変動を指定
     
@@ -1182,7 +1182,7 @@ function セリフ表示(エリア, 完了コールバック) {
                 if (対象.textContent !== ' ') {
                     const 現在時刻 = performance.now();
                     if (現在時刻 - 前回発音時刻 >= 30) { // 前回の発音から30ms以上経過なら再生
-                        const 音量倍率 = parseFloat(ふきだし.dataset.vv || '1'); // data-vv が未設定時は 1
+                        const 音量倍率 = parseFloat(ふきだし.dataset["声量"] || '1'); // data-声量 未設定時は 1
                         ボイス再生(キャラ, ボイス変動率, 音量倍率);
                         前回発音時刻 = 現在時刻;
                     }
@@ -1321,22 +1321,20 @@ function ボイス再生(キャラ, 変動率 = 0.02, 音量倍率 = 1) {
 const 効果音キャッシュ = {};
 
 function 効果音キャッシュ化() {
-    const 全効果音 = document.querySelectorAll('[data-se]'); // DOM上の data-se を全て読み込む
+    const 全効果音 = document.querySelectorAll('[data-効音]'); // DOM上の data-効音 を全て読み込む
 
     const 効果音一覧 = new Set(); // 重複読み込みを防ぐため
     全効果音.forEach(要素 => {
-        if (要素.dataset.se) {
-            効果音一覧.add(要素.dataset.se);
+        if (要素.dataset["効音"]) {
+            効果音一覧.add(要素.dataset["効音"]);
         }
     });
 
     効果音一覧.add('https://kimuko11.github.io/unich/se/ryusei_s.mp3'); // 見出しのSE
+    効果音一覧.add('https://kimuko11.github.io/unich/se/button_m.mp3'); // 音声ONのSE
     効果音一覧.add('https://kimuko11.github.io/unich/se/slide_h.mp3');  // スライド登場のSE
     効果音一覧.add('https://kimuko11.github.io/unich/se/slide_m.mp3');
     効果音一覧.add('https://kimuko11.github.io/unich/se/slide_l.mp3');
-    効果音一覧.add('https://kimuko11.github.io/unich/se/rakka.mp3');
-    効果音一覧.add('https://kimuko11.github.io/unich/se/kansei_hakusyu_l.mp3');
-    効果音一覧.add('https://kimuko11.github.io/unich/se/button_m.mp3'); // 音声ONのSE
 
     効果音一覧.forEach(パス => {
         if (typeof 効果音読み込み === 'function') {
