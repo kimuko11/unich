@@ -47,113 +47,155 @@ body.即時 .星群 { animation-play-state: running; }
 
 /* ▶️登場アニメクラス (汎用なので表情アニメの一部に使うこともある) */
 
+.出現,
+.消滅,
+.出現→消滅,
+.点滅,
+.拡大,
+.縮小,
+.半転,
+.横滑,
+.上下,
+.落下,
+.ネオン,
+.出現拡大,
+.出現拡大→点滅 {
+    --待機_1: calc(var(--待機,              0s ) * var(--速度, 1) / var(--動速, 1));
+    --時間_1: calc(var(--時間, var(--時間1, 1s)) * var(--速度, 1) / var(--動速, 1));
+    --待機_2: calc(var(--待機_1, 0s) + var(--時間_1, 1s));
+    --時間_2: calc(var(--時間, var(--時間2, 1s)) * var(--速度, 1) / var(--動速, 1));
+}
+
 /* 🔹Opasity */
 
 .出現 { /* ▶️1️⃣  透過から不透過(--出現) */
-    opacity:    0;
-    animation:  forwards 出現 calc(var(--時間, 1s) / var(--動速, 1)) calc(var(--待機, 0s) / var(--動速, 1)) linear;
+    --時間1: 1s;
+    opacity: 0;
+    animation: forwards  出現 var(--時間_1, 1s) var(--待機_1, 0s) linear;
 }
 
 .消滅 { /* ▶️1️⃣  不透過(現状)から透過(--消滅) */
-    animation:  forwards 消滅 calc(var(--時間, 1s) / var(--動速, 1)) calc(var(--待機, 0s) / var(--動速, 1)) linear;
+    --時間1: 1s;
+    animation: forwards  消滅 var(--時間_1, 1s) var(--待機_1, 0s) linear;
 }
 
 .追従消滅 { /* ▶️1️⃣  画面スクロールで不透過から半透過 */
-    --消滅:     0.5;
-    animation:  forwards 消滅 auto linear;
+    --消滅: 0.5;
+    animation: forwards  消滅 auto linear;
     animation-timeline: view();
 }
 
 .出現→消滅 { /* ▶️1️⃣  透過から不透過(--出現)、時間の8割キープした後、透過(--消滅) */
-    opacity:    0;
-    animation:  forwards 出現→消滅 calc(var(--時間, 10s) / var(--動速, 1)) calc(var(--待機, 0s) / var(--動速, 1)) linear;
+    --時間1: 10s;
+    opacity: 0;
+    animation: forwards  出現→消滅 var(--時間_1, 10s) var(--待機_1, 0s) linear;
 }
 
 .点滅 { /* ▶️1️⃣, ▶️🔁♾️  透過から不透過(--出現)、透過(--消滅)、--不透過(--出現)を繰り返す */
-    opacity:    0;
-    animation:  forwards 出現 calc(var(--時間, 1s) / var(--動速, 1)) calc(var(--待機, 0s) / var(--動速, 1)) linear,
-               alternate 消滅 calc(var(--時間, 1s) / var(--動速, 1)) calc((var(--時間, 1s) + var(--待機, 0s)) / var(--動速, 1)) linear infinite;
+    --時間1: 1s;
+    opacity: 0;
+    animation: forwards  出現 var(--時間_1, 1s) var(--待機_1, 0s) linear,
+               alternate 消滅 var(--時間_2, 1s) var(--待機_2, 0s) linear infinite;
 }
 
 /* 🔹Scale */
 
 .拡大 { /* ▶️1️⃣  ゼロから原型(--拡大) */
-    scale: 0;
+    --時間1: 1s;
+    scale:   0;
     transform-origin: var(--起点, 50% 100%);
-    animation:  forwards 拡大 calc(var(--時間, 1s) / var(--動速, 1)) calc(var(--待機, 0s) / var(--動速, 1)) var(--動き, cubic-bezier(0.175, 0.885, 0.32, 1.275));
+    animation: forwards  拡大 var(--時間_1, 1s) var(--待機_1, 0s) var(--動き, cubic-bezier(0.175, 0.885, 0.32, 1.275));
 }
 
 .縮小 { /* ▶️1️⃣  原型(現状)からゼロ(--縮小) */
+    --時間1: 1s;
     transform-origin: var(--起点, 0% 0%);
-    animation:  forwards 縮小 calc(var(--時間, 1s) / var(--動速, 1)) calc(var(--待機, 0s) / var(--動速, 1)) linear;
+    animation: forwards  縮小 var(--時間_1, 1s) var(--待機_1, 0s) linear;
 }
 
 /* 🔹Rotate */
 
 .半転 { /* ▶️1️⃣  -90度(--半転)から0度 (カチンコ) */
+    --時間1: 1.5s;
     opacity: 0;
     rotate:  var(--半転, -90deg);
     transform-origin: var(--起点, 0% 100%);
-    animation:  forwards 半転 calc(var(--時間, 1.5s) / var(--動速, 1)) calc(var(--待機, 0s) / var(--動速, 1)) var(--動き, cubic-bezier(0.175, 0.885, 0.32, 1.275));
+    animation: forwards  半転 var(--時間_1, 1.5s) var(--待機_1, 0s) var(--動き, cubic-bezier(0.175, 0.885, 0.32, 1.275));
 }
 
 /* 🔹Translate */
 
 .横滑 { /* ▶️1️⃣  画面端から定位置へスライド (左端から --横滑: -1) */
-    opacity:   0;
-    animation:  forwards 横滑 calc(var(--時間, 1s) / var(--動速, 1)) calc(var(--待機, 0s) / var(--動速, 1)) var(--動き, cubic-bezier(0.175, 0.885, 0.32, 1.07));
+    --時間1: 1s;
+    opacity: 0;
+    animation: forwards  横滑 var(--時間_1, 1s) var(--待機_1, 0s) var(--動き, cubic-bezier(0.175, 0.885, 0.32, 1.07));
 }
 
 .上下 { /* ▶️🔁♾️  上下浮遊 (片幅 :--上下) */
-    animation: alternate 上下 calc(var(--時間, 1s) / var(--動速, 1)) calc(var(--待機, 0s) / var(--動速, 1)) ease-in-out infinite;
+    --時間1: 1s;
+    animation: alternate 上下 var(--時間_1, 1s) var(--待機_1, 0s) ease-in-out infinite;
 }
 
 .落下 { /* ▶️1️⃣  画面上から落下、バウンドして着地 (標準 2秒) */
-    opacity:   0;
-    animation:  forwards 落下 calc(var(--時間, 2s) / var(--動速, 1)) calc(var(--待機, 0s) / var(--動速, 1)) ease-out;
+    --時間1: 2s;
+    opacity: 0;
+    animation: forwards  落下 var(--時間_1, 2s) var(--待機_1, 0s) ease-out;
 }
 
 /* 🔹Filter */
 
 .ネオン { /* ▶️🔁♾️  発光色のローテーション (標準 7秒) */
+    --時間1: 7s;
     filter: drop-shadow(0 0 2px #F05);
-    animation: alternate ネオン calc(var(--時間, 7s) / var(--動速, 1)) calc(var(--待機, 0s) / var(--動速, 1)) linear infinite;
+    animation: alternate ネオン var(--時間_1, 7s) var(--待機_1, 0s) linear infinite;
 }
 
 /* 🔹Mix */
 
 .出現拡大 { /* ▶️1️⃣  透過から不透過(--出現) ゼロから原型(--拡大) 同時 */
+    --時間1: 1s;
     opacity: 0;
     scale:   0;
     transform-origin: var(--起点, center);
-    animation: forwards 拡大 calc(var(--時間, 1s) / var(--動速, 1)) calc(var(--待機, 0s) / var(--動速, 1)) ease-in-out,
-               forwards 出現 calc(var(--時間, 1s) / var(--動速, 1)) calc(var(--待機, 0s) / var(--動速, 1)) ease-in-out;
+    animation: forwards  拡大 var(--時間_1, 1s) var(--待機_1, 0s) ease-in-out,
+               forwards  出現 var(--時間_1, 1s) var(--待機_1, 0s) ease-in-out;
 }
 
 .出現拡大→点滅 { /* ▶️1️⃣, ▶️🔁♾️  透過から不透過(--出現) ゼロから原型(--拡大) 同時、透過(--消滅)、--不透過(--出現)を繰り返す */
+    --時間1: 1s;
     opacity: 0;
     scale:   0;
     transform-origin: var(--起点, center);
-    animation:  forwards 拡大 calc(var(--時間, 1s) / var(--動速, 1)) calc(var(--待機, 0s) / var(--動速, 1)) ease-in-out,
-                forwards 出現 calc(var(--時間, 1s) / var(--動速, 1)) calc(var(--待機, 0s) / var(--動速, 1)) ease-in-out,
-               alternate 消滅 calc(var(--時間, 1s) / var(--動速, 1)) calc((var(--時間, 1s) + var(--待機, 0s)) / var(--動速, 1)) ease-in-out infinite;
+    animation: forwards  拡大 var(--時間_1, 1s) var(--待機_1, 0s) ease-in-out,
+               forwards  出現 var(--時間_1, 1s) var(--待機_1, 0s) ease-in-out,
+               alternate 消滅 var(--時間_2, 1s) var(--待機_2, 1s) ease-in-out infinite;
 }
 
 
 /* #️⃣演奏隊アニメ */
 
+.横滑→縦伸,
+.落下→縦伸 {
+    --時間_1: calc(var(--時間1, 1s) * var(--速度, 1) / var(--動速, 1));
+    --待機_1: calc(var(--待機1, 0s) * var(--速度, 1) / var(--動速, 1));
+    --時間_2: calc(var(--時間2, 1s) * var(--速度, 1) / var(--動速, 1));
+    --待機_2: calc(var(--待機2, 1s) * var(--速度, 1) / var(--動速, 1));
+}
+
 .横滑→縦伸 { /* ▶️1️⃣, ▶️🔁🔢  translate x 2: 横から登場して演奏 */
+    --待機1: 3s; --時間1: 1s; --時間2: 0.25s;
     opacity: 0;
     transform-origin: var(--起点, 50% 100%);
-    animation: forwards  横滑      var(--時間_1, 1s)      var(--待機_1, 0s) cubic-bezier(0.175, 0.885, 0.32, 1.07),
-               alternate 縦伸      var(--時間_2, 1s)      var(--待機_2, 0s) ease-in-out var(--回数, 24);
+    animation: forwards  横滑 var(--時間_1, 1s)   var(--待機_1, 0s) var(--動き, cubic-bezier(0.175, 0.885, 0.32, 1.07)),
+               alternate 縦伸 var(--時間_2, 0.5s) var(--待機_2, 1s) ease-in-out var(--回数, 24);
 }
 
 .落下→縦伸 { /* ▶️1️⃣, ▶️🔁🔢  translate x 2: 上から登場して演奏 */
+    --待機1: 2s; --時間1: 2s; --時間2: 0.25s;
     opacity: 0;
     transform-origin: var(--起点, 50% 100%);
-    animation: forwards  落下      var(--時間_1, 2s)      var(--待機_1, 0s) ease-out,
-               alternate 縦伸      var(--時間_2, 0.25s)   var(--待機_2, 2s) ease-in-out var(--回数, 24);
+    animation: forwards  落下 var(--時間_1, 2s)   var(--待機_1, 0s) ease-out,
+               alternate 縦伸 var(--時間_2, 0.5s) var(--待機_2, 2s) ease-in-out var(--回数, 24);
 }
 
 

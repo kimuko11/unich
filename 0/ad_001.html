@@ -25,7 +25,7 @@
     <script src="../cm/script.js" defer></script>
 </head>
 
-<body data-出現="000" data-登場="12000"> <!-- ⚠️出現基準時間 & 登場基準時間 -->
+<body data-出現="4000"> <!-- ⚠️出現基準時間 -->
 
 
 <!-- 🔶ローディング・マスク -->
@@ -60,13 +60,8 @@
     <!-- 🔶架空CM -->
 
     <p class="白枠 □5" style="--待機: 1s;">
-        <span class="見出頭 拡大 ▼">🌜</span>
-        <span class="見出文 横滑 ▼"
-            data-待機 = "1"
-            data-効音 = "../se/ryusei_s.mp3"
-            data-音量 = "0.5" >
-            こまーしゃる
-        </span>
+        <span class="見出頭 拡大">🌜</span>
+        <span class="見出文 横滑">こまーしゃる</span>
     </p>
 
     <!-- 🔸CM画像 (以降、次ページリンクで覆う) -->
@@ -74,8 +69,7 @@
     <a href="001_02.html">
 
         <div class="🖼️ 大画 発光">
-            <img src="../pc/ad_001.webp" class="拡大 ▼" style="--待機: 4s; --時間: 2s;" alt="架空CM画像"
-                data-待機 = "4"
+            <img src="../pc/ad_001.webp" class="拡大 ▼" style="--時間: 2s;" alt="架空CM画像"
                 data-効音 = "../se/kaiso_2.mp3"
                 data-音量 = "0.5" >
         </div>
@@ -83,23 +77,24 @@
 
         <!-- 🔶演奏隊 (ジングル長さで--回数を変える: 秒 x 4) -->
 
-        <p class="発光 ▼" style="--待機: 4s; --待機_2: 2s; --回数: 24; display: flex; justify-content: space-between; align-items: center; margin-top: -15px;"
-                data-待機 = "6"
-                data-効音 = "../jg/mus2_jgl_19.mp3"
-                data-音量 = "0.5">
-            <img src="../im/es_acco.webp"   class="横滑→縦伸" style="--待機_1: 3s; --横滑: -1;">
-            <img src="../im/es_chello.webp" class="落下→縦伸" style="--待機_1: 2s;">
-            <img src="../im/es_rappa.webp"  class="落下→縦伸" style="--待機_1: 2s;">
-            <img src="../im/es_drum.webp"   class="横滑→縦伸" style="--待機_1: 3s; --横滑: 1;">
+        <p class="発光 ▼" style="display: flex; justify-content: space-between; align-items: center; margin-top: -15px;
+            --待機2: 6s; --回数: 24;"
+            data-待機 = "2"
+            data-効音 = "../jg/mus2_jgl_19.mp3"
+            data-音量 = "0.5" >
+            <img src="../im/es_acco.webp"   class="横滑→縦伸" style="--横滑: -1;">
+            <img src="../im/es_chello.webp" class="落下→縦伸">
+            <img src="../im/es_rappa.webp"  class="落下→縦伸">
+            <img src="../im/es_drum.webp"   class="横滑→縦伸" style="--横滑:  1;">
         </p>
 
-        <div class="■40"></div>
+        <div class="■60"></div>
 
-        <!-- 🔸流星 -->
+        <!-- 🔸UFO -->
 
         <div class="🖼️ ■40">
-            <img src="../im/ufo.webp" class="🌠 ▼" style="--待機: 7s;"
-                data-待機 = "7"
+            <img src="../im/ufo.webp" class="🌠 ▼" style="--始点x: -200px; --始点y: -50px; --終点x: 200px; --終点y: 50px;"
+                data-待機 = "1"
                 data-効音 = "../se/slide_t.mp3"
                 data-音量 = "0.5" >
         </div>

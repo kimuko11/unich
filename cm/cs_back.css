@@ -152,25 +152,28 @@ main {
 /* #️⃣飛翔体 */
 
 .🌠 { /* 画面外まで移動するので、デフォで待機１秒を用意 */
+    --待機_1: calc(var(--待機,                1s ) * var(--速度, 1) / var(--動速, 1));
+    --時間_1: calc(var(--時間, var(--時間1, 1.3s)) * var(--速度, 1) / var(--動速, 1));
+
     opacity:   0;
-    animation: 飛翔 calc(1.3s / var(--動速, 1)) calc(var(--待機, 1s) / var(--動速, 1)) linear forwards;
+    animation: 飛翔 var(--時間_1, 1.3s) var(--待機_1, 1s) linear forwards;
 }
 .🌠.右→左 {
-    --始点:  200px 0;
-    --終点: -200px 0;
+    --始点x:  200px; --始点y: 0;
+    --終点x: -200px; --終点y: 0;
 }
 .🌠.左→右 {
-    --始点: -200px 0;
-    --終点:  200px 0;
+    --始点x: -200px; --始点y: 0;
+    --終点x:  200px; --終点y: 0;
 }
 
 @keyframes 飛翔 {
       0% { opacity:   0;
-           translate: var(--始点, 200px -200px);
+           translate: var(--始点x, 200px) var(--始点y, -200px);
     }
-     70% { opacity:   1; }
+     75% { opacity:   1; }
     100% { opacity:   0;
-           translate: var(--終点, -200px 200px);
+           translate: var(--終点x, -200px) var(--終点y, 200px);
     }
 }
 
