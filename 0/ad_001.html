@@ -19,7 +19,7 @@
             '../im/es_chello.webp',
             '../im/es_rappa.webp',
             '../im/es_drum.webp',
-            '../pc/cm_001.webp'
+            '../pc/ad_001.webp'
         ];
     </script>
     <script src="../cm/script.js" defer></script>
@@ -78,25 +78,24 @@
         <!-- 🔶演奏隊 (ジングル長さで--回数を変える: 秒 x 4) -->
 
         <p class="発光 ▼" style="display: flex; justify-content: space-between; align-items: center; margin-top: -15px;
-            --待機2: 6s; --回数: 24;"
+            --待機2: 6s; --回数: 24; --待機3: 14s;"
             data-待機 = "2"
             data-効音 = "../jg/mus2_jgl_19.mp3"
             data-音量 = "0.5" >
-            <img src="../im/es_acco.webp"   class="横滑→縦伸" style="--横滑: -1;">
-            <img src="../im/es_chello.webp" class="落下→縦伸">
-            <img src="../im/es_rappa.webp"  class="落下→縦伸">
-            <img src="../im/es_drum.webp"   class="横滑→縦伸" style="--横滑:  1;">
+            <img src="../im/es_acco.webp"   class="横滑→縦伸→消滅" style="--横滑: -1;">
+            <img src="../im/es_chello.webp" class="落下→縦伸→消滅">
+            <img src="../im/es_rappa.webp"  class="落下→縦伸→消滅">
+            <img src="../im/es_drum.webp"   class="横滑→縦伸→消滅" style="--横滑:  1;">
         </p>
 
         <div class="■60"></div>
 
         <!-- 🔸UFO -->
 
-        <div class="🖼️ ■40">
-            <img src="../im/ufo.webp" class="🌠 ▼" style="--始点x: -200px; --始点y: -50px; --終点x: 200px; --終点y: 50px;"
-                data-待機 = "1"
+        <div class="🖼️ ■10">
+            <img src="../im/ufo_hidari.webp" class="🌠 ▼" style="--待機: 0.13s; --始点y: -200px;"
                 data-効音 = "../se/slide_t.mp3"
-                data-音量 = "0.5" >
+                data-音量 = "0.3" >
         </div>
 
         <!-- 🔸ガイド -->
@@ -122,7 +121,14 @@
 
         </div>
 
-        <div class="■10"></div>
+        <!-- 🔸UFO -->
+
+        <div class="🖼️">
+            <img src="../im/ufo_migi.webp" class="🌠 反転 ▼" style="--待機: 1.6s; --時間: 1.6s; --始点y: -100px; --終点y: 50px; scale: 0.7;"
+                data-待機 = "1.6"
+                data-効音 = "../se/slide_t.mp3"
+                data-音量 = "0.16" >
+        </div>
 
         <p class="右寄 極小 銀 出現 ▼">※こまーしゃるはフィクションです。念のため😅</p>
 

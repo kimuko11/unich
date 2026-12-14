@@ -11,8 +11,8 @@ body.即時 .横滑,
 body.即時 .落下, 
 body.即時 .出現拡大,
 body.即時 .出現拡大→点滅,
-body.即時 .横滑→縦伸,
-body.即時 .落下→縦伸,
+body.即時 .横滑→縦伸→消滅,
+body.即時 .落下→縦伸→消滅,
 body.即時 .🌠,
 body.即時 .💬 {
     opacity:   var(--出現, 1);
@@ -174,28 +174,32 @@ body.即時 .星群 { animation-play-state: running; }
 
 /* #️⃣演奏隊アニメ */
 
-.横滑→縦伸,
-.落下→縦伸 {
-    --時間_1: calc(var(--時間1, 1s) * var(--速度, 1) / var(--動速, 1));
+.横滑→縦伸→消滅,
+.落下→縦伸→消滅 {
     --待機_1: calc(var(--待機1, 0s) * var(--速度, 1) / var(--動速, 1));
-    --時間_2: calc(var(--時間2, 1s) * var(--速度, 1) / var(--動速, 1));
+    --時間_1: calc(var(--時間1, 1s) * var(--速度, 1) / var(--動速, 1));
     --待機_2: calc(var(--待機2, 1s) * var(--速度, 1) / var(--動速, 1));
+    --時間_2: calc(var(--時間2, 1s) * var(--速度, 1) / var(--動速, 1));
+    --待機_3: calc(var(--待機3, 2s) * var(--速度, 1) / var(--動速, 1));
+    --時間_3: calc(var(--時間3, 1s) * var(--速度, 1) / var(--動速, 1));
 }
 
-.横滑→縦伸 { /* ▶️1️⃣, ▶️🔁🔢  translate x 2: 横から登場して演奏 */
+.横滑→縦伸→消滅 { /* ▶️1️⃣, ▶️🔁🔢  translate x 2: 横から登場して演奏 */
     --待機1: 3s; --時間1: 1s; --時間2: 0.25s;
     opacity: 0;
     transform-origin: var(--起点, 50% 100%);
-    animation: forwards  横滑 var(--時間_1, 1s)   var(--待機_1, 0s) var(--動き, cubic-bezier(0.175, 0.885, 0.32, 1.07)),
-               alternate 縦伸 var(--時間_2, 0.5s) var(--待機_2, 1s) ease-in-out var(--回数, 24);
+    animation: forwards  横滑 var(--時間_1, 1.0s) var(--待機_1, 0s) var(--動き, cubic-bezier(0.175, 0.885, 0.32, 1.1)),
+               alternate 縦伸 var(--時間_2, 0.5s) var(--待機_2, 1s) ease-in-out var(--回数, 24),
+               forwards  消滅 var(--時間_3, 1.0s) var(--待機_3, 2s) linear;
 }
 
-.落下→縦伸 { /* ▶️1️⃣, ▶️🔁🔢  translate x 2: 上から登場して演奏 */
+.落下→縦伸→消滅 { /* ▶️1️⃣, ▶️🔁🔢  translate x 2: 上から登場して演奏 */
     --待機1: 2s; --時間1: 2s; --時間2: 0.25s;
     opacity: 0;
     transform-origin: var(--起点, 50% 100%);
-    animation: forwards  落下 var(--時間_1, 2s)   var(--待機_1, 0s) ease-out,
-               alternate 縦伸 var(--時間_2, 0.5s) var(--待機_2, 2s) ease-in-out var(--回数, 24);
+    animation: forwards  落下 var(--時間_1, 2.0s) var(--待機_1, 0s) ease-out,
+               alternate 縦伸 var(--時間_2, 0.5s) var(--待機_2, 2s) ease-in-out var(--回数, 24),
+               forwards  消滅 var(--時間_3, 1.0s) var(--待機_3, 2s) linear;
 }
 
 
