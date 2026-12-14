@@ -80,7 +80,7 @@ body.即時 .星群 { animation-play-state: running; }
 }
 
 .追従消滅 { /* ▶️1️⃣  画面スクロールで不透過から半透過 */
-    --消滅: 0.5;
+    --消滅: 0.2;
     animation: forwards  消滅 auto linear;
     animation-timeline: view();
 }
@@ -136,7 +136,7 @@ body.即時 .星群 { animation-play-state: running; }
     animation: alternate 上下 var(--時間_1, 1s) var(--待機_1, 0s) ease-in-out infinite;
 }
 
-.落下 { /* ▶️1️⃣  画面上から落下、バウンドして着地 (標準 2秒) */
+.落下 { /* ▶️1️⃣  画面上から落下、バウンドして着地 */
     --時間1: 2s;
     opacity: 0;
     animation: forwards  落下 var(--時間_1, 2s) var(--待機_1, 0s) ease-out;
@@ -144,7 +144,7 @@ body.即時 .星群 { animation-play-state: running; }
 
 /* 🔹Filter */
 
-.ネオン { /* ▶️🔁♾️  発光色のローテーション (標準 7秒) */
+.ネオン { /* ▶️🔁♾️  発光色のローテーション */
     --時間1: 7s;
     filter: drop-shadow(0 0 2px #F05);
     animation: alternate ネオン var(--時間_1, 7s) var(--待機_1, 0s) linear infinite;
@@ -262,7 +262,7 @@ body.即時 .星群 { animation-play-state: running; }
     100% { translate: 0 calc(var(--上下, 3px) * -1); }
 }
 
-@keyframes 落下 { /* 画面上から落下、バウンドして着地 (標準 2秒) */
+@keyframes 落下 { /* 画面上から落下、バウンドして着地 */
      0% {
         opacity:   1;
         translate: 0 -99vh;
@@ -292,7 +292,7 @@ body.即時 .星群 { animation-play-state: running; }
 
 /* 🔹Filter */
 
-@keyframes ネオン { /* 発光色のローテーション (標準 7秒) */
+@keyframes ネオン { /* 発光色のローテーション */
     0% { filter: drop-shadow(0 0 var(--ネオン, 2px) #F05) hue-rotate(  0deg); }
   100% { filter: drop-shadow(0 0 var(--ネオン, 2px) #F05) hue-rotate(360deg); }
 }

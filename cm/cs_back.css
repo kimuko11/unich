@@ -21,40 +21,40 @@ main {
     pointer-events: none;
 }
 
-/* 🔹animation-timeline 非対応デバイスでは星の瞬きのみ (iOS 26 未満) */
+/* ▶️🔁♾️  animation-timeline 非対応デバイスでは星の瞬きのみ (iOS 26 未満) */
 
 .遠景 {
     background: url('https://kimuko11.github.io/unich/im/bg_enkei.webp') center top no-repeat;
-    animation:  遠中の瞬き 3.1s ease-in-out infinite alternate;
+    animation:  alternate 遠中の瞬き calc(3.1s / var(--動速, 1)) ease-in-out infinite;
 }
 @media (min-width: 2000px) { .遠景 { background-size: 100%; } } /* 画面が遠景の横幅以上の時は拡大 */
 
 .中景 {
     background: url('https://kimuko11.github.io/unich/im/bg_cyukei.webp');
-    animation:  遠中の瞬き 2.7s ease-in-out infinite alternate;
+    animation:  alternate 遠中の瞬き calc(2.7s / var(--動速, 1)) ease-in-out infinite;
 }
 .近景 {
     background: url('https://kimuko11.github.io/unich/im/bg_kinkei.webp');
-    animation:  近景の瞬き 2.3s ease-in-out infinite alternate;
+    animation:  alternate 近景の瞬き calc(2.3s / var(--動速, 1)) ease-in-out infinite;
 }
 
-/* 🔹animation-timeline 対応デバイスでは多重スクロール追加 */
+/* ▶️1️⃣, ▶️🔁♾️  animation-timeline 対応デバイスでは多重スクロール追加 */
 
 @supports (animation-timeline: scroll()) {
     .遠景 {
-        animation: 遠景の動き auto linear forwards,
-                   遠中の瞬き 3.1s ease-in-out infinite alternate;
+        animation: forwards  遠景の動き auto linear,
+                   alternate 遠中の瞬き calc(3.1s / var(--動速, 1)) ease-in-out infinite;
         animation-timeline: scroll(root),auto;
     }
     .中景 {
-        animation: 中景の動き auto linear forwards,
-                   遠中の瞬き 2.7s ease-in-out infinite alternate;
+        animation: forwards  中景の動き auto linear,
+                   alternate 遠中の瞬き calc(2.7s / var(--動速, 1)) ease-in-out infinite;
         animation-timeline: scroll(root),
                             auto;
     }
     .近景 {
-        animation: 近景の動き auto linear forwards,
-                   近景の瞬き 2.3s ease-in-out infinite alternate;
+        animation: forwards  近景の動き auto linear,
+                   alternate 近景の瞬き calc(2.3s / var(--動速, 1)) ease-in-out infinite;
         animation-timeline: scroll(root),
                             auto;
     }
@@ -73,7 +73,7 @@ main {
 
 @keyframes 遠景の動き {
     from { translate: 0 0; }
-    to   { translate: 0 var(--視差速度, -1000px); } /* 低速 */
+    to   { translate: 0      var(--視差速度, -1000px); }      /* 低速 */
 }
 @keyframes 中景の動き {
     from { translate: 0 0; }
@@ -85,7 +85,7 @@ main {
 }
 
 
-/* #️⃣背景の流星 (右上から出現、反転で左上から) */
+/* ▶️1️⃣  背景の流星 (右上から出現、反転で左上から) */
 
 .流星 {
     position:   absolute;
@@ -97,7 +97,7 @@ main {
     filter:     drop-shadow(0 0 6px var(--強光, silver));
     opacity:    0;
 
-    animation:  流星 1s linear forwards; /* JSで起動 */
+    animation:  forwards 流星 calc(1s / var(--動速, 1)) linear; /* JSで起動 */
 }
 
 .流星.反転 {
@@ -149,14 +149,14 @@ main {
 }
 
 
-/* #️⃣飛翔体 */
+/* ▶️1️⃣  飛翔体 (※待機が0sだとSEが鳴らないことがある) */
 
 .🌠 {
-    --待機_1: calc(var(--待機,                0s ) * var(--速度, 1) / var(--動速, 1));
-    --時間_1: calc(var(--時間, var(--時間1, 1.3s)) * var(--速度, 1) / var(--動速, 1));
+    --待機_1: calc(var(--待機,              0.1s ) / var(--動速, 1));
+    --時間_1: calc(var(--時間, var(--時間1, 1.3s)) / var(--動速, 1));
 
     opacity:   0;
-    animation: 飛翔 var(--時間_1, 1.3s) var(--待機_1, 0s) linear forwards;
+    animation: forwards 飛翔 var(--時間_1, 1.3s) var(--待機_1, 0.1s) linear;
 }
 .🌠.反転 { --始点x: -200px; --終点x:  200px; }
 .🌠.左横 {
@@ -179,7 +179,7 @@ main {
 }
 
 
-/* #️⃣ライン */
+/* ▶️1️⃣, ▶️🔁♾️  ライン */
 
 .星群 {
     margin-bottom:   -50px;
@@ -187,8 +187,8 @@ main {
     background-image: url('https://kimuko11.github.io/unich/im/seigun.webp');
     opacity:          0;
 
-    animation: 出現 calc(1s / var(--動速, 1)) calc(var(--待機, 0s) / var(--動速, 1)) linear forwards,
-               近景の瞬き 2s calc(var(--待機, 0s) + 1s / var(--動速, 1)) ease-in-out infinite alternate;
+    animation: forwards  出現       calc(1s / var(--動速, 1)) calc(var(--待機, 0s)      / var(--動速, 1)) linear,
+               alternate 近景の瞬き calc(2s / var(--動速, 1)) calc(var(--待機, 0s) + 1s / var(--動速, 1)) ease-in-out infinite;
 }
 
 .夜景 {
@@ -196,6 +196,6 @@ main {
     height: 43px;
     background: url('https://kimuko11.github.io/unich/im/yakei.webp') repeat-x;
 
-    animation: 出現 calc(1s / var(--動速, 1)) calc(var(--待機, 0s) / var(--動速, 1)) linear forwards,
-               消滅 calc(5s / var(--動速, 1)) calc(var(--待機, 0s) + 1s / var(--動速, 1)) ease-in-out infinite alternate;
+    animation: forwards  出現 calc(1s / var(--動速, 1)) calc(var(--待機, 0s)      / var(--動速, 1)) linear,
+               alternate 消滅 calc(5s / var(--動速, 1)) calc(var(--待機, 0s) + 1s / var(--動速, 1)) ease-in-out infinite;
 }

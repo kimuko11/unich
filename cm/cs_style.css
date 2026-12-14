@@ -21,7 +21,7 @@ body.消光 .白枠 { filter: url(#siro-waku); } /* 白枠は消さない */
 body.消光 .宇宙レイヤ,
 body.消光 .星群,
 body.消光 .ネオン {
-    animation-play-state: paused; /* 瞬きだけでなくスクロールも停止 */
+    animation-play-state: paused; /* 瞬きだけでなく視差効果まで全停止 */
 }
 
 
