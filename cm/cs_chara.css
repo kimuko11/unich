@@ -110,15 +110,15 @@ body.停止 .発射→拍微 {
 
 /* ⏯️身体アニメ (4) ※再生付与で作動、次ターンで停止 */
 
-.体縦 { /* ⏯️🔁♾️  scale: 通常の発話 (体縦: / 2) */
+.体縦 { /* ⏯️🔁♾️  scale: 通常の発話 */
     transform-origin: 50% 100%;
-    animation: paused alternate 体縦 calc(var(--時間_1, 1s) / 2) var(--待機_1, 0s) ease-in-out infinite;
+    animation: paused alternate 体動 calc(var(--時間_1, 1s))     var(--待機_1, 0s) ease-in-out infinite;
 }
 
-.体拍 { /* ⏯️1️⃣, ⏯️🔁♾️  scale x 2: 拍動からの発話 (体縦: / 2) */
+.体拍 { /* ⏯️1️⃣, ⏯️🔁♾️  scale x 2: 拍動からの発話 */
     transform-origin: 50% 100%;
-    animation: paused forwards  拍動      var(--時間_1, 1s)      var(--待機_1, 0s) ease-out,
-               paused alternate 体縦 calc(var(--時間_2, 1s) / 2) var(--待機_2, 0s) ease-in-out infinite;
+    animation: paused forwards  体拍      var(--時間_1, 1s)      var(--待機_1, 0s) ease-out,
+               paused alternate 体動 calc(var(--時間_2, 1s))     var(--待機_2, 0s) ease-in-out infinite;
 }
 
 .体横 { /* ⏯️🔁♾️  rotate: 横にユラユラ */
@@ -233,11 +233,23 @@ body.停止 .発射→拍微 {
 
 /* #️⃣キーフレーム */
 
-/* 🔹Scale */
+/* 🔹Scale ※身体アニメのみ --反転 必須 */
 
 @keyframes 体縦 { /* 身体アニメ かつ scale は --反転 必須 */
       0% { scale: var(--反転, 1) 1; }
     100% { scale: var(--反転, 1) var(--縦伸, 1.05); }
+}
+
+@keyframes 体動 { /* 通常の発話動作 ※感情クラスで伸縮率0.95～1.05倍。--体動 で伸縮率を指定可能 */
+      0% { scale:      var(--反転, 1) 1; } /* 原型 */
+     50% { scale: calc(var(--反転, 1) * (1.0 - var(--体動, var(--拡縮, 0.03))))  calc(1.0 + var(--体動, var(--拡縮, 0.03))); } /* 横収縮、縦拡大 */
+    100% { scale: calc(var(--反転, 1) * (1.0 + var(--体動, var(--拡縮, 0.03))))  calc(1.0 - var(--体動, var(--拡縮, 0.03))); } /* 横拡大、縦収縮 */
+}
+
+@keyframes 体拍 { /* 感情クラスで伸張率1.13～1.15倍。--体拍 で伸張率を指定可能 */
+      0%,
+    100% { scale:      var(--反転, 1) 1; }
+     40% { scale: calc(var(--反転, 1) * (1.1 + var(--体拍, var(--拡縮, 0.03))))  calc(1.1 + var(--体拍, var(--拡縮, 0.03))); }
 }
 
 @keyframes 縦伸 { /* 原型から縦方向に伸張 (1.05倍) */
@@ -271,9 +283,9 @@ body.停止 .発射→拍微 {
 
 /* 🔹Rotate */
 
-@keyframes 横揺 { /* 0deg を中心にユラユラ */
-      0% { rotate: calc(var(--横揺, 5deg) *  1); }
-    100% { rotate: calc(var(--横揺, 5deg) * -1); }
+@keyframes 横揺 { /* 0deg を中心にユラユラ ※感情クラスで揺れ幅3～5deg */
+      0% { rotate: calc(var(--横揺, var(--拡縮, 0.03) * 100deg) *  1); }
+    100% { rotate: calc(var(--横揺, var(--拡縮, 0.03) * 100deg) * -1); }
 }
 
 @keyframes 回転 { /* 右一回転 */

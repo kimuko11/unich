@@ -5,7 +5,7 @@ const 既定読み込みリスト = [
     'https://kimuko11.github.io/unich/im/bg_cyukei.webp',
     'https://kimuko11.github.io/unich/im/bg_kinkei.webp',
     'https://kimuko11.github.io/unich/im/seigun.webp',
-    'https://kimuko11.github.io/unich/im/ryusei.webp',
+    'https://kimuko11.github.io/unich/im/ryusei_hidari.webp',
     'https://kimuko11.github.io/unich/im/logo.webp',
     'https://kimuko11.github.io/unich/im/logo_st.webp',
     'https://kimuko11.github.io/unich/im/radio_off.webp',
@@ -915,8 +915,8 @@ function 次キャラ処理() {
     // ▫️セリフ開始の共通処理
 
     function セリフ開始() {
-        ふきだし.style.setProperty('--横幅', `${ふきだし.offsetWidth}px`); // ふきだしを均等にフワフワさせるため取得
-        ふきだし.style.setProperty('--縦幅', `${ふきだし.offsetHeight}px`);
+        ふきだし.style.setProperty('--横幅', `${ふきだし.offsetWidth}`); // ふきだしを均等にフワフワさせるため取得
+        ふきだし.style.setProperty('--縦幅', `${ふきだし.offsetHeight}`);
 
         if (初回タップ済み && スイッチ表情アニメ) { // 未タップか表情アニメOFFなら効果音はスキップ
             const 効果音パス = ふきだし.dataset["効音"];
