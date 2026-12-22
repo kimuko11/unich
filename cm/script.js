@@ -995,12 +995,12 @@ function 次キャラ処理() {
 }
 
 
-// 🎛️再生付与で作動するアニメ (16) */
+// 🎛️再生付与で作動する表情･身体･口元アニメ (16) */
 
-// ▫️身体アニメ (4) & 表情アニメ (10)
+// ▫️表情アニメ (10) & 身体アニメ (4)
 
 function 身体アニメ開始(エリア) {
-    エリア.querySelectorAll('.体縦, .体拍, .体横, .体振, .縦伸, .縦開, .拍動, .拍動→目瞬, .発射, .発射→拍動, .発射→微動, .発射→拍微, .横揺, .一転').forEach((要素) => {
+    エリア.querySelectorAll('.縦伸, .縦開, .拍動, .拍動→目瞬, .発射, .発射→拍動, .発射→微動, .発射→拍微, .横揺, .一転, .👤.伸縮, .👤.伸張, .👤.横揺, .👤.振動').forEach((要素) => {
         要素.style.animation  = '';
         要素.style.rotate     = '';
         要素.style.scale      = '';
@@ -1012,18 +1012,18 @@ function 身体アニメ開始(エリア) {
 // ▫️身体アニメ終了 (次のターン)
 
 function 身体アニメ終了(エリア) {
-    エリア.querySelectorAll('.体縦, .体拍').forEach((要素) => {
+    エリア.querySelectorAll('.👤.伸縮, .👤.伸張').forEach((要素) => {
         要素.classList.remove('再生');
         const 反転 = getComputedStyle(要素).getPropertyValue('--反転').trim() || '1';
         ニュートラル復帰(要素, 'scale', `${反転} 1`);
     });
 
-    エリア.querySelectorAll('.体横').forEach((要素) => {
+    エリア.querySelectorAll('.👤.横揺').forEach((要素) => {
         要素.classList.remove('再生');
         ニュートラル復帰(要素, 'rotate', '0deg');
     });
 
-    エリア.querySelectorAll('.体振').forEach((要素) => {
+    エリア.querySelectorAll('.👤.振動').forEach((要素) => {
         要素.classList.remove('再生');
     });
 }

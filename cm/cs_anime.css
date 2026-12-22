@@ -50,7 +50,7 @@ body.即時 .星群 { animation-play-state: running; }
 .出現,
 .消滅,
 .出現→消滅,
-.点滅,
+.点滅, .間画,
 .拡大,
 .縮小,
 .半転,
@@ -91,7 +91,7 @@ body.即時 .星群 { animation-play-state: running; }
     animation: forwards  出現→消滅 var(--時間_1, 10s) var(--待機_1, 0s) linear;
 }
 
-.点滅 { /* ▶️1️⃣, ▶️🔁♾️  透過から不透過(--出現)、透過(--消滅)、--不透過(--出現)を繰り返す */
+.点滅, .間画 { /* ▶️1️⃣, ▶️🔁♾️  透過から不透過(--出現)、透過(--消滅)、--不透過(--出現)を繰り返す */
     --時間1: 1s;
     opacity: 0;
     animation: forwards  出現 var(--時間_1, 1s) var(--待機_1, 0s) linear,

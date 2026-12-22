@@ -4,15 +4,7 @@
 
 /* 🔹再生アニメ (16) */
 
-body.停止 .体縦, /* 身体アニメ (4) */
-body.停止 .体拍,
-body.停止 .体横,
-body.停止 .体振,
-
-body.停止 .パク, /* 口元アニメ (2) */
-body.停止 .ピク,
-
-body.停止 .縦伸, /* 表情アニメ (10) */
+body.停止 .縦伸,
 body.停止 .縦開,
 body.停止 .拍動,
 body.停止 .拍動→目瞬,
@@ -23,9 +15,17 @@ body.停止 .発射→拍微,
 body.停止 .横揺,
 body.停止 .一転,
 
+body.停止 .パク,
+body.停止 .ピク,
+
+body.停止 .👤.伸縮,
+body.停止 .👤.伸張,
+body.停止 .👤.横揺,
+body.停止 .👤.振動,
+
 /* 🔹常時アニメ (4) と ふきだし */
 
-body.停止 .目瞬, /* 表情アニメ (4) */
+body.停止 .目瞬,
 body.停止 .回転,
 body.停止 .微動,
 body.停止 .振動,
@@ -47,14 +47,6 @@ body.停止 .発射→拍微 {
 
 /* ▶️再生付与で作動するアニメの指定 (16) */
 
-.体縦.再生,
-.体拍.再生,
-.体横.再生,
-.体振.再生,
-
-.パク.再生,
-.ピク.再生,
-
 .縦伸.再生,
 .縦開.再生,
 .拍動.再生,
@@ -64,7 +56,15 @@ body.停止 .発射→拍微 {
 .発射→微動.再生,
 .発射→拍微.再生,
 .横揺.再生,
-.一転.再生 {
+.一転.再生,
+
+.パク.再生,
+.ピク.再生,
+
+.👤.伸縮.再生,
+.👤.伸張.再生,
+.👤.横揺.再生,
+.👤.振動.再生 {
     --時間_1: calc(var(--時間, var(--時間1, 1s)) * var(--速度, 1) / var(--動速, 1));
     --待機_1: calc(var(--待機,  0s)              * var(--速度, 1) / var(--動速, 1));
     --時間_2: calc(var(--時間, var(--時間2, 1s)) * var(--速度, 1) / var(--動速, 1));
@@ -108,46 +108,9 @@ body.停止 .発射→拍微 {
 .🗣️.画面外 .💬::after { animation-play-state: paused; }
 
 
-/* ⏯️身体アニメ (4) ※再生付与で作動、次ターンで停止 */
-
-.体縦 { /* ⏯️🔁♾️  scale: 通常の発話 */
-    transform-origin: 50% 100%;
-    animation: paused alternate 体動 calc(var(--時間_1, 1s))     var(--待機_1, 0s) ease-in-out infinite;
-}
-
-.体拍 { /* ⏯️1️⃣, ⏯️🔁♾️  scale x 2: 拍動からの発話 */
-    transform-origin: 50% 100%;
-    animation: paused forwards  体拍      var(--時間_1, 1s)      var(--待機_1, 0s) ease-out,
-               paused alternate 体動 calc(var(--時間_2, 1s))     var(--待機_2, 0s) ease-in-out infinite;
-}
-
-.体横 { /* ⏯️🔁♾️  rotate: 横にユラユラ */
-    transform-origin: 50% 100%;
-    animation: paused alternate 横揺      var(--時間_1, 1s)      var(--待機_1, 0s) ease-in-out infinite;
-}
-
-.体振 { /* ⏯️🔁♾️  translate: 小刻みな震え */
-    animation: paused alternate 振動      var(--時間_1, 1s)      var(--待機_1, 0s) linear      infinite;
-}
-
-
-/* ⏯️口元アニメ (2) ※再生付与で作動、文字送り終了で停止 */
-
-.パク { /* ⏯️🔁♾️  scale: 口パク (縦伸: / 5) */
-    --縦伸: 0.1;
-    transform-origin: var(--起点, 50% 75%);
-    animation: paused alternate 縦伸 calc(var(--時間_1, 1s) / 5) var(--待機_1, 0s) ease-in-out infinite;
-}
-
-.ピク { /* ⏯️🔁♾️  translate: 閉じた口の上下微動 (上下: / 5) */
-    --上下: 1px;
-    animation: paused alternate 上下 calc(var(--時間_1, 1s) / 5) var(--待機_1, 0s) ease-in-out infinite;
-}
-
-
 /* ⏯️再生 表情アニメ (10) ※再生付与で作動 */
 
-.縦伸 { /* ⏯️🔁♾️  scale: 上下に伸張 (縦伸: / 2) */
+.縦伸 { /* ⏯️🔁♾️  scale: 上下に伸張 */
     transform-origin: var(--起点, 50% 100%);
     animation: paused alternate 縦伸 calc(var(--時間_1, 1s) / 2) var(--待機_1, 0s) ease-in-out infinite;
 }
@@ -166,7 +129,7 @@ body.停止 .発射→拍微 {
 .拍動→目瞬 { /* ⏯️1️⃣, ⏯️🔁♾️  scale x 2: 目が一瞬飛び出してからの目瞬き */
     transform-origin: var(--起点, 50% 67%);
     animation: paused forwards  拍動      var(--時間_1, 1s)      var(--待機_1, 0s) ease-out,
-               paused alternate 目瞬      var(--時間_2, 1s)      var(--待機_2, 0s) ease-in-out infinite;
+               paused alternate 目瞬 calc(var(--時間_2, 1s) * 5) var(--待機_2, 0s) ease-in-out infinite;
 }
 
 .発射 { /* ⏯️1️⃣  scale: 飛び出す腕やマークなど */
@@ -182,14 +145,14 @@ body.停止 .発射→拍微 {
                paused alternate 拍動      var(--時間_2, 1s)      var(--待機_2, 0s) ease-in-out infinite;
 }
 
-.発射→微動 { /* ⏯️1️⃣, ⏯️🔁♾️  scale + translate: 飛び出してから微動する腕など (微動: * 4) */
+.発射→微動 { /* ⏯️1️⃣, ⏯️🔁♾️  scale + translate: 飛び出してから微動する腕など */
     opacity: 0;
     transform-origin: var(--起点, 50% 50%);
     animation: paused forwards  発射      var(--時間_1, 1s)      var(--待機_1, 0s) ease-out,
                paused alternate 微動 calc(var(--時間_2, 1s) * 4) var(--待機_2, 0s) linear      infinite;
 }
 
-.発射→拍微 { /* ⏯️1️⃣, ⏯️🔁♾️,⏯️🔁♾️  scale x 2 + translate: 飛び出してから拍動と微動をする腕など (微動: * 4) */
+.発射→拍微 { /* ⏯️1️⃣, ⏯️🔁♾️,⏯️🔁♾️  scale x 2 + translate: 飛び出してから拍動と微動をする腕など */
     --拍動: var(--発射, 1.1); /* --拍動 は --発射 の指定があるなら合わせる */
     opacity: 0;
     transform-origin: var(--起点, 50% 50%);
@@ -213,15 +176,15 @@ body.停止 .発射→拍微 {
 
 .目瞬 { /* ▶️🔁♾️  scale: 目瞬き */
     transform-origin: var(--起点, 50% 69%);
-    animation: alternate 目瞬      var(--時間_1, 1s)      var(--待機_1, 0s) ease-in-out infinite;
+    animation: alternate 目瞬 calc(var(--時間_1, 1s) * 5) var(--待機_1, 0s) ease-in-out infinite;
 }
 
-.回転 { /* ▶️♾️  rotate: 星の回転など (回転: * 5) */
+.回転 { /* ▶️♾️  rotate: 星の回転など */
     transform-origin: var(--起点, 50% 50%);
     animation:           回転 calc(var(--時間_1, 1s) * 5) var(--待機_1, 0s) linear      infinite;
 }
 
-.微動 { /* ▶️🔁♾️  rotate + translate: 不定な動き (微動: * 4) */
+.微動 { /* ▶️🔁♾️  rotate + translate: 不定な動き */
     transform-origin: var(--起点, 50% 90%);
     animation: alternate 微動 calc(var(--時間_1, 1s) * 4) var(--待機_1, 0s) linear      infinite;
 }
@@ -231,48 +194,63 @@ body.停止 .発射→拍微 {
 }
 
 
+/* ⏯️口元アニメ (2) ※再生付与で作動、文字送り終了で停止 */
+
+.パク { /* ⏯️🔁♾️  scale: 口パク */
+    --縦伸: 0.1;
+    transform-origin: var(--起点, 50% 75%);
+    animation: paused alternate 縦伸 calc(var(--時間_1, 1s) / 5) var(--待機_1, 0s) ease-in-out infinite;
+}
+
+.ピク { /* ⏯️🔁♾️  translate: 閉じた口の上下微動 */
+    --上下: 1px;
+    animation: paused alternate 上下 calc(var(--時間_1, 1s) / 5) var(--待機_1, 0s) ease-in-out infinite;
+}
+
+
+/* ⏯️身体アニメ (4) ※再生付与で作動、次ターンで停止 */
+
+.👤.伸縮 { /* ⏯️🔁♾️  scale: 縦横に伸縮動作 */
+    transform-origin: 50% 100%;
+    animation: paused alternate 👤伸縮 calc(var(--時間_1, 1s) * 2) var(--待機_1, 0s) ease-in-out infinite;
+}
+
+.👤.伸張 { /* ⏯️1️⃣, ⏯️🔁♾️  scale x 2: 原型から伸張、原型にゆっくり収縮、👤伸縮へ移行 */
+    transform-origin: 50% 100%;
+    animation: paused forwards  👤伸張      var(--時間_1, 1s)      var(--待機_1, 0s) ease-out,
+               paused alternate 👤伸縮 calc(var(--時間_2, 1s) * 2) var(--待機_2, 0s) ease-in-out infinite;
+}
+
+.👤.横揺 { /* ⏯️🔁♾️  rotate: 横にユラユラ */
+    transform-origin: 50% 100%;
+    animation: paused alternate 横揺      var(--時間_1, 1s)      var(--待機_1, 0s) ease-in-out infinite;
+}
+
+.👤.振動 { /* ⏯️🔁♾️  translate: 小刻みな震え */
+    animation: paused alternate 振動      var(--時間_1, 1s)      var(--待機_1, 0s) linear      infinite;
+}
+
+
 /* #️⃣キーフレーム */
 
-/* 🔹Scale ※身体アニメのみ --反転 必須 */
+/* 🔹Scale ※👤身体アニメのみ --反転 必須 */
 
-@keyframes 体縦 { /* 身体アニメ かつ scale は --反転 必須 */
-      0% { scale: var(--反転, 1) 1; }
-    100% { scale: var(--反転, 1) var(--縦伸, 1.05); }
-}
-
-@keyframes 体動 { /* 通常の発話動作 ※感情クラスで伸縮率0.95～1.05倍。--体動 で伸縮率を指定可能 */
-      0% { scale:      var(--反転, 1) 1; } /* 原型 */
-     50% { scale: calc(var(--反転, 1) * (1.0 - var(--体動, var(--拡縮, 0.03))))  calc(1.0 + var(--体動, var(--拡縮, 0.03))); } /* 横収縮、縦拡大 */
-    100% { scale: calc(var(--反転, 1) * (1.0 + var(--体動, var(--拡縮, 0.03))))  calc(1.0 - var(--体動, var(--拡縮, 0.03))); } /* 横拡大、縦収縮 */
-}
-
-@keyframes 体拍 { /* 感情クラスで伸張率1.13～1.15倍。--体拍 で伸張率を指定可能 */
-      0%,
-    100% { scale:      var(--反転, 1) 1; }
-     40% { scale: calc(var(--反転, 1) * (1.1 + var(--体拍, var(--拡縮, 0.03))))  calc(1.1 + var(--体拍, var(--拡縮, 0.03))); }
-}
-
-@keyframes 縦伸 { /* 原型から縦方向に伸張 (1.05倍) */
+@keyframes 縦伸 { /* 原型から縦方向に伸張 (標準 1.05倍) */
       0% { scale: 1; }
     100% { scale: 1 var(--縦伸, 1.05); }
 }
 
-@keyframes 縦開 { /* 収縮した線状から縦方向に開いて原型へ (開いた口が塞がらない時など) */
+@keyframes 縦開 { /* 縦に収縮した線状(0.02倍)から開いて原型へ (開いた口が塞がらない時など) */
       0% { scale: 1 0.02; }
     100% { scale: 1; }
 }
 
-@keyframes 目瞬 { /* 原型停留9割、縦に収縮1割 (通常の目瞬き) */
-    0%, 90% { scale: 1; }
-    100%    { scale: 1 0.1; }
-}
-
-@keyframes 拍動 { /* 原型から拡張(1.1倍)、原型にゆっくり収縮 (鼓動する動き) */
+@keyframes 拍動 { /* 原型から伸張(標準 1.1倍)、原型にゆっくり収縮 (鼓動する動き) */
     0%, 100% { scale: 1; }
     40%      { scale: var(--拍動, 1.1); }
 }
 
-@keyframes 発射 { /* 透明半縮から素速く拡がり過ぎ(1.2倍)、原型にゆっくり戻る (1回限り) */
+@keyframes 発射 { /* 透明半縮から素速く伸び過ぎ(標準 1.2倍)、原型にゆっくり戻る (1回限り) */
       0% { opacity: 0;
            scale:   0.5; }
      40% { opacity: 1;
@@ -281,11 +259,29 @@ body.停止 .発射→拍微 {
            scale:   1; }
 }
 
+@keyframes 目瞬 { /* 2回目瞬き、少し空けて1回目瞬き */
+    0%, 6%, 97% { scale: 1; }
+    3%, 100%    { scale: 1 0.1; }
+}
+
+@keyframes 👤伸縮 { /* 縦横に伸縮動作 (感情クラスで 1±0.02～0.04倍。--👤伸縮 で伸縮率を指定可能) */
+      0% { scale:      var(--反転, 1) 1; } /* 原型 */
+     22% { scale: calc(var(--反転, 1) * (1.01 - var(--👤伸縮, var(--拡縮, 0.02))))  calc(0.99 + var(--👤伸縮, var(--拡縮, 0.02))); } /* 横 -0.01、縦 +0.01 */
+     46% { scale: calc(var(--反転, 1) * (0.99 + var(--👤伸縮, var(--拡縮, 0.02))))  calc(1.01 - var(--👤伸縮, var(--拡縮, 0.02))); } /* 横 +0.01、縦 -0.01 */
+     72% { scale: calc(var(--反転, 1) * (1.00 - var(--👤伸縮, var(--拡縮, 0.02))))  calc(1.00 + var(--👤伸縮, var(--拡縮, 0.02))); } /* 横 -0.02、縦 +0.02 */
+    100% { scale: calc(var(--反転, 1) * (1.00 + var(--👤伸縮, var(--拡縮, 0.02))))  calc(1.00 - var(--👤伸縮, var(--拡縮, 0.02))); } /* 横 +0.02、縦 -0.02 */
+}
+
+@keyframes 👤伸張 { /* 原型から伸張、原型にゆっくり収縮 (感情クラスで 1.12～1.14倍。続いて👤伸縮へ移行する) */
+    0%, 100% { scale:      var(--反転, 1) 1; }
+    40%      { scale: calc(var(--反転, 1) * (1.1 + var(--👤伸張, var(--拡縮, 0.02))))  calc(1.1 + var(--👤伸張, var(--拡縮, 0.02))); }
+}
+
 /* 🔹Rotate */
 
-@keyframes 横揺 { /* 0deg を中心にユラユラ ※感情クラスで揺れ幅3～5deg */
-      0% { rotate: calc(var(--横揺, var(--拡縮, 0.03) * 100deg) *  1); }
-    100% { rotate: calc(var(--横揺, var(--拡縮, 0.03) * 100deg) * -1); }
+@keyframes 横揺 { /* 0deg を中心にユラユラ (感情クラスで揺れ幅 4～8deg) */
+      0% { rotate: calc(var(--横揺, var(--拡縮, 0.02) * 200deg) *  1); }
+    100% { rotate: calc(var(--横揺, var(--拡縮, 0.02) * 200deg) * -1); }
 }
 
 @keyframes 回転 { /* 右一回転 */
