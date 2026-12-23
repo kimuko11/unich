@@ -995,7 +995,7 @@ function 次キャラ処理() {
 }
 
 
-// 🎛️再生付与で作動する表情･身体･口元アニメ (16) */
+// 🎛️再生付与で作動する表情･身体･口元アニメ (18) */
 
 // ▫️表情アニメ (10) & 身体アニメ (4)
 
@@ -1028,10 +1028,10 @@ function 身体アニメ終了(エリア) {
     });
 }
 
-// ▫️口元アニメ (2)
+// ▫️口元アニメ (4)
 
 function 口元アニメ開始(エリア) {
-    エリア.querySelectorAll('.パク, .ピク').forEach((要素) => {
+    エリア.querySelectorAll('.パク, .ピク, .開口, .閉口').forEach((要素) => {
         要素.style.animation  = '';
         要素.style.rotate     = '';
         要素.style.scale      = '';
@@ -1043,7 +1043,7 @@ function 口元アニメ開始(エリア) {
 // ▫️口元アニメ終了 (文字送り終了)
 
 function 口元アニメ終了(エリア) {
-    エリア.querySelectorAll('.パク, .ピク').forEach((要素) => {
+    エリア.querySelectorAll('.パク, .ピク, .開口, .閉口').forEach((要素) => {
         要素.classList.remove('再生');
         ニュートラル復帰(要素, 'scale', '1');
     });
