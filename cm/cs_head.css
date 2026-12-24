@@ -2,7 +2,7 @@
 
 /* #️⃣ヘッダ */
 
-.ヘッダ {
+header {
     position: fixed;
     top:      0;
     left:     0;
@@ -19,8 +19,8 @@
     font-size: 12px;
 }
 @media (min-width: 1200px)
-   and (max-width: 1799.98px) { .ヘッダ { max-width: 1200px; } }
-@media (min-width: 1800px)    { .ヘッダ { max-width: 1800px; } }
+   and (max-width: 1799.98px) { header { max-width: 1200px; } }
+@media (min-width: 1800px)    { header { max-width: 1800px; } }
 
 /* 🔹ロゴ */
 

@@ -66,12 +66,348 @@ async function 外部HTML読み込み() {
 document.addEventListener('DOMContentLoaded', async () => {
     await 外部HTML読み込み();
 
+    効果音キャッシュ化();
+    音声状態の判定();
+    視差背景の計算();
     設定の初期化();
     操作環境の判定();
     表示範囲の初期化();
-    音声状態の判定();
-    効果音キャッシュ化();
 });
+
+window.addEventListener('resize', 視差背景の計算); // ウィンドウサイズが変更された時
+
+
+// 🎛️効果音
+
+// ▫️事前デコードとキャッシュ化
+
+const 効果音キャッシュ = {};
+
+function 効果音キャッシュ化() {
+    const 全効果音 = document.querySelectorAll('[data-効音]'); // DOM上の data-効音 を全て読み込む
+
+    const 効果音一覧 = new Set(); // 重複読み込みを防ぐため
+    全効果音.forEach(要素 => {
+        if (要素.dataset["効音"]) {
+            効果音一覧.add(要素.dataset["効音"]);
+        }
+    });
+
+    効果音一覧.add('https://kimuko11.github.io/unich/se/ryusei_s.mp3'); // 見出しのSE
+    効果音一覧.add('https://kimuko11.github.io/unich/se/button_m.mp3'); // 音声ONのSE
+    効果音一覧.add('https://kimuko11.github.io/unich/se/slide_h.mp3');  // スライド登場のSE
+    効果音一覧.add('https://kimuko11.github.io/unich/se/slide_m.mp3');
+    効果音一覧.add('https://kimuko11.github.io/unich/se/slide_l.mp3');
+
+    効果音一覧.forEach(パス => {
+        if (typeof 効果音読み込み === 'function') {
+            効果音読み込み(パス);
+        }
+    });
+};
+
+async function 効果音読み込み(パス) {
+    try {
+        const 応答     = await fetch(パス);
+        const 生データ = await 応答.arrayBuffer();
+        効果音キャッシュ[パス] = await 音声コンテキスト.decodeAudioData(生データ);
+    } catch (エラー) {
+        console.warn(`効果音読み込み失敗: ${パス}`, エラー);
+    }
+}
+
+// ▫️効果音再生
+
+function 効果音再生(パス, 音量倍率 = 1) {
+    if (!音声再生可能() || !パス || 効果音量 <= 0) return;
+
+    const バッファ = 効果音キャッシュ[パス];
+    if (!バッファ || !(バッファ instanceof AudioBuffer)) {
+        setTimeout(() => 効果音再生(パス, 音量倍率), 100); // 読み込み待ちのリトライ
+        return;
+    }
+
+    const 再生ノード = 音声コンテキスト.createBufferSource();
+    const 音量ノード = 音声コンテキスト.createGain();
+
+    再生ノード.buffer = バッファ;
+
+    const 最終音量 = 効果音量 * 音量倍率;
+    const 適用音量 = Math.min(Math.max(最終音量, 0), 1);
+    音量ノード.gain.setValueAtTime(適用音量, 音声コンテキスト.currentTime);
+
+    再生ノード.connect(音量ノード).connect(音声コンテキスト.destination);
+    再生ノード.start(0);
+}
+
+
+// 🎛️ボイス
+
+// ▫️事前デコードとキャッシュ化
+
+const ボイス一覧 = {
+    ドク: 'https://kimuko11.github.io/unich/se/doc.mp3',
+    ユニ: 'https://kimuko11.github.io/unich/se/uni.mp3',
+    第三: 'https://kimuko11.github.io/unich/se/oth.mp3'
+};
+
+const ボイスキャッシュ = {};
+
+Object.entries(ボイス一覧).forEach(([キャラ, パス]) => {
+    ボイス読み込み(キャラ, パス);
+});
+
+async function ボイス読み込み(キャラ, パス) {
+    try {
+        const 応答     = await fetch(パス);
+        const 生データ = await 応答.arrayBuffer();
+        ボイスキャッシュ[キャラ] = await 音声コンテキスト.decodeAudioData(生データ);
+    } catch (エラー) {
+        console.warn(`ボイス読み込み失敗: ${キャラ}`, エラー);
+    }
+}
+
+// ▫️ボイス再生
+
+function ボイス再生(キャラ, 変動率 = 0.02, 音量倍率 = 1) {
+    if (!音声再生可能() || ボイス音量 <= 0) return; // 音声再生不可、もしくは音量0なら再生スキップ
+
+    const バッファ = ボイスキャッシュ[キャラ];
+    if (!バッファ) return; // デコード未完了ならスキップ
+
+    const 再生ノード = 音声コンテキスト.createBufferSource();
+    const 音量ノード = 音声コンテキスト.createGain();
+
+    再生ノード.buffer = バッファ;
+
+    const ピッチ揺らぎ = (1 - 変動率) + Math.random() * (変動率 * 2);   // 感情に応じたピッチ揺らぎ
+    再生ノード.playbackRate.value = ピッチ揺らぎ;
+
+    const 音量揺らぎ   = (0.9 + 変動率) + Math.random() * (変動率 * 2); // 感情に応じた音量微増と揺らぎ
+    const 最終音量 = ボイス音量 * 音量揺らぎ * 音量倍率;
+    const 適用音量 = Math.min(Math.max(最終音量, 0), 1);  // 0.0～1.0 の範囲に収める
+    音量ノード.gain.setValueAtTime(適用音量, 音声コンテキスト.currentTime);
+
+    再生ノード.connect(音量ノード).connect(音声コンテキスト.destination);
+    再生ノード.start(0);
+}
+
+
+// 🎛️ Web Audio API 初期化 と ユーザー操作による起動
+
+const 音声コンテキスト = new (window.AudioContext || window.webkitAudioContext)();
+
+let 初回タップ済み = false;
+
+function 音声状態の判定(初回タップ = false) {
+    const 入力_ボイス音量 = document.getElementById('ボイス音量');
+    const 入力_効果音量   = document.getElementById('効果音量');
+    const 音量項目一覧    = [入力_ボイス音量, 入力_効果音量].filter(Boolean);
+
+    if (音声コンテキスト.state === 'running') {
+        初回タップ済み = true;
+        
+        document.querySelectorAll('.未タップ').forEach(要素 => 要素.style.display = 'none');
+        document.querySelectorAll('.タップ済').forEach(要素 => 要素.style.display = 'block'); // 表示切替
+        
+        音量項目一覧.forEach(入力 => {
+            const 親項目 = 入力.closest('.設定項目');
+            if (親項目) 親項目.classList.remove('無効');
+        });
+
+        if (初回タップ) {
+            if (typeof 効果音再生 === 'function') 効果音再生('https://kimuko11.github.io/unich/se/button_m.mp3');
+
+            const 音声状態 = document.querySelector('#音声状態'); // 🔊ON 表示
+            if (音声状態) {
+                音声状態.classList.remove('出現→消滅');
+                void 音声状態.offsetWidth; 
+                音声状態.style.setProperty('--待機', '0s');
+                音声状態.classList.add('出現→消滅');
+            }
+        }
+
+        document.removeEventListener('click',   音声解除);
+        document.removeEventListener('keydown', 音声解除);
+    } else {
+        音量項目一覧.forEach(入力 => { // 未タップ
+            const 親項目 = 入力.closest('.設定項目');
+            if (親項目) 親項目.classList.add('無効');
+        });
+    }
+}
+
+function 音声解除() {
+    音声コンテキスト.resume().then(() => {
+        音声状態の判定(true);
+    }).catch(() => {}); // 失敗したら次の操作で再挑戦
+}
+
+document.addEventListener('click',   音声解除);
+document.addEventListener('keydown', 音声解除);
+
+function 音声再生可能() { // 再生してよい状態かの一括判定
+    return 初回タップ済み && 音声コンテキスト.state === 'running';
+}
+
+
+// 🎛️スクロールによる画面内出現の監視 (▼クラス)
+
+const ページ開始時刻 = performance.now(); // キャラの画面内登場の監視と共用
+const body要素       = document.body;
+
+const 開発用フラグ   = localStorage.getItem('preview_from') !== null || localStorage.getItem('preview_to') !== null;
+const 出現指定時間   = body要素 ? parseInt(body要素.dataset["出現"], 10) : NaN;
+const 指定出現時間   = !isNaN(出現指定時間) ? 出現指定時間 : 0; // 指定時間がない場合は即出現
+const 出現基準時間   = 開発用フラグ ? 0 : 指定出現時間;         // 開発モード中も即出現
+
+const 出現閾値既定値 = 1;         // data-閾値 (threshold) 既定値
+const 出現マップ     = new Map(); // 監視対象要素 → .再生 を付与する要素の配列
+const 出現監視一覧   = new Map(); // threshold値 → IntersectionObserver（同じ閾値は1つに共有）
+
+function 出現実行(要素) {
+    要素.classList.add('再生');
+
+    if (!初回タップ済み || !スイッチ登場アニメ) return; // 未タップか登場アニメOFFなら登場効果音はスキップ
+
+    const 対象要素 = 要素.matches('[data-効音]') ? 要素 : 要素.querySelector('[data-効音]'); // 効果音が指定されているなら再生
+    if (対象要素 && 対象要素.dataset["効音"]) {
+        const パス     = 対象要素.dataset["効音"];
+        const 音量倍率 = parseFloat(対象要素.dataset["音量"] || '1'); // data-音量 未設定時は 1
+        const 待機秒   = parseFloat(対象要素.dataset["待機"] || '0'); // data-待機 未設定時は 0
+
+        if (待機秒 > 0) {
+            const アニメ速度倍率 = アニメ速度取得();
+            const 遅延ms = (待機秒 * 1000) / アニメ速度倍率; // アニメ速度に追従して変動
+            setTimeout(() => {
+                if (typeof 効果音再生 === 'function') 効果音再生(パス, 音量倍率);
+            }, 遅延ms);
+        } else {
+            if (typeof 効果音再生 === 'function') 効果音再生(パス, 音量倍率);
+        }
+    }
+}
+
+function アニメ速度取得() {
+    const 計算値 = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--動速'));
+    return (isNaN(計算値) || 計算値 <= 0) ? 1 : 計算値;
+}
+ 
+function 出現交差時(項目一覧, 監視) {
+    項目一覧.forEach((項目) => {
+        if (!項目.isIntersecting) return;
+        監視.unobserve(項目.target); // 一度再生したら監視終了
+
+        const 対象一覧 = 出現マップ.get(項目.target) || [項目.target];
+        const 経過時刻 = performance.now() - ページ開始時刻;
+        const 現在倍率 = アニメ速度取得();
+        const 再生時刻 = 出現基準時間 / 現在倍率;
+        const 残り時刻 = 再生時刻 - 経過時刻;
+        const 再生実行 = () => 対象一覧.forEach(出現実行);
+
+        if (残り時刻 > 0) {
+            setTimeout(再生実行, 残り時刻);
+        } else {
+            再生実行();
+        }
+    });
+}
+
+function 出現監視取得(閾値) {
+    if (!出現監視一覧.has(閾値)) {
+        const 監視 = new IntersectionObserver(
+            (項目一覧) => 出現交差時(項目一覧, 監視),
+            { threshold: 閾値 }
+        );
+        出現監視一覧.set(閾値, 監視);
+    }
+    return 出現監視一覧.get(閾値);
+}
+
+document.querySelectorAll('.▼').forEach((要素) => {
+    const 親要素監視系 = 要素.classList.contains('横滑') || 要素.classList.contains('拡大') || 要素.classList.contains('半転'); // 初期配置が本配置と異なり、threshold 計算不能な要素
+    const 監視対象    = 親要素監視系 ? 要素.parentElement : 要素;
+    const 指定閾値    = parseFloat(要素.dataset["閾値"]);
+    const 閾値        = Number.isNaN(指定閾値) ? 出現閾値既定値 : 指定閾値;
+    const 監視        = 出現監視取得(閾値);
+
+    if (!出現マップ.has(監視対象)) {
+        出現マップ.set(監視対象, []);
+        監視.observe(監視対象);
+    }
+    出現マップ.get(監視対象).push(要素);
+});
+
+
+// 🎛️スクロールによる画面外退去の監視 (追従消滅クラス)
+
+const 画面外消去監視 = new IntersectionObserver((項目一覧, 監視) => {
+    項目一覧.forEach((項目) => {
+        if (!項目.isIntersecting && 項目.boundingClientRect.top < 0) { // 画面外、かつY座標が画面上部より上
+            監視.unobserve(項目.target); // 監視解除
+            項目.target.remove();        // DOMとメモリから完全消去
+        }
+    });
+}, {
+    threshold: 0 // 画面上部に消えた瞬間
+});
+
+document.querySelectorAll('.追従消滅').forEach((要素) => {
+    画面外消去監視.observe(要素);
+});
+
+
+// 🎛️宇宙視差背景の計算
+
+function 視差背景の計算() {
+    const 画面縦幅 = window.innerHeight;
+    const 全体縦幅 = document.documentElement.scrollHeight;
+    const 最大距離 = Math.max(0, 全体縦幅 - 画面縦幅);
+    const 速度率   = 0.02;
+    const 遠景移動 = Math.round(最大距離 * 速度率); // 例：最大距離が 1000px の場合、遠景は -20px 移動
+    const 視差速度 = -遠景移動;
+    const 近景移動 = 遠景移動 * 9;
+    const ずれ幅   = 画面縦幅 + 近景移動 + 100;     // 背景が途切れないための高さ + 100pxの余裕
+
+    document.documentElement.style.setProperty('--視差速度', `${視差速度}px`);
+    document.documentElement.style.setProperty('--ずれ幅',   `${ずれ幅}px`  );
+}
+
+
+// 🎛️流星の呼び出し
+
+const 流星レイヤ = document.querySelector('.宇宙レイヤ');
+
+function 流星作成() {
+    const 流星 = document.createElement('div');
+    流星.classList.add('流星');
+
+    const 反転 = Math.random() < 0.5;
+
+    if (反転) {
+        流星.classList.add('反転');
+        流星.style.left = `${Math.random() * window.innerWidth  * 0.5}px`; // 画面左から出現
+        流星.style.top  = `${Math.random() * window.innerHeight * 0.8}px`;
+    } else {
+        流星.style.left = `${Math.random() * window.innerWidth  * 0.5 + window.innerWidth * 0.5}px`; // 画面右から出現
+        流星.style.top  = `${Math.random() * window.innerHeight * 0.8}px`;
+    }
+
+    流星レイヤ.appendChild(流星);
+
+    setTimeout(() => { 流星.remove(); }, 1000); // 1秒で消去
+}
+
+function 流星出現() {
+    const 出現間隔 = Math.random() * 59000 + 1000; // 1～60秒に1回出現
+
+    setTimeout(() => {
+        流星作成();
+        流星出現();
+    }, 出現間隔);
+}
+
+流星出現();
 
 
 // 🎛️設定の初期値
@@ -486,275 +822,6 @@ function 操作環境の判定() {
         操作一覧2.forEach(要素 => { 要素.textContent = '(もしくはキータッチ⌨)'; });
     }
 };
-
-
-// 🎛️表示範囲の絞り込み（開発用）
-
-// ▫️表示範囲の更新と保存
-
-function 表示範囲更新() {
-    const 入力上 = document.getElementById('非表示上');
-    const 入力下 = document.getElementById('非表示下');
-    if (!入力上 || !入力下) return;
-
-    const 値上 = 入力上.value;
-    const 値下 = 入力下.value;
-
-    if (値上 !== '') {
-        localStorage.setItem('preview_from', 値上); // ブラウザに設定値を保存
-    } else {
-        localStorage.removeItem('preview_from');    // 空文字の場合は削除
-    }
-
-    if (値下 !== '') {
-        localStorage.setItem('preview_to', 値下);
-    } else {
-        localStorage.removeItem('preview_to');
-    }
-
-    表示制御(値上, 値下);
-}
-
-// ▫️表示・非表示の切り替え
-
-function 表示制御(値上, 値下) {
-    const 上数値 = parseInt(値上, 10);
-    const 下数値 = parseInt(値下, 10);
-
-    const 上あり = !isNaN(上数値);
-    const 下あり = !isNaN(下数値);
-
-    const セリフ一覧 = document.querySelectorAll('.対話枠 > div');
-    const 総数 = セリフ一覧.length;
-
-    let 開始位置 = 1;
-    let 終了位置 = 総数;
-
-    if (上あり && 下あり) { // フォームの入力状況に応じた範囲判定
-        開始位置 = Math.min(上数値, 下数値);
-        終了位置 = Math.max(上数値, 下数値);
-    } else if (上あり) {
-        開始位置 = 上数値;
-        終了位置 = 上数値;
-    } else if (下あり) {
-        開始位置 = 下数値;
-        終了位置 = 下数値;
-    }
-
-    const 絞り込み有効 = 上あり || 下あり;
-
-    セリフ一覧.forEach((el, index) => { // 範囲の制御
-        const 番号 = index + 1;
-        if (番号 >= 開始位置 && 番号 <= 終了位置) {
-            el.style.display = '';
-
-            if (絞り込み有効 && 番号 === 開始位置) { // 絞り込み表示中、かつ「表示範囲の先頭」の場合のみ margin-top を補正
-                el.style.marginTop = '0px';
-            } else {
-                el.style.marginTop = ''; // 通常時のCSSに戻す
-            }
-        } else {
-            el.style.display = 'none';
-            el.style.marginTop = '';     // 非表示時は元に戻す
-        }
-    });
-
-    // 入力が1つでもあればメインコンテンツより上は隠す
-    const トップコンテンツ = document.querySelectorAll('main > :not(.対話枠):not(.初期略):not(.宇宙レイヤ), #ロゴ');
-
-    トップコンテンツ.forEach(el => {
-        if (絞り込み有効) {
-            el.style.display = 'none';
-        } else {
-            el.style.display = '';
-        }
-    });
-}
-
-// ▫️ページ読み込み時の復元
-
-let 表示遅延タイマ = null;
-
-function 表示範囲の初期化() {
-    const 入力上 = document.getElementById('非表示上');
-    const 入力下 = document.getElementById('非表示下');
-
-    if (入力上 && 入力下) {
-        const 保存上 = localStorage.getItem('preview_from') || ''; // 保存された値があれば復元
-        const 保存下 = localStorage.getItem('preview_to')   || '';
-
-        入力上.value = 保存上;
-        入力下.value = 保存下;
-
-        表示制御(保存上, 保存下); // 復元された値で初回表示を切り替え
-
-        const 遅延付きページ更新 = () => {
-            clearTimeout(表示遅延タイマ);
-            表示遅延タイマ = setTimeout(() => {
-                if (入力上.value !== '') localStorage.setItem('preview_from', 入力上.value);
-                else localStorage.removeItem('preview_from');
-
-                if (入力下.value !== '') localStorage.setItem('preview_to', 入力下.value);
-                else localStorage.removeItem('preview_to');
-
-                location.reload();
-            }, 1000); // 1秒入力が止まったら実行
-        };
-
-        入力上.addEventListener('input', 遅延付きページ更新);
-        入力下.addEventListener('input', 遅延付きページ更新);
-    }
-};
-
-// ▫️範囲のリセット
-
-function 範囲リセット() {
-    const 入力上 = document.getElementById('非表示上');
-    const 入力下 = document.getElementById('非表示下');
-    if (入力上) 入力上.value = '';
-    if (入力下) 入力下.value = '';
-
-    localStorage.removeItem('preview_from');
-    localStorage.removeItem('preview_to');
-
-    location.reload();
-}
-
-// ▫️独自スピンボタンによる数値変更
-
-function 数値変更(入力欄, 増減値) {
-    const 入力値 = document.getElementById(入力欄);
-    if (!入力値) return;
-
-    const セリフ一覧 = document.querySelectorAll('.対話枠 > div');
-    const 総数 = セリフ一覧.length;
-
-    let 現在値 = parseInt(入力値.value, 10);
-
-    if (isNaN(現在値)) { // 空欄時に▲▼を押したら最大値からスタート
-        現在値 = 総数;
-    } else {
-        現在値 += 増減値;
-    }
-
-    if (現在値 < 1) 現在値 = 1; // 1未満にはならず、最大セリフ数を超えない
-    if (総数 > 0 && 現在値 > 総数) 現在値 = 総数;
-
-    入力値.value = 現在値;
-
-    const 入力上 = document.getElementById('非表示上');
-    const 入力下 = document.getElementById('非表示下');
-    if (入力上 && 入力上.value !== '') localStorage.setItem('preview_from', 入力上.value);
-    if (入力下 && 入力下.value !== '') localStorage.setItem('preview_to'  , 入力下.value);
-
-    location.reload();
-}
-
-
-// 🎛️スクロールによる画面内出現の監視 (▼クラス)
-
-const ページ開始時刻 = performance.now(); // キャラの画面内登場の監視と共用
-const body要素       = document.body;
-
-const 開発用フラグ   = localStorage.getItem('preview_from') !== null || localStorage.getItem('preview_to') !== null;
-const 出現指定時間   = body要素 ? parseInt(body要素.dataset["出現"], 10) : NaN;
-const 指定出現時間   = !isNaN(出現指定時間) ? 出現指定時間 : 0; // 指定時間がない場合は即出現
-const 出現基準時間   = 開発用フラグ ? 0 : 指定出現時間;         // 開発モード中も即出現
-
-const 出現閾値既定値 = 1;         // data-閾値 (threshold) 既定値
-const 出現マップ     = new Map(); // 監視対象要素 → .再生 を付与する要素の配列
-const 出現監視一覧   = new Map(); // threshold値 → IntersectionObserver（同じ閾値は1つに共有）
-
-function 出現実行(要素) {
-    要素.classList.add('再生');
-
-    if (!初回タップ済み || !スイッチ登場アニメ) return; // 未タップか登場アニメOFFなら登場効果音はスキップ
-
-    const 対象要素 = 要素.matches('[data-効音]') ? 要素 : 要素.querySelector('[data-効音]'); // 効果音が指定されているなら再生
-    if (対象要素 && 対象要素.dataset["効音"]) {
-        const パス     = 対象要素.dataset["効音"];
-        const 音量倍率 = parseFloat(対象要素.dataset["音量"] || '1'); // data-音量 未設定時は 1
-        const 待機秒   = parseFloat(対象要素.dataset["待機"] || '0'); // data-待機 未設定時は 0
-
-        if (待機秒 > 0) {
-            const アニメ速度倍率 = アニメ速度取得();
-            const 遅延ms = (待機秒 * 1000) / アニメ速度倍率; // アニメ速度に追従して変動
-            setTimeout(() => {
-                if (typeof 効果音再生 === 'function') 効果音再生(パス, 音量倍率);
-            }, 遅延ms);
-        } else {
-            if (typeof 効果音再生 === 'function') 効果音再生(パス, 音量倍率);
-        }
-    }
-}
-
-function アニメ速度取得() {
-    const 計算値 = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--動速'));
-    return (isNaN(計算値) || 計算値 <= 0) ? 1 : 計算値;
-}
- 
-function 出現交差時(項目一覧, 監視) {
-    項目一覧.forEach((項目) => {
-        if (!項目.isIntersecting) return;
-        監視.unobserve(項目.target); // 一度再生したら監視終了
-
-        const 対象一覧 = 出現マップ.get(項目.target) || [項目.target];
-        const 経過時刻 = performance.now() - ページ開始時刻;
-        const 現在倍率 = アニメ速度取得();
-        const 再生時刻 = 出現基準時間 / 現在倍率;
-        const 残り時刻 = 再生時刻 - 経過時刻;
-        const 再生実行 = () => 対象一覧.forEach(出現実行);
-
-        if (残り時刻 > 0) {
-            setTimeout(再生実行, 残り時刻);
-        } else {
-            再生実行();
-        }
-    });
-}
-
-function 出現監視取得(閾値) {
-    if (!出現監視一覧.has(閾値)) {
-        const 監視 = new IntersectionObserver(
-            (項目一覧) => 出現交差時(項目一覧, 監視),
-            { threshold: 閾値 }
-        );
-        出現監視一覧.set(閾値, 監視);
-    }
-    return 出現監視一覧.get(閾値);
-}
-
-document.querySelectorAll('.▼').forEach((要素) => {
-    const 親要素監視系 = 要素.classList.contains('横滑') || 要素.classList.contains('拡大') || 要素.classList.contains('半転'); // 初期配置が本配置と異なり、threshold 計算不能な要素
-    const 監視対象    = 親要素監視系 ? 要素.parentElement : 要素;
-    const 指定閾値    = parseFloat(要素.dataset["閾値"]);
-    const 閾値        = Number.isNaN(指定閾値) ? 出現閾値既定値 : 指定閾値;
-    const 監視        = 出現監視取得(閾値);
-
-    if (!出現マップ.has(監視対象)) {
-        出現マップ.set(監視対象, []);
-        監視.observe(監視対象);
-    }
-    出現マップ.get(監視対象).push(要素);
-});
-
-
-// 🎛️スクロールによる画面外退去の監視 (追従消滅クラス)
-
-const 画面外消去監視 = new IntersectionObserver((項目一覧, 監視) => {
-    項目一覧.forEach((項目) => {
-        if (!項目.isIntersecting && 項目.boundingClientRect.top < 0) { // 画面外、かつY座標が画面上部より上
-            監視.unobserve(項目.target); // 監視解除
-            項目.target.remove();        // DOMとメモリから完全消去
-        }
-    });
-}, {
-    threshold: 0 // 画面上部に消えた瞬間
-});
-
-document.querySelectorAll('.追従消滅').forEach((要素) => {
-    画面外消去監視.observe(要素);
-});
 
 
 // 🎛️キャラ一覧
@@ -1204,211 +1271,164 @@ function セリフ表示(エリア, 完了コールバック) {
 }
 
 
-// 🎛️ Web Audio API 初期化 と ユーザー操作による起動
+// 🎛️表示範囲の絞り込み（開発用）
 
-const 音声コンテキスト = new (window.AudioContext || window.webkitAudioContext)();
+// ▫️表示範囲の更新と保存
 
-let 初回タップ済み = false;
+function 表示範囲更新() {
+    const 入力上 = document.getElementById('非表示上');
+    const 入力下 = document.getElementById('非表示下');
+    if (!入力上 || !入力下) return;
 
-function 音声状態の判定(初回タップ = false) {
-    const 入力_ボイス音量 = document.getElementById('ボイス音量');
-    const 入力_効果音量   = document.getElementById('効果音量');
-    const 音量項目一覧    = [入力_ボイス音量, 入力_効果音量].filter(Boolean);
+    const 値上 = 入力上.value;
+    const 値下 = 入力下.value;
 
-    if (音声コンテキスト.state === 'running') {
-        初回タップ済み = true;
-        
-        document.querySelectorAll('.未タップ').forEach(要素 => 要素.style.display = 'none');
-        document.querySelectorAll('.タップ済').forEach(要素 => 要素.style.display = 'block'); // 表示切替
-        
-        音量項目一覧.forEach(入力 => {
-            const 親項目 = 入力.closest('.設定項目');
-            if (親項目) 親項目.classList.remove('無効');
-        });
+    if (値上 !== '') {
+        localStorage.setItem('preview_from', 値上); // ブラウザに設定値を保存
+    } else {
+        localStorage.removeItem('preview_from');    // 空文字の場合は削除
+    }
 
-        if (初回タップ) {
-            if (typeof 効果音再生 === 'function') 効果音再生('https://kimuko11.github.io/unich/se/button_m.mp3');
+    if (値下 !== '') {
+        localStorage.setItem('preview_to', 値下);
+    } else {
+        localStorage.removeItem('preview_to');
+    }
 
-            const 音声状態 = document.querySelector('#音声状態'); // 🔊ON 表示
-            if (音声状態) {
-                音声状態.classList.remove('出現→消滅');
-                void 音声状態.offsetWidth; 
-                音声状態.style.setProperty('--待機', '0s');
-                音声状態.classList.add('出現→消滅');
+    表示制御(値上, 値下);
+}
+
+// ▫️表示・非表示の切り替え
+
+function 表示制御(値上, 値下) {
+    const 上数値 = parseInt(値上, 10);
+    const 下数値 = parseInt(値下, 10);
+
+    const 上あり = !isNaN(上数値);
+    const 下あり = !isNaN(下数値);
+
+    const セリフ一覧 = document.querySelectorAll('.対話枠 > div');
+    const 総数 = セリフ一覧.length;
+
+    let 開始位置 = 1;
+    let 終了位置 = 総数;
+
+    if (上あり && 下あり) { // フォームの入力状況に応じた範囲判定
+        開始位置 = Math.min(上数値, 下数値);
+        終了位置 = Math.max(上数値, 下数値);
+    } else if (上あり) {
+        開始位置 = 上数値;
+        終了位置 = 上数値;
+    } else if (下あり) {
+        開始位置 = 下数値;
+        終了位置 = 下数値;
+    }
+
+    const 絞り込み有効 = 上あり || 下あり;
+
+    セリフ一覧.forEach((el, index) => { // 範囲の制御
+        const 番号 = index + 1;
+        if (番号 >= 開始位置 && 番号 <= 終了位置) {
+            el.style.display = '';
+
+            if (絞り込み有効 && 番号 === 開始位置) { // 絞り込み表示中、かつ「表示範囲の先頭」の場合のみ margin-top を補正
+                el.style.marginTop = '0px';
+            } else {
+                el.style.marginTop = ''; // 通常時のCSSに戻す
             }
-        }
-
-        document.removeEventListener('click',   音声解除);
-        document.removeEventListener('keydown', 音声解除);
-    } else {
-        音量項目一覧.forEach(入力 => { // 未タップ
-            const 親項目 = 入力.closest('.設定項目');
-            if (親項目) 親項目.classList.add('無効');
-        });
-    }
-}
-
-function 音声解除() {
-    音声コンテキスト.resume().then(() => {
-        音声状態の判定(true);
-    }).catch(() => {}); // 失敗したら次の操作で再挑戦
-}
-
-document.addEventListener('click',   音声解除);
-document.addEventListener('keydown', 音声解除);
-
-function 音声再生可能() { // 再生してよい状態かの一括判定
-    return 初回タップ済み && 音声コンテキスト.state === 'running';
-}
-
-
-// 🎛️ボイス
-
-// ▫️事前デコードとキャッシュ化
-
-const ボイス一覧 = {
-    ドク: 'https://kimuko11.github.io/unich/se/doc.mp3',
-    ユニ: 'https://kimuko11.github.io/unich/se/uni.mp3',
-    第三: 'https://kimuko11.github.io/unich/se/oth.mp3'
-};
-
-const ボイスキャッシュ = {};
-
-Object.entries(ボイス一覧).forEach(([キャラ, パス]) => {
-    ボイス読み込み(キャラ, パス);
-});
-
-async function ボイス読み込み(キャラ, パス) {
-    try {
-        const 応答     = await fetch(パス);
-        const 生データ = await 応答.arrayBuffer();
-        ボイスキャッシュ[キャラ] = await 音声コンテキスト.decodeAudioData(生データ);
-    } catch (エラー) {
-        console.warn(`ボイス読み込み失敗: ${キャラ}`, エラー);
-    }
-}
-
-// ▫️ボイス再生
-
-function ボイス再生(キャラ, 変動率 = 0.02, 音量倍率 = 1) {
-    if (!音声再生可能() || ボイス音量 <= 0) return; // 音声再生不可、もしくは音量0なら再生スキップ
-
-    const バッファ = ボイスキャッシュ[キャラ];
-    if (!バッファ) return; // デコード未完了ならスキップ
-
-    const 再生ノード = 音声コンテキスト.createBufferSource();
-    const 音量ノード = 音声コンテキスト.createGain();
-
-    再生ノード.buffer = バッファ;
-
-    const ピッチ揺らぎ = (1 - 変動率) + Math.random() * (変動率 * 2);   // 感情に応じたピッチ揺らぎ
-    再生ノード.playbackRate.value = ピッチ揺らぎ;
-
-    const 音量揺らぎ   = (0.9 + 変動率) + Math.random() * (変動率 * 2); // 感情に応じた音量微増と揺らぎ
-    const 最終音量 = ボイス音量 * 音量揺らぎ * 音量倍率;
-    const 適用音量 = Math.min(Math.max(最終音量, 0), 1);  // 0.0～1.0 の範囲に収める
-    音量ノード.gain.setValueAtTime(適用音量, 音声コンテキスト.currentTime);
-
-    再生ノード.connect(音量ノード).connect(音声コンテキスト.destination);
-    再生ノード.start(0);
-}
-
-
-// 🎛️効果音
-
-// ▫️事前デコードとキャッシュ化
-
-const 効果音キャッシュ = {};
-
-function 効果音キャッシュ化() {
-    const 全効果音 = document.querySelectorAll('[data-効音]'); // DOM上の data-効音 を全て読み込む
-
-    const 効果音一覧 = new Set(); // 重複読み込みを防ぐため
-    全効果音.forEach(要素 => {
-        if (要素.dataset["効音"]) {
-            効果音一覧.add(要素.dataset["効音"]);
+        } else {
+            el.style.display = 'none';
+            el.style.marginTop = '';     // 非表示時は元に戻す
         }
     });
 
-    効果音一覧.add('https://kimuko11.github.io/unich/se/ryusei_s.mp3'); // 見出しのSE
-    効果音一覧.add('https://kimuko11.github.io/unich/se/button_m.mp3'); // 音声ONのSE
-    効果音一覧.add('https://kimuko11.github.io/unich/se/slide_h.mp3');  // スライド登場のSE
-    効果音一覧.add('https://kimuko11.github.io/unich/se/slide_m.mp3');
-    効果音一覧.add('https://kimuko11.github.io/unich/se/slide_l.mp3');
+    // 入力が1つでもあればメインコンテンツより上は隠す
+    const トップコンテンツ = document.querySelectorAll('main > :not(.対話枠):not(.初期略):not(.宇宙レイヤ), #ロゴ');
 
-    効果音一覧.forEach(パス => {
-        if (typeof 効果音読み込み === 'function') {
-            効果音読み込み(パス);
+    トップコンテンツ.forEach(el => {
+        if (絞り込み有効) {
+            el.style.display = 'none';
+        } else {
+            el.style.display = '';
         }
     });
+}
+
+// ▫️ページ読み込み時の復元
+
+let 表示遅延タイマ = null;
+
+function 表示範囲の初期化() {
+    const 入力上 = document.getElementById('非表示上');
+    const 入力下 = document.getElementById('非表示下');
+
+    if (入力上 && 入力下) {
+        const 保存上 = localStorage.getItem('preview_from') || ''; // 保存された値があれば復元
+        const 保存下 = localStorage.getItem('preview_to')   || '';
+
+        入力上.value = 保存上;
+        入力下.value = 保存下;
+
+        表示制御(保存上, 保存下); // 復元された値で初回表示を切り替え
+
+        const 遅延付きページ更新 = () => {
+            clearTimeout(表示遅延タイマ);
+            表示遅延タイマ = setTimeout(() => {
+                if (入力上.value !== '') localStorage.setItem('preview_from', 入力上.value);
+                else localStorage.removeItem('preview_from');
+
+                if (入力下.value !== '') localStorage.setItem('preview_to', 入力下.value);
+                else localStorage.removeItem('preview_to');
+
+                location.reload();
+            }, 1000); // 1秒入力が止まったら実行
+        };
+
+        入力上.addEventListener('input', 遅延付きページ更新);
+        入力下.addEventListener('input', 遅延付きページ更新);
+    }
 };
 
-async function 効果音読み込み(パス) {
-    try {
-        const 応答     = await fetch(パス);
-        const 生データ = await 応答.arrayBuffer();
-        効果音キャッシュ[パス] = await 音声コンテキスト.decodeAudioData(生データ);
-    } catch (エラー) {
-        console.warn(`効果音読み込み失敗: ${パス}`, エラー);
-    }
+// ▫️範囲のリセット
+
+function 範囲リセット() {
+    const 入力上 = document.getElementById('非表示上');
+    const 入力下 = document.getElementById('非表示下');
+    if (入力上) 入力上.value = '';
+    if (入力下) 入力下.value = '';
+
+    localStorage.removeItem('preview_from');
+    localStorage.removeItem('preview_to');
+
+    location.reload();
 }
 
-// ▫️効果音再生
+// ▫️独自スピンボタンによる数値変更
 
-function 効果音再生(パス, 音量倍率 = 1) {
-    if (!音声再生可能() || !パス || 効果音量 <= 0) return;
+function 数値変更(入力欄, 増減値) {
+    const 入力値 = document.getElementById(入力欄);
+    if (!入力値) return;
 
-    const バッファ = 効果音キャッシュ[パス];
-    if (!バッファ || !(バッファ instanceof AudioBuffer)) {
-        setTimeout(() => 効果音再生(パス, 音量倍率), 100); // 読み込み待ちのリトライ
-        return;
-    }
+    const セリフ一覧 = document.querySelectorAll('.対話枠 > div');
+    const 総数 = セリフ一覧.length;
 
-    const 再生ノード = 音声コンテキスト.createBufferSource();
-    const 音量ノード = 音声コンテキスト.createGain();
+    let 現在値 = parseInt(入力値.value, 10);
 
-    再生ノード.buffer = バッファ;
-
-    const 最終音量 = 効果音量 * 音量倍率;
-    const 適用音量 = Math.min(Math.max(最終音量, 0), 1);
-    音量ノード.gain.setValueAtTime(適用音量, 音声コンテキスト.currentTime);
-
-    再生ノード.connect(音量ノード).connect(音声コンテキスト.destination);
-    再生ノード.start(0);
-}
-
-
-// 🎛️流星の呼び出し
-
-const 流星レイヤ = document.querySelector('.宇宙レイヤ');
-
-function 流星作成() {
-    const 流星 = document.createElement('div');
-    流星.classList.add('流星');
-
-    const 反転 = Math.random() < 0.5;
-
-    if (反転) {
-        流星.classList.add('反転');
-        流星.style.left = `${Math.random() * window.innerWidth  * 0.5}px`; // 画面左から出現
-        流星.style.top  = `${Math.random() * window.innerHeight * 0.8}px`;
+    if (isNaN(現在値)) { // 空欄時に▲▼を押したら最大値からスタート
+        現在値 = 総数;
     } else {
-        流星.style.left = `${Math.random() * window.innerWidth  * 0.5 + window.innerWidth * 0.5}px`; // 画面右から出現
-        流星.style.top  = `${Math.random() * window.innerHeight * 0.8}px`;
+        現在値 += 増減値;
     }
 
-    流星レイヤ.appendChild(流星);
+    if (現在値 < 1) 現在値 = 1; // 1未満にはならず、最大セリフ数を超えない
+    if (総数 > 0 && 現在値 > 総数) 現在値 = 総数;
 
-    setTimeout(() => { 流星.remove(); }, 1000); // 1秒で消去
+    入力値.value = 現在値;
+
+    const 入力上 = document.getElementById('非表示上');
+    const 入力下 = document.getElementById('非表示下');
+    if (入力上 && 入力上.value !== '') localStorage.setItem('preview_from', 入力上.value);
+    if (入力下 && 入力下.value !== '') localStorage.setItem('preview_to'  , 入力下.value);
+
+    location.reload();
 }
-
-function 流星出現() {
-    const 出現間隔 = Math.random() * 59000 + 1000; // 1～60秒に1回出現
-
-    setTimeout(() => {
-        流星作成();
-        流星出現();
-    }, 出現間隔);
-}
-
-流星出現();
