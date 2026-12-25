@@ -363,14 +363,14 @@ function 視差背景の計算() {
     const 画面縦幅 = window.innerHeight;
     const 全体縦幅 = document.documentElement.scrollHeight;
     const 最大距離 = Math.max(0, 全体縦幅 - 画面縦幅);
-    const 速度率   = 0.02;
-    const 遠景移動 = Math.round(最大距離 * 速度率); // 例：最大距離が 1000px の場合、遠景は -20px 移動
+    const 速度倍率 = 0.04;
+    const 遠景移動 = Math.round(最大距離 * 速度倍率); // 例：最大距離が 1000px の場合、遠景は -40px 移動
     const 視差速度 = -遠景移動;
     const 近景移動 = 遠景移動 * 9;
-    const ずれ幅   = 画面縦幅 + 近景移動 + 100;     // 背景が途切れないための高さ + 100pxの余裕
+    const ずれ縦幅 = 画面縦幅 + 近景移動 + 100;       // 背景が途切れないための高さ + 100pxの余裕
 
     document.documentElement.style.setProperty('--視差速度', `${視差速度}px`);
-    document.documentElement.style.setProperty('--ずれ幅',   `${ずれ幅}px`  );
+    document.documentElement.style.setProperty('--ずれ縦幅', `${ずれ縦幅}px`);
 }
 
 

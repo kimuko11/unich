@@ -16,7 +16,7 @@ main {
     left:     0;
 
     width:  100%;
-    height: var(--ずれ幅, 150vh); /* スクロールしてズレる余白 */
+    height: var(--ずれ縦幅, 300vh); /* スクロールしてズレる余白 */
 
     pointer-events: none;
 }
@@ -73,15 +73,15 @@ main {
 
 @keyframes 遠景の動き {
     from { translate: 0 0; }
-    to   { translate: 0      var(--視差速度, -100px); }      /* 低速 */
+    to   { translate: 0      var(--視差速度, -200px); }      /* 低速 */
 }
 @keyframes 中景の動き {
     from { translate: 0 0; }
-    to   { translate: 0 calc(var(--視差速度, -100px) * 3); } /* 中速 */
+    to   { translate: 0 calc(var(--視差速度, -200px) * 3); } /* 中速 */
 }
 @keyframes 近景の動き {
     from { translate: 0 0; }
-    to   { translate: 0 calc(var(--視差速度, -100px) * 9); } /* 高速 */
+    to   { translate: 0 calc(var(--視差速度, -200px) * 9); } /* 高速 */
 }
 
 

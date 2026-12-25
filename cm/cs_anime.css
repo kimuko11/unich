@@ -153,21 +153,19 @@ body.即時 .星群 { animation-play-state: running; }
 /* 🔹Mix */
 
 .出現拡大 { /* ▶️1️⃣  透過から不透過(--出現) ゼロから原型(--拡大) 同時 */
-    --時間1: 1s;
     opacity: 0;
     scale:   0;
     transform-origin: var(--起点, center);
-    animation: forwards  拡大 var(--時間_1, 1s) var(--待機_1, 0s) ease-in-out,
-               forwards  出現 var(--時間_1, 1s) var(--待機_1, 0s) ease-in-out;
+    animation: forwards  拡大 var(--時間_1, 1s) var(--待機_1, 0s) var(--動き, cubic-bezier(0.175, 0.885, 0.32, 1.275)),
+               forwards  出現 var(--時間_1, 1s) var(--待機_1, 0s) var(--動き, cubic-bezier(0.175, 0.885, 0.32, 1.275));
 }
 
 .出現拡大→点滅 { /* ▶️1️⃣, ▶️🔁♾️  透過から不透過(--出現) ゼロから原型(--拡大) 同時、透過(--消滅)、--不透過(--出現)を繰り返す */
-    --時間1: 1s;
     opacity: 0;
     scale:   0;
     transform-origin: var(--起点, center);
-    animation: forwards  拡大 var(--時間_1, 1s) var(--待機_1, 0s) ease-in-out,
-               forwards  出現 var(--時間_1, 1s) var(--待機_1, 0s) ease-in-out,
+    animation: forwards  拡大 var(--時間_1, 1s) var(--待機_1, 0s) var(--動き, cubic-bezier(0.175, 0.885, 0.32, 1.275)),
+               forwards  出現 var(--時間_1, 1s) var(--待機_1, 0s) var(--動き, cubic-bezier(0.175, 0.885, 0.32, 1.275)),
                alternate 消滅 var(--時間_2, 1s) var(--待機_2, 1s) ease-in-out infinite;
 }
 

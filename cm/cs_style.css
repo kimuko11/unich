@@ -107,14 +107,17 @@ a:hover { color: white; }
 p {
     position: relative;
 
-    margin:  0 auto 5vh; /* 中央揃え、bottom のみ画面縦幅の 5% (1～3rem相当) */
-    padding: 0 1rem;     /* 左右余白 */
+    margin:  0 auto;
+    padding: 0 1rem 5vh; /* 左右に 1rem、下に画面縦幅の 5% (1～3rem相当) の余白 */
 
     max-width: 600px;
 
     line-height: 1.75;   /* 文字のみコンテンツは行間を 0.25 広めに */
 }
-.文章 p { margin-bottom: 10vh; } /* .文章 内 p の bottom 縦幅 10% */
+.文章 p { 
+    --文■: 25vh;
+    padding-bottom: var(--文■, 25vh); /* .文章 内 p は bottom 縦幅 25% に増量 */
+}
 
 
 /* #️⃣画像枠 */
@@ -135,7 +138,11 @@ p {
 .小画 { width: calc(30% + var(--画寸, 4) * 2%); } /* 画面横幅の 41～50% */
 .大画 { max-width: 600px; }
 
-.間画 { --時間: 3s; --出現: 0.4; --消滅: 0.2; }
+.間画 {
+    --時間: 3s; --出現: 0.4; --消滅: 0.2; /* 透過率 40～20% の間、3秒間隔で点滅 */
+    margin-top:    -10vh;
+    padding-bottom: 20vh;
+}
 
 
 /* #️⃣配置 */
@@ -254,7 +261,7 @@ p b, p em {
     font-weight: 900;
 
     color:      transparent;
-    background: linear-gradient(180deg, gold, darkorange);
+    background: linear-gradient(180deg, yellow, darkorange);
     -webkit-background-clip: text;
     background-clip:         text;
 
