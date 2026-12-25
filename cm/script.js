@@ -356,43 +356,32 @@ document.querySelectorAll('.追従消滅').forEach((要素) => {
 
 // 🎛️宇宙視差背景の計算
 
-// 前回のウィンドウ横幅を記憶しておく変数
-let lastWindowWidth = window.innerWidth;
+let 画面横幅 = window.innerWidth;
 
-function updateParallaxVars() {
-  const viewportHeight = window.innerHeight;
-  const pageHeight = document.documentElement.scrollHeight;
-  const maxScroll = Math.max(0, pageHeight - viewportHeight);
+function 視差背景の計算() {
+    const 画面縦幅 = window.innerHeight;
+    const 全体縦幅 = document.documentElement.scrollHeight;
+    const 最大距離 = Math.max(0, 全体縦幅 - 画面縦幅);
+    const 速度倍率 = 0.04;
+    const 遠景移動 = Math.round(最大距離 * 速度倍率); // 例：最大距離が 1000px の場合、遠景は -40px 移動
+    const 視差速度 = -遠景移動;
+    const 近景移動 = 遠景移動 * 9;
+    const ずれ縦幅 = 画面縦幅 + 近景移動 + 100;       // 背景が途切れないための高さ + 100pxの余裕
 
-  const baseRatio = 0.04;
-  const baseSpeedPx = Math.round(maxScroll * baseRatio);
-  const speedVar = -baseSpeedPx;
-
-  const nearMoveDistance = baseSpeedPx * 9;
-  // スマホのバーが引っ込んで画面が少し広くなっても下端が切れないよう、
-  // 余裕（+100）を少し多めの +200 にしておくとさらに盤石です！
-  const layerHeightPx = viewportHeight + nearMoveDistance + 200;
-
-  const root = document.documentElement;
-  root.style.setProperty('--視差速度', `${speedVar}px`);
-  root.style.setProperty('--ずれ縦幅', `${layerHeightPx}px`);
+    document.documentElement.style.setProperty('--視差速度', `${視差速度}px`);
+    document.documentElement.style.setProperty('--ずれ縦幅', `${ずれ縦幅}px`);
 }
 
-// 1. ページ読み込み完了時は無条件で実行
-window.addEventListener('load', () => {
-  lastWindowWidth = window.innerWidth;
-  updateParallaxVars();
+window.addEventListener('load', () => { // ページ読み込み完了 (DOMContentLoadedより完全読み込み)
+    画面横幅 = window.innerWidth;
+    視差背景の計算();
 });
 
-// 2. リサイズ時は「横幅が変わったときだけ」再計算する
 window.addEventListener('resize', () => {
-  if (window.innerWidth === lastWindowWidth) {
-    // 横幅が同じ＝スマホのアドレスバーの出入り等なので何もしない
-    return;
-  }
-  // 横幅が変わったら記憶を更新して再計算
-  lastWindowWidth = window.innerWidth;
-  updateParallaxVars();
+    if (window.innerWidth === 画面横幅) return; // リサイズ時、画面横幅が前回と同じなら何もしない (モバイルバーの出入りで再計算させない)
+
+    画面横幅 = window.innerWidth;
+    視差背景の計算();
 });
 
 
