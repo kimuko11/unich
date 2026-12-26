@@ -859,14 +859,14 @@ function 種別取得(エリア) {
 
 // 🎛️キャラの画面内登場の監視
 
-// ▫️threshold (デフォ 1) をふきだし100文字超過から20文字ごとに 0.05 減算
+// ▫️threshold (デフォ 1) をふきだし200文字超過から20文字ごとに 0.05 減算
 
 function 閾値計算(エリア) {
     const ふきだし = エリア.querySelector('.💬');
     if (!ふきだし) return 1;
 
     const 文字数    = ふきだし.textContent.trim().length;
-    const 基準文字数 = 100;
+    const 基準文字数 = 200;
     const 一行文字数 = 20;
 
     if (文字数 <= 基準文字数) {

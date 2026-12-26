@@ -261,7 +261,7 @@ p b, p em {
     font-weight: 900;
 
     color:      transparent;
-    background: linear-gradient(180deg, yellow, darkorange);
+    background: linear-gradient(180deg, gold, white 49%, silver 53%, goldenrod 60%, gold 75%);
     -webkit-background-clip: text;
     background-clip:         text;
 
@@ -272,7 +272,7 @@ p b, p em {
 
 .小見出 {
     color:      transparent;
-    background: linear-gradient(180deg, aqua 33%, yellow);
+    background: linear-gradient(180deg, seashell, gold, darkorange);
     -webkit-background-clip: text;
     background-clip:         text;
 
