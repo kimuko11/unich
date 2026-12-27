@@ -263,11 +263,11 @@
 
 /* #️⃣文字送り（1文字ずつフェードイン） */
 
-.文字 {
+.文字, .ルビ {
     opacity:    0;
     transition: opacity 0.15s ease-out;
 }
-.文字.済 { opacity: 1; }
+.文字.済, .ルビ.済 { opacity: 1; }
 
 
 /* #️⃣ト書き */

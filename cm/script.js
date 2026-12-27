@@ -1168,6 +1168,13 @@ function 文字分解(要素) {
                     return;
                 }
 
+                if (子ノード.tagName === 'RT') {
+                    const 複製ルビ = 子ノード.cloneNode(true);
+                    複製ルビ.classList.add('ルビ');
+                    複製先.appendChild(複製ルビ);
+                    return;
+                }
+
                 if (子ノード.tagName === 'BR') {
                     const 改行要素 = document.createElement('br');
                     [...子ノード.attributes].forEach((属性) => {
@@ -1244,6 +1251,12 @@ function セリフ表示(エリア, 完了コールバック) {
             for (let i = 現在位置; i < 文字一覧.length; i++) {
                 if (文字一覧[i].nodeType === Node.ELEMENT_NODE && 文字一覧[i].tagName === 'SPAN') {
                     文字一覧[i].classList.add('済');
+                    const ルビ親 = 文字一覧[i].closest('ruby');
+                    if (ルビ親) {
+                        ルビ親.querySelectorAll('rt').forEach((ルビ要素) => {
+                            ルビ要素.classList.add('済');
+                        });
+                    }
                 }
             }
             if (!モノローグ) 口元アニメ終了(エリア);
@@ -1269,6 +1282,13 @@ function セリフ表示(エリア, 完了コールバック) {
                 次の遅延 = (設定速度ms * 速度倍率) * 改行タメ倍率;
             } else {
                 対象.classList.add('済'); // 通常の文字要素の場合
+
+                const ルビ親 = 対象.closest('ruby');
+                if (ルビ親) {
+                    ルビ親.querySelectorAll('rt').forEach((ルビ要素) => {
+                        ルビ要素.classList.add('済');
+                    });
+                }
 
                 const 文字速度倍率 = parseFloat(対象.dataset["速度"]);
                 const 有効速度倍率 = Number.isFinite(文字速度倍率) ? 速度倍率 * 文字速度倍率 : 速度倍率;
