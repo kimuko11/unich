@@ -23,7 +23,7 @@
         gap: 0 1vw;
     }
 
-    .題目#本配信 {
+    .題目#本放送 {
         grid-row:    1;
         grid-column: 1;
     }
@@ -31,7 +31,7 @@
         grid-row:    1;
         grid-column: 2;
     }
-    .題目#著作者 {
+    .題目#制作者 {
         grid-row:    2;
         grid-column: 1;
     }
@@ -51,7 +51,7 @@
         gap: 0 1vw;
     }
 
-    .題目#本配信 {
+    .題目#本放送 {
         grid-row:    1;
         grid-column: 1;
     }
@@ -59,13 +59,13 @@
         grid-row:    1;
         grid-column: 2;
     }
-    .題目#著作者 {
+    .題目#制作者 {
         grid-row:    1;
         grid-column: 3;
     }
 }
 
-#本配信, #番外編, #著作者 { scroll-margin-top: 80px; }
+#本放送, #番外編, #制作者 { scroll-margin-top: 80px; }
 
 /* 🔹リンク装飾 */
 

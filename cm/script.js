@@ -1,17 +1,17 @@
-// 🎛️ローディング・マスク
+// 🎛️ローディングマスク
 
-const 既定読み込みリスト = [
+const 標準画像読み込み = [
     'https://kimuko11.github.io/unich/im/bg_enkei.webp',
     'https://kimuko11.github.io/unich/im/bg_cyukei.webp',
     'https://kimuko11.github.io/unich/im/bg_kinkei.webp',
     'https://kimuko11.github.io/unich/im/seigun.webp',
-    'https://kimuko11.github.io/unich/im/ryusei_hidari.webp',
     'https://kimuko11.github.io/unich/im/logo.webp',
     'https://kimuko11.github.io/unich/im/logo_st.webp',
     'https://kimuko11.github.io/unich/im/radio_off.webp',
-    'https://kimuko11.github.io/unich/im/radio_on.webp'
+    'https://kimuko11.github.io/unich/im/radio_on.webp',
+    'https://kimuko11.github.io/unich/im/ryusei_hidari.webp'
 ];
-const 読み込みリスト = [...既定読み込みリスト, ...(window.追加読み込みリスト || [])];
+const 読み込みリスト = [...標準画像読み込み, ...(window.追加画像読み込み || [])];
 
 function プリロード(対象URL) {
     return new Promise((成功) => {
@@ -948,18 +948,18 @@ function 登場効果音(エリア) {
     if (エリア && エリア.classList.contains('激情')) {
         return {
             パス: 'https://kimuko11.github.io/unich/se/slide_h.mp3',
-            音量倍率: 0.6
+            音量倍率: 0.3
         };
     }
     if (エリア && エリア.classList.contains('感情')) {
         return {
             パス: 'https://kimuko11.github.io/unich/se/slide_m.mp3',
-            音量倍率: 0.5
+            音量倍率: 0.25
         };
     }
     return {
         パス: 'https://kimuko11.github.io/unich/se/slide_l.mp3',
-        音量倍率: 0.4
+        音量倍率: 0.2
     };
 }
 
@@ -1148,14 +1148,16 @@ function ニュートラル復帰(要素, プロパティ, 目標値, 秒数 = 0
 function 文字分解(要素) {
     const 文字一覧 = [];
 
-    function 走査(元ノード, 複製先) {
+    function 走査(元ノード, 複製先, 継承速度, 継承声量) {
         元ノード.childNodes.forEach((子ノード) => {
             if (子ノード.nodeType === Node.TEXT_NODE) {
                 const 整形文字 = 子ノード.textContent.replace(/\s+/g, ' ');
                 [...整形文字].forEach((文字) => {
                     const 文字span = document.createElement('span');
                     文字span.className   = '文字';
-                    文字span.textContent = 文字;
+                    文字span.textContent =  文字;
+                    if (継承速度 !== undefined) 文字span.dataset["速度"] = 継承速度;
+                    if (継承声量 !== undefined) 文字span.dataset["声量"] = 継承声量;
                     複製先.appendChild(文字span);
                     文字一覧.push(文字span);
                 });
@@ -1167,16 +1169,25 @@ function 文字分解(要素) {
                 }
 
                 if (子ノード.tagName === 'BR') {
-                    const brElem = document.createElement('br');
-                    複製先.appendChild(brElem);
-                    文字一覧.push(brElem); // 改行タグは配列の順番に組み込む
+                    const 改行要素 = document.createElement('br');
+                    [...子ノード.attributes].forEach((属性) => {
+                        改行要素.setAttribute(属性.name, 属性.value);
+                    });
+                    複製先.appendChild(改行要素);
+                    文字一覧.push(改行要素); // 改行タグは配列の順番に組み込む
                 } else {
                     const 複製要素 = document.createElement(子ノード.tagName);
                     [...子ノード.attributes].forEach((属性) => {
                         複製要素.setAttribute(属性.name, 属性.value);
                     });
                     複製先.appendChild(複製要素);
-                    走査(子ノード, 複製要素);
+                    const 次速度 = 子ノード.dataset && 子ノード.dataset["速度"] !== undefined
+                        ? 子ノード.dataset["速度"]
+                        : 継承速度;
+                    const 次声量 = 子ノード.dataset && 子ノード.dataset["声量"] !== undefined
+                        ? 子ノード.dataset["声量"]
+                        : 継承声量;
+                    走査(子ノード, 複製要素, 次速度, 次声量);
                 }
             }
         });
@@ -1184,7 +1195,7 @@ function 文字分解(要素) {
 
     const 元の内容 = 要素.cloneNode(true);
     要素.innerHTML = '';
-    走査(元の内容, 要素);
+    走査(元の内容, 要素, undefined, undefined);
     return 文字一覧;
 }
 
@@ -1252,16 +1263,24 @@ function セリフ表示(エリア, 完了コールバック) {
             const 対象 = 文字一覧[現在位置];
 
             if (対象.tagName === 'BR') {
-                const 改行タメ倍率 = 5; // 改行は〇文字相当のタメ時間
+                const 標準倍率     = 5; // 標準の改行タメ文字数
+                const 指定倍率     = parseFloat(対象.dataset["タメ"]);
+                const 改行タメ倍率 = Number.isFinite(指定倍率) ? 指定倍率 : 標準倍率;
                 次の遅延 = (設定速度ms * 速度倍率) * 改行タメ倍率;
             } else {
                 対象.classList.add('済'); // 通常の文字要素の場合
 
+                const 文字速度倍率 = parseFloat(対象.dataset["速度"]);
+                const 有効速度倍率 = Number.isFinite(文字速度倍率) ? 速度倍率 * 文字速度倍率 : 速度倍率;
+                次の遅延 = 設定速度ms * 有効速度倍率;
+
                 if (対象.textContent !== ' ') {
                     const 現在時刻 = performance.now();
                     if (現在時刻 - 前回発音時刻 >= 30) { // 前回の発音から30ms以上経過なら再生
-                        const 音量倍率 = parseFloat(ふきだし.dataset["声量"] || '1'); // data-声量 未設定時は 1
-                        ボイス再生(キャラ, ボイス変動率, 音量倍率);
+                        const 基準音量倍率 = parseFloat(ふきだし.dataset["声量"] || '1'); // data-声量 未設定時は 1
+                        const 文字声量倍率 = parseFloat(対象.dataset["声量"]);
+                        const 有効音量倍率 = Number.isFinite(文字声量倍率) ? 基準音量倍率 * 文字声量倍率 : 基準音量倍率;
+                        ボイス再生(キャラ, ボイス変動率, 有効音量倍率);
                         前回発音時刻 = 現在時刻;
                     }
                 }

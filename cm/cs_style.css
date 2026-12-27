@@ -272,7 +272,7 @@ p b, p em {
 
 .小見出 {
     color:      transparent;
-    background: linear-gradient(180deg, seashell, gold, darkorange);
+    background: linear-gradient(182deg, gold, darkorange);
     -webkit-background-clip: text;
     background-clip:         text;
 
