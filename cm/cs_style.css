@@ -20,6 +20,7 @@ body.消光 .白枠 { filter: url(#siro-waku); } /* 白枠は消さない */
 
 body.消光 .宇宙レイヤ,
 body.消光 .星群,
+body.消光 .見出文,
 body.消光 .ネオン {
     animation-play-state: paused; /* 瞬きだけでなく視差効果まで全停止 */
 }
@@ -259,7 +260,7 @@ p b, p em {
     word-break:  auto-phrase;
 
     color:      transparent;
-    background: linear-gradient(180deg, gold, white 49%, silver 53%, goldenrod 60%, gold 75%);
+    background: linear-gradient(180deg, gold, seashell 49%, silver 53%, goldenrod 60%, gold 75%);
     -webkit-background-clip: text;
     background-clip:         text;
 
