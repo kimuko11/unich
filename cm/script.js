@@ -891,7 +891,16 @@ const 画面外停止監視 = new IntersectionObserver((項目一覧) => {
         }
     });
 }, {
-    rootMargin: '100px 0px 100px 0px' // 上下に100px 感知の余裕
+    rootMargin: '-100px 0px -100px 0px' // 上下に100px 感知の余裕
+});
+
+const 停止監視対象一覧 = [ // 当初、停止・再開させるのはキャラアニメだけだったが、他のアニメにも適用
+    ...キャラ一覧,
+    ...document.querySelectorAll('.画面外停止') // アニメクラスと一緒に「画面外停止」クラスを付与すればOK
+];
+
+停止監視対象一覧.forEach((要素) => {
+    画面外停止監視.observe(要素);
 });
 
 // ▫️初回登場トリガー用 ＆ 常時監視の登録
@@ -927,7 +936,6 @@ const 登場基準時間 = 開発用フラグ ? 0 : 指定基準時間;         
     }, { threshold: 計算済threshold });
 
     個別監視.observe(エリア);
-    画面外停止監視.observe(エリア);
 });
 
 

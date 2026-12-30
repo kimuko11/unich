@@ -165,14 +165,14 @@ body.即時 .星群 { animation-play-state: running; }
 /* 🔹Filter */
 
 .見出文 { /* ▶️🔁♾️  輝き */
-    --時間1: 7s;
-    animation: alternate 見出文 var(--時間_1, 7s) var(--待機_1, 0s) linear infinite;
+    --時間1: 9s;
+    animation: alternate 見出文 var(--時間_1, 9s) var(--待機_1, 0s) linear infinite;
 }
 
 .ネオン { /* ▶️🔁♾️  発光色のローテーション */
-    --時間1: 7s;
+    --時間1: 5s;
     filter: drop-shadow(0 0 2px #F05);
-    animation: alternate ネオン var(--時間_1, 7s) var(--待機_1, 0s) linear infinite;
+    animation: alternate ネオン var(--時間_1, 5s) var(--待機_1, 0s) linear infinite;
 }
 
 
