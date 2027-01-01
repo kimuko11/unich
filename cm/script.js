@@ -1,36 +1,3 @@
-// 🎛️ローディングマスク
-
-const 標準画像読み込み = [
-    'https://kimuko11.github.io/unich/im/bg_enkei.webp',
-    'https://kimuko11.github.io/unich/im/bg_cyukei.webp',
-    'https://kimuko11.github.io/unich/im/bg_kinkei.webp',
-    'https://kimuko11.github.io/unich/im/seigun.webp',
-    'https://kimuko11.github.io/unich/im/logo.webp',
-    'https://kimuko11.github.io/unich/im/logo_st.webp',
-    'https://kimuko11.github.io/unich/im/radio_off.webp',
-    'https://kimuko11.github.io/unich/im/radio_on.webp',
-    'https://kimuko11.github.io/unich/im/ryusei_hidari.webp'
-];
-const 読み込みリスト = [...標準画像読み込み, ...(window.追加画像読み込み || [])];
-
-function プリロード(対象URL) {
-    return new Promise((成功) => {
-        const 画像   = new Image();
-        画像.src     = 対象URL;
-        画像.onload  = 成功;
-        画像.onerror = 成功; // エラーでも
-    });
-}
-
-function ページオープン() {
-    const 暗幕 = document.getElementById('暗幕');
-    if (暗幕 && !暗幕.classList.contains('読み込み完了')) { 暗幕.classList.add('読み込み完了'); }
-}
-
-Promise.all(読み込みリスト.map(プリロード)).then(() => { ページオープン(); });
-setTimeout(() => { ページオープン(); }, 3000); // 3秒経過で強制
-
-
 // 🎛️外部HTMLのヘッダ部品とSVGフィルタの読み込み (最初にDOMを完成させる)
 
 async function 外部HTML読み込み() {
@@ -322,7 +289,7 @@ function 出現監視取得(閾値) {
 }
 
 document.querySelectorAll('.▼').forEach((要素) => {
-    const 親要素監視系 = 要素.classList.contains('横滑') || 要素.classList.contains('拡大') || 要素.classList.contains('半転'); // 初期配置が本配置と異なり、threshold 計算不能な要素
+    const 親要素監視系 = 要素.classList.contains('横滑') || 要素.classList.contains('見出枠') || 要素.classList.contains('拡大') || 要素.classList.contains('半転'); // 初期配置が本配置と異なり、threshold 計算不能な要素
     const 監視対象    = 親要素監視系 ? 要素.parentElement : 要素;
     const 指定閾値    = parseFloat(要素.dataset["閾値"]);
     const 閾値        = Number.isNaN(指定閾値) ? 出現閾値既定値 : 指定閾値;
@@ -352,6 +319,41 @@ const 画面外消去監視 = new IntersectionObserver((項目一覧, 監視) =>
 document.querySelectorAll('.追従消滅').forEach((要素) => {
     画面外消去監視.observe(要素);
 });
+
+
+// 🎛️ローディングマスク
+
+const 標準画像読み込み = [
+    'https://kimuko11.github.io/unich/im/bg_enkei.webp',
+    'https://kimuko11.github.io/unich/im/bg_cyukei.webp',
+    'https://kimuko11.github.io/unich/im/bg_kinkei.webp',
+    'https://kimuko11.github.io/unich/im/seigun.webp',
+    'https://kimuko11.github.io/unich/im/logo_body.webp',
+    'https://kimuko11.github.io/unich/im/logo_hd.webp',
+    'https://kimuko11.github.io/unich/im/logo_mg.webp',
+    'https://kimuko11.github.io/unich/im/logo_st.webp',
+    'https://kimuko11.github.io/unich/im/radio_off.webp',
+    'https://kimuko11.github.io/unich/im/radio_on.webp',
+    'https://kimuko11.github.io/unich/im/ryusei_hidari.webp'
+];
+const 読み込みリスト = [...標準画像読み込み, ...(window.追加画像読み込み || [])];
+
+function プリロード(対象URL) {
+    return new Promise((成功) => {
+        const 画像   = new Image();
+        画像.src     = 対象URL;
+        画像.onload  = 成功;
+        画像.onerror = 成功; // エラーでも
+    });
+}
+
+function ページオープン() {
+    const 暗幕 = document.getElementById('暗幕');
+    if (暗幕 && !暗幕.classList.contains('読み込み完了')) { 暗幕.classList.add('読み込み完了'); }
+}
+
+Promise.all(読み込みリスト.map(プリロード)).then(() => { ページオープン(); });
+setTimeout(() => { ページオープン(); }, 3000); // 3秒経過で強制
 
 
 // 🎛️宇宙視差背景の計算
@@ -891,12 +893,12 @@ const 画面外停止監視 = new IntersectionObserver((項目一覧) => {
         }
     });
 }, {
-    rootMargin: '-100px 0px -100px 0px' // 上下に100px 感知の余裕
+    rootMargin: '100px 0px 100px 0px' // 上下に100px 感知の余裕
 });
 
-const 停止監視対象一覧 = [ // 当初、停止・再開させるのはキャラアニメだけだったが、他のアニメにも適用
+const 停止監視対象一覧 = [ // 当初、停止再開させるのはキャラ内だけだったが、外のアニメにも適用
     ...キャラ一覧,
-    ...document.querySelectorAll('.画面外停止') // アニメクラスと一緒に「画面外停止」クラスを付与すればOK
+    ...document.querySelectorAll('.外停, .見出頭, .見出文, .ネオン') // アニメクラスと一緒に「外停」クラスを付与すればOK
 ];
 
 停止監視対象一覧.forEach((要素) => {

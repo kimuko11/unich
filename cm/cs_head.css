@@ -27,6 +27,7 @@ header {
 .ロゴ {
     max-width:   calc(84% + var(--画寸, 4) * 0.5%);
     flex-shrink: 0;
+    cursor:      pointer;
 }
 
 .ロゴ, .巻送半縮 {

@@ -5,10 +5,15 @@
 /* 🔹OFF時に表示系 */
 
 body.即時 .出現,
+body.即時 .点滅,
+body.即時 .間画,
 body.即時 .拡大,
 body.即時 .半転,
 body.即時 .横滑,
-body.即時 .落下, 
+body.即時 .見出枠,
+body.即時 .上下,
+body.即時 .落下,
+body.即時 .見出頭, 
 body.即時 .出現拡大,
 body.即時 .出現拡大→点滅,
 body.即時 .横滑→縦伸→消滅,
@@ -54,9 +59,10 @@ body.即時 .星群 { animation-play-state: running; }
 .拡大,
 .縮小,
 .半転,
-.横滑,
+.横滑, .見出枠,
 .上下,
 .落下,
+.見出頭,
 .出現拡大,
 .出現拡大→点滅,
 .見出文,
@@ -126,7 +132,7 @@ body.即時 .星群 { animation-play-state: running; }
 
 /* 🔹Translate */
 
-.横滑 { /* ▶️1️⃣  画面端から定位置へスライド (左端から --横滑: -1) */
+.横滑, .見出枠 { /* ▶️1️⃣  画面端から定位置へスライド (左端から --横滑: -1) */
     --時間1: 1s;
     opacity: 0;
     animation: forwards  横滑 var(--時間_1, 1s) var(--待機_1, 0s) var(--動き, cubic-bezier(0.175, 0.885, 0.32, 1.07));
@@ -141,6 +147,16 @@ body.即時 .星群 { animation-play-state: running; }
     --時間1: 2s;
     opacity: 0;
     animation: forwards  落下 var(--時間_1, 2s) var(--待機_1, 0s) ease-out;
+}
+
+/* 🔹Skew */
+
+.見出頭 { /* ▶️1️⃣, ▶️♾️  左右傾斜 (--傾斜) */
+    --時間2: 5s;
+    scale: 0;
+    transform-origin: var(--起点, 100% 100%);
+    animation: forwards  拡大   var(--時間_1, 1s) var(--待機_1, 0s) var(--動き, cubic-bezier(0.175, 0.885, 0.32, 1.275)),
+                         見出頭 var(--時間_2, 5s) var(--待機_2, 1s) linear infinite;
 }
 
 /* 🔹Mix */
@@ -165,13 +181,12 @@ body.即時 .星群 { animation-play-state: running; }
 /* 🔹Filter */
 
 .見出文 { /* ▶️🔁♾️  輝き */
-    --時間1: 9s;
-    animation: alternate 見出文 var(--時間_1, 9s) var(--待機_1, 0s) linear infinite;
+    --時間1: 10s;
+    animation: alternate 見出文 var(--時間_1, 10s) var(--待機_1, 0s) linear infinite;
 }
 
 .ネオン { /* ▶️🔁♾️  発光色のローテーション */
     --時間1: 5s;
-    filter: drop-shadow(0 0 2px #F05);
     animation: alternate ネオン var(--時間_1, 5s) var(--待機_1, 0s) linear infinite;
 }
 
@@ -294,15 +309,23 @@ body.即時 .星群 { animation-play-state: running; }
     }
 }
 
+/* 🔹Skew */
+
+@keyframes 見出頭 { /* 左右傾斜 (--傾斜) */
+    0%, 4%, 100% { transform: skew(0, 0); }
+    1%           { transform: skew(calc(var(--傾斜, 5deg) *  1), 0); }
+    3%           { transform: skew(calc(var(--傾斜, 5deg) * -1), 0); }
+}
+
 /* 🔹Filter */
 
 @keyframes 見出文 { /* 輝き */
-    0%, 2%, 99% {
+    1%, 99% {
         background: linear-gradient(180deg, gold, seashell 49%, silver 53%, goldenrod 60%, gold 75%);
         -webkit-background-clip: text;
         background-clip:         text;
     }
-    1%, 100% {
+    0%, 100% {
         background: seashell;
         -webkit-background-clip: text;
         background-clip:         text;
@@ -313,7 +336,6 @@ body.即時 .星群 { animation-play-state: running; }
     0% { filter: drop-shadow(0 0 var(--ネオン, 2px) #F05) hue-rotate(  0deg); }
   100% { filter: drop-shadow(0 0 var(--ネオン, 2px) #F05) hue-rotate(360deg); }
 }
-
 
 /* 🔽スクロール出現監視 (※必ず animation ショートハンドより後に配置) */
 

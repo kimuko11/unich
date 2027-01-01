@@ -2,9 +2,7 @@
 
 /* ⏹️設定: 表情アニメ OFF */
 
-/* 🔹再生アニメ (18) */
-
-body.停止 .縦伸,
+body.停止 .縦伸, /* 再生アニメ */
 body.停止 .縦開,
 body.停止 .拍動,
 body.停止 .拍動→目瞬,
@@ -14,26 +12,23 @@ body.停止 .発射→微動,
 body.停止 .発射→拍微,
 body.停止 .横揺,
 body.停止 .一転,
-
 body.停止 .パク,
 body.停止 .ピク,
 body.停止 .開口,
 body.停止 .閉口,
-
 body.停止 .👤.伸縮,
 body.停止 .👤.伸張,
 body.停止 .👤.横揺,
 body.停止 .👤.振動,
 
-/* 🔹常時アニメ (4) と ふきだし */
-
-body.停止 .目瞬,
+body.停止 .目瞬, /* 常時アニメとふきだし */
 body.停止 .回転,
 body.停止 .微動,
 body.停止 .振動,
-
 body.停止 .💬::before,
-body.停止 .💬::after { animation: none; }
+body.停止 .💬::after,
+
+body.停止 .ロゴ頭 { animation: none; }
 
 /* 🔹OFF時に表示 */
 
@@ -59,20 +54,24 @@ body.停止 .発射→拍微 {
 .発射→拍微.再生,
 .横揺.再生,
 .一転.再生,
-
 .パク.再生,
 .ピク.再生,
 .開口.再生,
 .閉口.再生,
-
 .👤.伸縮.再生,
 .👤.伸張.再生,
 .👤.横揺.再生,
-.👤.振動.再生 {
+.👤.振動.再生,
+
+.目瞬, /* 常時アニメ (.再生不要) */
+.回転,
+.微動,
+.振動,
+.ロゴ頭 {
+    --待機_1: calc(var(--待機,              0s ) * var(--速度, 1) / var(--動速, 1));
     --時間_1: calc(var(--時間, var(--時間1, 1s)) * var(--速度, 1) / var(--動速, 1));
-    --待機_1: calc(var(--待機,  0s)              * var(--速度, 1) / var(--動速, 1));
-    --時間_2: calc(var(--時間, var(--時間2, 1s)) * var(--速度, 1) / var(--動速, 1));
     --待機_2: calc(var(--待機_1, 0s) + var(--時間_1, 1s));
+    --時間_2: calc(var(--時間, var(--時間2, 1s)) * var(--速度, 1) / var(--動速, 1));
 
     animation-play-state: running;
 }
@@ -89,7 +88,7 @@ body.停止 .発射→拍微 {
 .画面外 .💬::before,
 .画面外 .💬::after,
 
-.画面外.画面外停止 /* キャラ以外の場合は「画面外停止」クラスを付ける */
+.画面外.外停 /* キャラ以外の場合は「外停」クラスを付ける */
 
     { animation-play-state: paused; }
 
@@ -158,28 +157,6 @@ body.停止 .発射→拍微 {
 }
 
 
-/* ▶️常時 表情アニメ (4) ※最初から作動 */
-
-.目瞬 { /* ▶️🔁♾️  scale: 目瞬き */
-    transform-origin: var(--起点, 50% 69%);
-    animation: alternate 目瞬 calc(var(--時間_1, 1s) * 5) var(--待機_1, 0s) ease-in-out infinite;
-}
-
-.回転 { /* ▶️♾️  rotate: 星の回転など */
-    transform-origin: var(--起点, 50% 50%);
-    animation:           回転 calc(var(--時間_1, 1s) * 5) var(--待機_1, 0s) linear      infinite;
-}
-
-.微動 { /* ▶️🔁♾️  rotate + translate: 不定な動き */
-    transform-origin: var(--起点, 50% 90%);
-    animation: alternate 微動 calc(var(--時間_1, 1s) * 4) var(--待機_1, 0s) linear      infinite;
-}
-
-.振動 { /* ▶️🔁♾️  translate: 小刻みな震え */
-    animation: alternate 振動      var(--時間_1, 1s)      var(--待機_1, 0s) linear      infinite;
-}
-
-
 /* ⏯️口元アニメ (4) ※再生付与で作動、文字送り終了で停止 */
 
 .パク { /* ⏯️🔁♾️  scale: 口パク */
@@ -203,7 +180,6 @@ body.停止 .発射→拍微 {
 }
 
 
-
 /* ⏯️身体アニメ (4) ※再生付与で作動、次ターンで停止 */
 
 .👤.伸縮 { /* ⏯️🔁♾️  scale: 縦横に伸縮動作 */
@@ -225,6 +201,39 @@ body.停止 .発射→拍微 {
 .👤.振動 { /* ⏯️🔁♾️  translate: 小刻みな震え */
     animation: paused alternate 振動      var(--時間_1, 1s)      var(--待機_1, 0s) linear      infinite;
 }
+
+
+/* ▶️常時 表情アニメ (4) ※最初から作動 */
+
+.目瞬 { /* ▶️🔁♾️  scale: 目瞬き */
+    transform-origin: var(--起点, 50% 69%);
+    animation: alternate 目瞬 calc(var(--時間_1, 1s) * 5) var(--待機_1, 0s) ease-in-out infinite;
+}
+
+.回転 { /* ▶️♾️  rotate: 星の回転など */
+    transform-origin: var(--起点, 50% 50%);
+    animation:           回転 calc(var(--時間_1, 1s) * 5) var(--待機_1, 0s) linear      infinite;
+}
+
+.微動 { /* ▶️🔁♾️  rotate + translate: 不定な動き */
+    transform-origin: var(--起点, 50% 90%);
+    animation: alternate 微動 calc(var(--時間_1, 1s) * 4) var(--待機_1, 0s) linear      infinite;
+}
+
+.振動 { /* ▶️🔁♾️  translate: 小刻みな震え */
+    animation: alternate 振動      var(--時間_1, 1s)      var(--待機_1, 0s) linear      infinite;
+}
+
+
+/* ▶️常時 ロゴアニメ ※最初から作動 */
+
+.ロゴ頭 { /* ▶️🔁♾️  scale + skew: 縦伸傾斜 */
+    --時間1: 10s;
+    transform-origin: var(--起点, 50% 100%);
+    animation: alternate ロゴ頭 var(--時間_1, 10s) var(--待機_1, 1s) linear infinite;
+}
+.ロゴ頭.鳥 { --時間:  9s; --縦伸: 1.3; --傾斜:  3deg; }
+.ロゴ頭.兎 { --時間: 11s; --縦伸: 1.1; --傾斜: 10deg; }
 
 
 /* #️⃣キーフレーム */
@@ -272,10 +281,10 @@ body.停止 .発射→拍微 {
 
 @keyframes 👤伸縮 { /* 縦横に伸縮動作 (感情クラスで 1±0.02～0.04倍。--👤伸縮 で伸縮率を指定可能) */
       0% { scale:      var(--反転, 1) 1; } /* 原型 */
-     22% { scale: calc(var(--反転, 1) * (1.01 - var(--👤伸縮, var(--拡縮, 0.02))))  calc(0.99 + var(--👤伸縮, var(--拡縮, 0.02))); } /* 横 -0.01、縦 +0.01 */
-     46% { scale: calc(var(--反転, 1) * (0.99 + var(--👤伸縮, var(--拡縮, 0.02))))  calc(1.01 - var(--👤伸縮, var(--拡縮, 0.02))); } /* 横 +0.01、縦 -0.01 */
-     72% { scale: calc(var(--反転, 1) * (1.00 - var(--👤伸縮, var(--拡縮, 0.02))))  calc(1.00 + var(--👤伸縮, var(--拡縮, 0.02))); } /* 横 -0.02、縦 +0.02 */
-    100% { scale: calc(var(--反転, 1) * (1.00 + var(--👤伸縮, var(--拡縮, 0.02))))  calc(1.00 - var(--👤伸縮, var(--拡縮, 0.02))); } /* 横 +0.02、縦 -0.02 */
+     22% { scale: calc(var(--反転, 1) * (1.02 - var(--👤伸縮, var(--拡縮, 0.02))))  calc(0.99 + var(--👤伸縮, var(--拡縮, 0.02))); } /* 横 -0.00、縦 +0.01 */
+     46% { scale: calc(var(--反転, 1) * (0.98 + var(--👤伸縮, var(--拡縮, 0.02))))  calc(1.01 - var(--👤伸縮, var(--拡縮, 0.02))); } /* 横 +0.00、縦 -0.01 */
+     72% { scale: calc(var(--反転, 1) * (1.01 - var(--👤伸縮, var(--拡縮, 0.02))))  calc(1.00 + var(--👤伸縮, var(--拡縮, 0.02))); } /* 横 -0.01、縦 +0.02 */
+    100% { scale: calc(var(--反転, 1) * (0.99 + var(--👤伸縮, var(--拡縮, 0.02))))  calc(1.00 - var(--👤伸縮, var(--拡縮, 0.02))); } /* 横 +0.01、縦 -0.02 */
 }
 
 @keyframes 👤伸張 { /* 原型から伸張、原型にゆっくり収縮 (感情クラスで 1.12～1.14倍。続いて👤伸縮へ移行する) */
@@ -316,4 +325,15 @@ body.停止 .発射→拍微 {
     70%      { translate: -1px -1px; }
     80%      { translate:  2px  1px; }
     90%      { translate: -2px  2px; }
+}
+
+/* 🔹Mix */
+
+@keyframes ロゴ頭 { /* 縦伸と傾斜 */
+    0%, 2%, 50%, 54%, 97%, 99% { scale: 1; transform: skew(0, 0); }
+      1% { scale: 1 0.9;}
+     51% { transform: skew(calc(var(--傾斜, 5deg) *  1), 0); }
+     53% { transform: skew(calc(var(--傾斜, 5deg) * -1), 0); }
+     98% { scale: 1 var(--縦伸, 1.2);}
+    100% { scale: 1 calc(var(--縦伸, 1.2) + 0.1); }
 }

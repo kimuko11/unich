@@ -26,6 +26,27 @@ body.消光 .ネオン {
 }
 
 
+/* #️⃣フィルター */
+
+.黒枠, .見出頭, .見出枠, .小見出, p b, p em {
+    filter:      url(#kuro-waku);
+    text-shadow: none;
+    display:     inline-block;
+}
+
+/* 🔹発光フィルター */
+
+.白枠 {
+    filter: url(#siro-waku)
+            drop-shadow(0 0 10px var(--中光, gray));
+}
+
+.発光, em,
+.👤 { filter: drop-shadow(0 0 10px var(--中光, gray)); }
+
+.白枠, .発光, em { transition: filter 1s; } /* 滑らかな消光のため (※transition が指定されてる要素は2重にしないようそちらで行う) */
+
+
 /* #️⃣グローバル変数 */
 
 :root {
@@ -185,10 +206,9 @@ p {
 }
 
 b, em {
-    font-size:   1.1em;
+    font-size:   1.1em; line-height: 1.05;
     font-style:  normal;
     font-weight: 900;
-    line-height: 1;
 }
 
 p b, p em {
@@ -196,13 +216,15 @@ p b, p em {
     background: linear-gradient(180deg, seashell 33%, gold);
     -webkit-background-clip: text;
     background-clip:         text;
+
+    display: inline;
 }
 
 .極小 { font-size: 0.8rem; }
 .小字 { font-size: 0.9rem; }
 .中字 { font-size: 1.0rem; }
-.大字 { font-size: 1.5rem; line-height: 1; }
-.極大 { font-size: 2.5rem; line-height: 1; }
+.大字 { font-size: 1.5rem; line-height: 1.05; }
+.極大 { font-size: 2.5rem; line-height: 1.05; }
 
 .細字 { font-weight: normal; }
 .太字 { font-weight: 900; }
@@ -249,9 +271,9 @@ p b, p em {
 
 .見出頭 {
     margin:    0;
-    font-size: 2.5rem; line-height: 1;
+    font-size: 2.5rem; line-height: 1.05;
 
-    /* + 黒枠 */
+    /* + 黒枠, 専用アニメ */
 }
 
 .見出文 {
@@ -265,6 +287,8 @@ p b, p em {
     background-clip:         text;
 
     filter: url(#kin-waku);
+
+    /* + 専用アニメ */
 }
 
 .小見出 {
@@ -318,24 +342,3 @@ p b, p em {
     content-visibility:     auto;
     contain-intrinsic-size: auto var(--略幅, 500vh);
 }
-
-
-/* #️⃣フィルター */
-
-.黒枠, .見出頭, .見出枠, .小見出, p b, p em {
-    filter:      url(#kuro-waku);
-    display:     inline-block;
-    text-shadow: none;
-}
-
-/* 🔹発光フィルター */
-
-.白枠 {
-    filter: url(#siro-waku)
-            drop-shadow(0 0 10px var(--中光, gray));
-}
-
-.発光, em,
-.👤 { filter: drop-shadow(0 0 10px var(--中光, gray)); }
-
-.白枠, .発光, em { transition: filter 1s; } /* 滑らかな消光のため (※transition が指定されてる要素は2重にしないようそちらで行う) */

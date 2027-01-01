@@ -36,9 +36,13 @@
 
     <div id="ロゴ" class="ロゴ">
 
-        <div class="半縮 発光 出現" style="--待機: 1s;">
-            <img src="../im/logo.webp" alt="🦉宇宙よろず相談室🐰">
-            <img src="../im/logo_st.webp" class="∆" style="cursor: pointer;">
+        <div class="半縮"> <!-- 登場アニメOFF時に出現のanime:noneに半縮を巻き込まないため分離 -->
+        <div class="発光 出現" style="--待機: 1s;">
+            <img src="../im/logo_body.webp">
+            <img src="../im/logo_hd.webp" class="∆ ロゴ頭 鳥">
+            <img src="../im/logo_mg.webp" class="∆ ロゴ頭 兎">
+            <img src="../im/logo_st.webp" class="∆">
+        </div>
         </div>
 
         <div class="ヘッダ💬 横並">
@@ -69,8 +73,8 @@
 
     <p class="星群" style="--待機: 2s;"></p>
     <p class="白枠" style="--待機: 2s;">
-        <span class="見出頭 拡大">🎉</span>
-        <span class="見出枠 横滑">
+        <span class="見出頭">🎉</span>
+        <span class="見出枠">
             <span class="見出文">UNI-CH､誕生秘話</span>
         </span>
     </p>
